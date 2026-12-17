@@ -796,3 +796,18 @@ body { color: #FFFFFF; }
 .marca { align-items: center; gap: .65rem; font-size: 1.2rem; letter-spacing: -.03em; }
 .marca img { width: 2.1rem; height: 2.1rem; border-radius: 6px; border: 1px solid rgba(255, 255, 255, .16); flex: none; }
 .rod-logo img, .perfil-topo img { border-color: rgba(255, 255, 255, .16); }
+
+/* ==========================================================================
+   08/12/2026: página materiais/ (iscas da Leva 1)
+   ========================================================================== */
+.materiais { display: grid; gap: 1.25rem; }
+.material { display: flex; flex-direction: column; padding: clamp(1.5rem, 3vw, 2.25rem); border-radius: var(--raio); border: 1px solid var(--vidro-borda); background-color: var(--solido); background-image: var(--vidro-brilho); box-shadow: var(--vidro-sombra); }
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .material { background-color: var(--vidro); -webkit-backdrop-filter: var(--vidro-filtro); backdrop-filter: var(--vidro-filtro); } }
+.material h2 { font-size: clamp(1.4rem, 2.6vw, 1.8rem); margin: 1.25rem 0 .6rem; max-width: none; }
+.material > p { margin: 0 0 1rem; color: #CFCFCF; }
+.material .check { flex: 1; }
+.material .check li { padding: .7rem 0 .7rem 2.1rem; font-size: .97rem; }
+.material .check li::before { top: .85rem; width: 1.2rem; height: 1.2rem; }
+.material .acoes { margin-top: 1.5rem; }
+.botao.inativo { color: var(--cinza); border-style: dashed; cursor: default; }
+@media (min-width: 56rem) { .materiais { grid-template-columns: 1fr 1fr; } }

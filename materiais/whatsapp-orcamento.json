@@ -1,0 +1,423 @@
+{
+  "name": "WhatsApp: orçamento em três perguntas (modelo)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Orçamento no WhatsApp\nModelo gratuito de Gabriel Beitum.\n\n**O que faz:** o cliente pede um orçamento a qualquer hora. O fluxo responde na hora, pergunta o serviço, para quando e o nome, e entrega o pedido pronto para a equipe.\n\n**Para usar:**\n1. Em **Mensagem do WhatsApp**, **Enviar a resposta** e **Avisar a equipe**, escolha a sua credencial do WhatsApp.\n2. Em **Enviar a resposta** e **Avisar a equipe**, escolha o número do negócio no campo *Sender Phone Number*.\n3. Edite **Configuração** e **Tabela de serviços**.\n4. Ative o fluxo e teste com o seu número.\n\nO fluxo não inventa valor: só mostra o valor de referência que você escrever na tabela, e avisa que a equipe confirma.",
+        "height": 420,
+        "width": 520
+      },
+      "id": "d8accdc6-6c91-5f70-ab3e-4fceb0bc8293",
+      "name": "Leia antes",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -560,
+        -440
+      ]
+    },
+    {
+      "parameters": {
+        "content": "### Como testar\nA conversa tem etapas, e o fluxo só lembra da etapa quando está **ativo**. Por isso:\n1. Ative o fluxo.\n2. De outro celular, mande ORÇAMENTO para o número do negócio.\n3. Responda as três perguntas.\n4. Confira o aviso que chega para a equipe.\n\nNo *Test workflow*, cada mensagem é tratada como a primeira.",
+        "height": 280,
+        "width": 420,
+        "color": 4
+      },
+      "id": "53f7651f-3694-5b07-9858-23efad227edc",
+      "name": "Como testar",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -440
+      ]
+    },
+    {
+      "parameters": {
+        "content": "### Aviso para a equipe\nNa API oficial, o WhatsApp só deixa enviar texto livre para quem escreveu ao número do negócio nas últimas 24 horas. Para o aviso chegar, o número da equipe precisa mandar uma mensagem ao número do negócio pelo menos uma vez por dia. Se isso não servir, troque este bloco por um de e-mail ou de outro aplicativo de mensagens.",
+        "height": 240,
+        "width": 420,
+        "color": 3
+      },
+      "id": "b488bb73-4770-53a1-9c06-dfa4ed0c9c77",
+      "name": "Aviso para a equipe",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1140,
+        260
+      ]
+    },
+    {
+      "parameters": {
+        "content": "### Dados e LGPD\n- O fluxo usa só o número, o nome do perfil e o texto da mensagem.\n- A etapa da conversa fica na memória do fluxo e é apagada ao concluir, ao cancelar ou depois do prazo da Configuração.\n- Quem escreve SAIR recebe a confirmação, e a equipe é avisada para tirar o contato das listas.\n- Diga na primeira resposta que o atendimento é automático.",
+        "height": 280,
+        "width": 440,
+        "color": 5
+      },
+      "id": "f2061f08-b560-5f38-9fa0-e07cdc05daf4",
+      "name": "Dados e LGPD",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        460,
+        -440
+      ]
+    },
+    {
+      "parameters": {
+        "updates": [
+          "messages"
+        ],
+        "options": {}
+      },
+      "id": "f449862d-99d8-5916-b158-fe04a4151e73",
+      "name": "Mensagem do WhatsApp",
+      "type": "n8n-nodes-base.whatsAppTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "notes": "Começa o fluxo quando chega uma mensagem no WhatsApp do negócio. Escolha aqui a sua credencial do WhatsApp (API oficial da Meta).",
+      "notesInFlow": true,
+      "webhookId": "0bb87f7a-e739-5f36-bd3a-35e320817ee6"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "e8667d3c-94b0-58e9-9e7b-794cce600da0",
+              "name": "nome_do_negocio",
+              "value": "[PREENCHER: nome do negócio]",
+              "type": "string"
+            },
+            {
+              "id": "e7fc16d9-2a14-5647-aaf3-c80dd00c4733",
+              "name": "numero_da_equipe",
+              "value": "[PREENCHER: WhatsApp de quem atende, só números, com 55 e DDD. Ex.: 5511999990000]",
+              "type": "string"
+            },
+            {
+              "id": "0529e57b-c170-555b-9861-b0fc8f7a7bb1",
+              "name": "comecar_com_qualquer_mensagem",
+              "value": "false",
+              "type": "string"
+            },
+            {
+              "id": "c9534ea7-02ff-5462-a1a2-f7af773007f0",
+              "name": "horas_para_esquecer_a_conversa",
+              "value": "24",
+              "type": "string"
+            },
+            {
+              "id": "463a545a-1cf8-59c6-84f8-bfccabcff365",
+              "name": "texto_inicio",
+              "value": "Olá! Aqui é o atendimento automático de [NEGOCIO]. Vou anotar o seu pedido de orçamento em três perguntas.",
+              "type": "string"
+            },
+            {
+              "id": "83710933-d53e-5f96-ae23-96a422d80e69",
+              "name": "pergunta_servico",
+              "value": "Qual serviço ou produto você precisa?",
+              "type": "string"
+            },
+            {
+              "id": "c2b8aa3d-240a-5f81-b383-dff1129d5330",
+              "name": "pergunta_quando",
+              "value": "Para quando você precisa?",
+              "type": "string"
+            },
+            {
+              "id": "72023035-1f95-5f7a-943a-590d039973be",
+              "name": "pergunta_nome",
+              "value": "Qual é o seu nome?",
+              "type": "string"
+            },
+            {
+              "id": "e72590af-5d2b-5c56-b461-073e6df6334f",
+              "name": "texto_final",
+              "value": "Recebi o seu pedido. A equipe confirma o valor e fala com você no próximo horário de atendimento.",
+              "type": "string"
+            },
+            {
+              "id": "04173d4b-d317-5e1f-a6af-198d67dd2892",
+              "name": "texto_como_pedir",
+              "value": "Olá! Este é o atendimento automático. Para pedir um orçamento, responda ORÇAMENTO. Para outros assuntos, já avisei a equipe.",
+              "type": "string"
+            },
+            {
+              "id": "b344c087-a5f1-52df-bdf8-ec9ccc27819c",
+              "name": "texto_cancelado",
+              "value": "Tudo bem, cancelei o pedido. Se quiser recomeçar, responda ORÇAMENTO.",
+              "type": "string"
+            },
+            {
+              "id": "b591dfcb-951d-55af-bf6d-e608f7a320f9",
+              "name": "texto_chamando_pessoa",
+              "value": "Vou chamar alguém da equipe para te responder. Já deixei a sua mensagem com eles.",
+              "type": "string"
+            },
+            {
+              "id": "cf79e12f-e603-5393-bc0a-46a3d1dc6b0d",
+              "name": "texto_so_texto",
+              "value": "Por aqui eu só entendo mensagens de texto.",
+              "type": "string"
+            },
+            {
+              "id": "c586606a-0b3f-52cf-b14f-60bf8076074a",
+              "name": "texto_saida",
+              "value": "Pronto. Você não vai mais receber mensagens automáticas deste número.",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "d614dbf9-67b4-5c46-b38f-514c1cd4aabf",
+      "name": "Configuração",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        0
+      ],
+      "notes": "Os dados do seu negócio e os textos fixos. Troque cada [PREENCHER] antes de ligar o fluxo.",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "jsCode": "// TABELA DE SERVIÇOS: edite só este bloco.\n// Cada linha tem: nome (como aparece para o cliente), palavras (o que procurar\n// na mensagem, sem acento e em minúsculas) e valor_de_referencia.\n// As linhas abaixo são EXEMPLOS. Troque pelos serviços do seu negócio.\n// Deixe valor_de_referencia vazio ('') para a equipe informar o valor depois.\nconst servicos = [\n  { nome: '[PREENCHER: serviço 1]', palavras: ['[PREENCHER]'], valor_de_referencia: '' },\n  { nome: '[PREENCHER: serviço 2]', palavras: ['[PREENCHER]'], valor_de_referencia: '' },\n  // Exemplo preenchido (apague depois de entender):\n  // { nome: 'Limpeza de ar-condicionado', palavras: ['limpeza', 'ar condicionado', 'ar-condicionado'], valor_de_referencia: 'a partir de R$ [PREENCHER] por aparelho' },\n];\n\n// Palavras que começam um orçamento.\nconst palavras_orcamento = ['orcamento', 'orcar', 'preco', 'valor', 'quanto custa', 'quanto fica', 'cotacao'];\n// Palavras que chamam uma pessoa a qualquer momento.\nconst palavras_pessoa = ['atendente', 'humano', 'falar com alguem', 'falar com uma pessoa', 'reclamacao', 'urgente'];\n// Palavras que cancelam o pedido em andamento.\nconst palavras_cancelar = ['cancelar', 'desistir', 'deixa pra la'];\n// Palavras de quem não quer mais receber mensagens (LGPD).\nconst palavras_sair = ['sair', 'parar', 'descadastrar', 'nao quero receber'];\n\nreturn [{ json: { servicos, palavras_orcamento, palavras_pessoa, palavras_cancelar, palavras_sair } }];\n"
+      },
+      "id": "c6b9f067-c1a3-59b3-bfb9-7657770e0f87",
+      "name": "Tabela de serviços",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        440,
+        0
+      ],
+      "notes": "EDITE AQUI: os serviços do negócio e, se quiser, o valor de referência de cada um. As linhas do modelo são exemplos.",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "jsCode": "// Conduz a conversa do orçamento: pergunta o serviço, a data e o nome, e entrega\n// os dados prontos para a equipe. Você não precisa editar este bloco.\n//\n// A etapa de cada conversa fica guardada na memória do próprio fluxo\n// (workflow static data). Essa memória só funciona com o fluxo ATIVO.\n// No teste manual, cada mensagem é tratada como a primeira.\nconst config = $('Configuração').first().json;\nconst tabela = $('Tabela de serviços').first().json;\nconst entrada = $('Mensagem do WhatsApp').first().json;\nconst memoria = $getWorkflowStaticData('global');\nmemoria.conversas = memoria.conversas || {};\n\nconst semAcento = (t) => String(t || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/\\s+/g, ' ').trim();\nconst temAlguma = (texto, lista) => lista.some((p) => texto.includes(semAcento(p)));\nconst mensagemInteira = (texto, lista) => lista.some((p) => {\n  const palavra = semAcento(p);\n  return palavra.includes(' ') ? texto.includes(palavra) : texto.replace(/[^a-z0-9 ]/g, '').trim() === palavra;\n});\n\nconst mensagem = (entrada.messages || [])[0];\nif (!mensagem) {\n  return [{ json: { valido: false, motivo: 'sem mensagem (aviso de status)' } }];\n}\nconst numero = mensagem.from;\nconst nomeDoPerfil = ((entrada.contacts || [])[0] || {}).profile ? entrada.contacts[0].profile.name : '';\nconst negocio = config.nome_do_negocio;\nconst agora = entrada.__agora ? new Date(entrada.__agora).getTime() : Date.now();\n\n// Limpa conversas paradas há mais tempo que o limite da Configuração.\nconst limite = Number(config.horas_para_esquecer_a_conversa) * 60 * 60 * 1000;\nfor (const chave of Object.keys(memoria.conversas)) {\n  if (agora - memoria.conversas[chave].atualizado_em > limite) delete memoria.conversas[chave];\n}\n\nconst base = { valido: true, numero, numero_da_equipe: config.numero_da_equipe };\nconst sai = (dados) => [{ json: { ...base, chamar_pessoa: false, aviso_equipe: '', ...dados } }];\nconst paraEquipe = (motivo, texto) => `Orçamento automático de ${negocio}\\nMotivo: ${motivo}\\nCliente: ${nomeDoPerfil || 'sem nome'} (${numero})\\nMensagem: ${texto}`;\n\nif (mensagem.type !== 'text' || !mensagem.text || !mensagem.text.body) {\n  return sai({ etapa: 'nao_texto', resposta: `${config.texto_so_texto} ${config.texto_chamando_pessoa}`, chamar_pessoa: true, aviso_equipe: paraEquipe('mensagem que não é texto', `[${mensagem.type}]`) });\n}\nconst original = mensagem.text.body.trim();\nconst texto = semAcento(original);\nconst conversa = memoria.conversas[numero];\n\n// A qualquer momento: sair, pessoa ou cancelar.\nif (mensagemInteira(texto, tabela.palavras_sair)) {\n  delete memoria.conversas[numero];\n  return sai({ etapa: 'sair', resposta: config.texto_saida, chamar_pessoa: true, saiu: true, aviso_equipe: paraEquipe('pediu para NÃO receber mais mensagens', original) });\n}\nif (temAlguma(texto, tabela.palavras_pessoa)) {\n  delete memoria.conversas[numero];\n  return sai({ etapa: 'pessoa', resposta: config.texto_chamando_pessoa, chamar_pessoa: true, aviso_equipe: paraEquipe('pediu atendimento de uma pessoa', original) });\n}\nif (conversa && temAlguma(texto, tabela.palavras_cancelar)) {\n  delete memoria.conversas[numero];\n  return sai({ etapa: 'cancelado', resposta: config.texto_cancelado });\n}\n\n// Sem conversa em andamento: começa o orçamento ou explica como pedir.\nif (!conversa) {\n  const querOrcamento = temAlguma(texto, tabela.palavras_orcamento);\n  if (!querOrcamento && String(config.comecar_com_qualquer_mensagem) !== 'true') {\n    return sai({ etapa: 'fora_do_assunto', resposta: config.texto_como_pedir, chamar_pessoa: true, aviso_equipe: paraEquipe('mensagem fora do orçamento', original) });\n  }\n  memoria.conversas[numero] = { etapa: 'servico', atualizado_em: agora };\n  return sai({ etapa: 'servico', resposta: `${String(config.texto_inicio).split('[NEGOCIO]').join(negocio)}\\n\\n${config.pergunta_servico}` });\n}\n\nconversa.atualizado_em = agora;\n\nif (conversa.etapa === 'servico') {\n  conversa.servico_pedido = original;\n  const achado = tabela.servicos.find((s) => s.palavras.some((p) => !p.includes('[PREENCHER') && texto.includes(semAcento(p))));\n  conversa.servico_da_tabela = achado ? achado.nome : '';\n  conversa.valor_de_referencia = achado ? achado.valor_de_referencia : '';\n  conversa.etapa = 'quando';\n  return sai({ etapa: 'quando', resposta: config.pergunta_quando });\n}\n\nif (conversa.etapa === 'quando') {\n  conversa.quando = original;\n  conversa.etapa = 'nome';\n  return sai({ etapa: 'nome', resposta: config.pergunta_nome });\n}\n\n// Última etapa: fecha o pedido, responde ao cliente e entrega os dados à equipe.\nconversa.nome = original;\nconst linhaValor = conversa.valor_de_referencia ? `\\nValor de referência: ${conversa.valor_de_referencia} (a equipe confirma)` : '';\nconst resumo = `Serviço: ${conversa.servico_pedido}\\nPara quando: ${conversa.quando}\\nNome: ${conversa.nome}`;\nconst pedido = {\n  nome: conversa.nome, servico_pedido: conversa.servico_pedido, servico_da_tabela: conversa.servico_da_tabela,\n  quando: conversa.quando, valor_de_referencia: conversa.valor_de_referencia, numero_do_cliente: numero,\n};\ndelete memoria.conversas[numero];\nreturn sai({\n  etapa: 'concluido',\n  resposta: `${config.texto_final}\\n\\n${resumo}${linhaValor}`,\n  chamar_pessoa: true,\n  pedido,\n  aviso_equipe: `Novo pedido de orçamento em ${negocio}\\n${resumo}\\nWhatsApp do cliente: ${numero}${conversa.servico_da_tabela ? `\\nServiço da tabela: ${conversa.servico_da_tabela}` : '\\nServiço fora da tabela: confira o pedido'}${linhaValor}`,\n});\n"
+      },
+      "id": "9a59be4e-78a0-5a5c-ab7b-867e4205ca23",
+      "name": "Conversa do orçamento",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        660,
+        0
+      ],
+      "notes": "Faz as três perguntas, uma por mensagem, e monta o pedido. Não precisa editar.",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "ace4ed47-930f-588a-b064-f53417d05489",
+              "leftValue": "={{ $json.valido }}",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "d45e0017-55d8-547b-b885-9ad4e3fa8fc1",
+      "name": "Mensagem válida?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        880,
+        0
+      ],
+      "notes": "Deixa passar só mensagens de clientes. Avisos de entrega e de leitura param aqui.",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "operation": "send",
+        "phoneNumberId": "",
+        "recipientPhoneNumber": "={{ $json.numero }}",
+        "textBody": "={{ $json.resposta }}",
+        "additionalFields": {}
+      },
+      "id": "3da2cc63-fb11-594c-ba76-cb8efbaed897",
+      "name": "Enviar a resposta",
+      "type": "n8n-nodes-base.whatsApp",
+      "typeVersion": 1.1,
+      "position": [
+        1100,
+        -20
+      ],
+      "notes": "Envia a próxima pergunta ou o resumo ao cliente. Escolha a credencial e o número do negócio.",
+      "notesInFlow": true,
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "303070bc-b180-5404-a722-1ce628b7b99c",
+              "leftValue": "={{ $('Conversa do orçamento').first().json.chamar_pessoa }}",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "377c58fb-47c5-5615-bc04-8eb531dd5da3",
+      "name": "Avisar a equipe?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1320,
+        -20
+      ],
+      "notes": "Segue quando o pedido ficou pronto, o cliente pediu uma pessoa, saiu do assunto ou pediu para sair.",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "operation": "send",
+        "phoneNumberId": "",
+        "recipientPhoneNumber": "={{ $('Conversa do orçamento').first().json.numero_da_equipe }}",
+        "textBody": "={{ $('Conversa do orçamento').first().json.aviso_equipe }}",
+        "additionalFields": {}
+      },
+      "id": "c71a78b9-7d91-54c4-95e5-cbb77853a626",
+      "name": "Avisar a equipe",
+      "type": "n8n-nodes-base.whatsApp",
+      "typeVersion": 1.1,
+      "position": [
+        1540,
+        -40
+      ],
+      "notes": "Manda para a equipe o pedido com serviço, data, nome e número do cliente. Leia a nota ao lado sobre a regra das 24 horas.",
+      "notesInFlow": true,
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000
+    }
+  ],
+  "connections": {
+    "Mensagem do WhatsApp": {
+      "main": [
+        [
+          {
+            "node": "Configuração",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Configuração": {
+      "main": [
+        [
+          {
+            "node": "Tabela de serviços",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tabela de serviços": {
+      "main": [
+        [
+          {
+            "node": "Conversa do orçamento",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Conversa do orçamento": {
+      "main": [
+        [
+          {
+            "node": "Mensagem válida?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mensagem válida?": {
+      "main": [
+        [
+          {
+            "node": "Enviar a resposta",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Enviar a resposta": {
+      "main": [
+        [
+          {
+            "node": "Avisar a equipe?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Avisar a equipe?": {
+      "main": [
+        [
+          {
+            "node": "Avisar a equipe",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "America/Sao_Paulo"
+  },
+  "pinData": {},
+  "active": false,
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": []
+}

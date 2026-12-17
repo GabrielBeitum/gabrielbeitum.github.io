@@ -1,0 +1,399 @@
+{
+  "name": "WhatsApp: respostas prontas e passagem para uma pessoa (modelo)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## WhatsApp com respostas prontas\nModelo gratuito de Gabriel Beitum.\n\n**O que faz:** a mensagem chega, o fluxo procura uma resposta pronta e responde. Se não souber, chama uma pessoa.\n\n**Para usar:**\n1. Em **Mensagem do WhatsApp**, **Enviar a resposta** e **Avisar a equipe**, escolha a sua credencial do WhatsApp.\n2. Em **Enviar a resposta** e **Avisar a equipe**, escolha o número do negócio no campo *Sender Phone Number*.\n3. Edite **Configuração** e **Respostas prontas**.\n4. Teste com o seu número e só depois ative.\n\nO modelo vem sem credenciais e com [PREENCHER] onde entram os seus dados.",
+        "height": 400,
+        "width": 520
+      },
+      "id": "f9c2b761-d97e-57d8-8145-1212ddb02d93",
+      "name": "Leia antes",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -560,
+        -420
+      ]
+    },
+    {
+      "parameters": {
+        "content": "### Como testar\n1. Clique em *Test workflow*.\n2. Mande uma mensagem para o número do negócio, de outro celular.\n3. Veja em cada bloco o que entrou e o que saiu.\n\nTeste pelo menos: uma pergunta com resposta pronta, uma pergunta sem resposta, a palavra ATENDENTE e a palavra SAIR.",
+        "height": 260,
+        "width": 420,
+        "color": 4
+      },
+      "id": "75c543ee-238d-5970-977e-580de8a03899",
+      "name": "Como testar",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -420
+      ]
+    },
+    {
+      "parameters": {
+        "content": "### Aviso para a equipe\nNa API oficial, o WhatsApp só deixa enviar texto livre para quem escreveu ao número do negócio nas últimas 24 horas. Para o aviso chegar, o número da equipe precisa mandar uma mensagem ao número do negócio pelo menos uma vez por dia. Se isso não servir, troque este bloco por um de e-mail ou de outro aplicativo de mensagens.",
+        "height": 240,
+        "width": 420,
+        "color": 3
+      },
+      "id": "388108eb-04f4-5714-8ed6-7570c81ddeb6",
+      "name": "Aviso para a equipe",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1140,
+        260
+      ]
+    },
+    {
+      "parameters": {
+        "content": "### Dados e LGPD\n- O fluxo usa só o número, o nome do perfil e o texto da mensagem.\n- Ele não grava nada em planilha ou banco.\n- Quem escreve SAIR recebe a confirmação, e a equipe é avisada para tirar o contato das listas.\n- Diga na primeira resposta que o atendimento é automático.",
+        "height": 260,
+        "width": 440,
+        "color": 5
+      },
+      "id": "b31124ea-fa0f-5b1b-a8c9-f6cb82a976f9",
+      "name": "Dados e LGPD",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        460,
+        -420
+      ]
+    },
+    {
+      "parameters": {
+        "updates": [
+          "messages"
+        ],
+        "options": {}
+      },
+      "id": "422ad343-06a0-5838-a20d-437f4109d510",
+      "name": "Mensagem do WhatsApp",
+      "type": "n8n-nodes-base.whatsAppTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "notes": "Começa o fluxo quando chega uma mensagem no WhatsApp do negócio. Escolha aqui a sua credencial do WhatsApp (API oficial da Meta).",
+      "notesInFlow": true,
+      "webhookId": "5a5248d2-0d67-5e76-bfd4-cba870ff9221"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "b9f145e0-2ced-5268-a647-950daacd3552",
+              "name": "nome_do_negocio",
+              "value": "[PREENCHER: nome do negócio]",
+              "type": "string"
+            },
+            {
+              "id": "900a6c55-a0db-54e0-80e4-a441d9629de0",
+              "name": "numero_da_equipe",
+              "value": "[PREENCHER: WhatsApp de quem atende, só números, com 55 e DDD. Ex.: 5511999990000]",
+              "type": "string"
+            },
+            {
+              "id": "fada96e2-fafb-5fa2-84ae-7941337c893d",
+              "name": "fuso_horario",
+              "value": "America/Sao_Paulo",
+              "type": "string"
+            },
+            {
+              "id": "0ee0b8fd-3f48-57bb-a531-331c22be2f95",
+              "name": "dias_de_atendimento",
+              "value": "1,2,3,4,5",
+              "type": "string"
+            },
+            {
+              "id": "ad91efeb-dcd6-5991-beb0-b9fda17941b4",
+              "name": "abre_as",
+              "value": "08:00",
+              "type": "string"
+            },
+            {
+              "id": "1b5782b9-63ca-5e4d-ac98-db20cc49a18d",
+              "name": "fecha_as",
+              "value": "18:00",
+              "type": "string"
+            },
+            {
+              "id": "4bba019f-048d-53c5-8920-ee9daa15fd73",
+              "name": "texto_chamando_pessoa",
+              "value": "Vou chamar alguém da equipe para te responder. Já deixei a sua mensagem com eles.",
+              "type": "string"
+            },
+            {
+              "id": "34d5616e-becb-5191-be13-30c0c0702220",
+              "name": "texto_fora_do_horario",
+              "value": "Nosso atendimento está fechado agora. Deixei a sua mensagem com a equipe, que responde no próximo horário de atendimento.",
+              "type": "string"
+            },
+            {
+              "id": "da412c4c-e652-5209-9b20-cb6a07ba9e21",
+              "name": "texto_so_texto",
+              "value": "Por aqui eu só entendo mensagens de texto.",
+              "type": "string"
+            },
+            {
+              "id": "379bb523-e80e-510f-8fae-d73b640a8b64",
+              "name": "texto_saida",
+              "value": "Pronto. Você não vai mais receber mensagens automáticas deste número.",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "323effa1-43b5-501e-8a20-62054b88b9ba",
+      "name": "Configuração",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        0
+      ],
+      "notes": "Os dados do seu negócio e os textos fixos. Troque cada [PREENCHER] antes de ligar o fluxo.",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "jsCode": "// RESPOSTAS PRONTAS: edite só este bloco.\n// Cada regra tem: nome (para você se achar), palavras (o que procurar na\n// mensagem, sem acento e em minúsculas) e resposta (o texto que será enviado).\n// Os textos abaixo são EXEMPLOS. Troque cada [PREENCHER] pelo dado do seu negócio.\nconst respostas = [\n  {\n    nome: 'horario',\n    palavras: ['horario', 'que horas', 'abre', 'fecha', 'funciona', 'aberto'],\n    resposta: 'Nosso horário de atendimento é [PREENCHER: dias e horários].',\n  },\n  {\n    nome: 'endereco',\n    palavras: ['endereco', 'onde fica', 'localizacao', 'como chegar'],\n    resposta: 'Ficamos em [PREENCHER: endereço completo]. [PREENCHER: ponto de referência ou link do mapa]',\n  },\n  {\n    nome: 'preco',\n    palavras: ['preco', 'valor', 'quanto custa', 'quanto e', 'tabela'],\n    resposta: 'Os valores dependem do serviço. [PREENCHER: como você informa preços]. Me diga o que você precisa, e a equipe confirma o valor.',\n    chamar_pessoa: true,\n  },\n  {\n    nome: 'pagamento',\n    palavras: ['pagamento', 'pix', 'cartao', 'parcel', 'boleto'],\n    resposta: 'Aceitamos [PREENCHER: formas de pagamento].',\n  },\n  {\n    nome: 'saudacao',\n    palavras: ['oi', 'ola', 'bom dia', 'boa tarde', 'boa noite'],\n    resposta: 'Olá! Aqui é o atendimento automático de [NEGOCIO]. Posso informar horário, endereço e formas de pagamento. Se preferir falar com uma pessoa, escreva ATENDENTE.',\n    palavra_inteira: true,\n  },\n];\n\n// Palavras que sempre chamam uma pessoa.\nconst palavras_pessoa = ['atendente', 'pessoa', 'humano', 'falar com alguem', 'reclamacao', 'problema', 'urgente'];\n\n// Palavras de quem não quer mais receber mensagens (LGPD).\nconst palavras_sair = ['sair', 'parar', 'descadastrar', 'nao quero receber'];\n\nreturn [{ json: { respostas, palavras_pessoa, palavras_sair } }];\n"
+      },
+      "id": "d49bf0c4-a634-5ab6-9406-0ae71e1e8c46",
+      "name": "Respostas prontas",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        440,
+        0
+      ],
+      "notes": "EDITE AQUI: as perguntas comuns e a resposta de cada uma. Os textos que vêm no modelo são exemplos.",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "jsCode": "// Lê a mensagem que chegou, procura uma resposta pronta e decide se chama uma pessoa.\n// Você não precisa editar este bloco: as respostas ficam em \"Respostas prontas\"\n// e os dados do negócio em \"Configuração\".\nconst config = $('Configuração').first().json;\nconst regras = $('Respostas prontas').first().json;\nconst entrada = $('Mensagem do WhatsApp').first().json;\n\nconst semAcento = (t) => String(t || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/\\s+/g, ' ').trim();\nconst contem = (texto, palavra, inteira) => {\n  if (!inteira) return texto.includes(palavra);\n  return new RegExp('(^|[^a-z0-9])' + palavra.replace(/[.*+?^${}()|[\\]\\\\]/g, '\\\\$&') + '([^a-z0-9]|$)').test(texto);\n};\n\n// 1) Só mensagens recebidas de clientes. Avisos de entrega e leitura são ignorados.\nconst mensagem = (entrada.messages || [])[0];\nif (!mensagem) {\n  return [{ json: { valido: false, motivo: 'sem mensagem (aviso de status)' } }];\n}\nconst numero = mensagem.from;\nconst nome = ((entrada.contacts || [])[0] || {}).profile ? entrada.contacts[0].profile.name : '';\nconst negocio = config.nome_do_negocio;\n\n// 2) Está dentro do horário de atendimento?\nconst agora = entrada.__agora ? new Date(entrada.__agora) : new Date();\nconst partes = new Intl.DateTimeFormat('en-GB', { timeZone: config.fuso_horario, weekday: 'short', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(agora);\nconst pega = (tipo) => (partes.find((p) => p.type === tipo) || {}).value;\nconst dia = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 }[pega('weekday')];\nconst minutos = (Number(pega('hour')) % 24) * 60 + Number(pega('minute'));\nconst emMinutos = (hhmm) => Number(String(hhmm).split(':')[0]) * 60 + Number(String(hhmm).split(':')[1] || 0);\nconst diasAtendimento = String(config.dias_de_atendimento).split(',').map((d) => Number(d.trim()));\nconst dentroDoHorario = diasAtendimento.includes(dia) && minutos >= emMinutos(config.abre_as) && minutos < emMinutos(config.fecha_as);\n\nconst avisoPessoa = dentroDoHorario ? config.texto_chamando_pessoa : config.texto_fora_do_horario;\nconst base = { valido: true, numero, nome, dentro_do_horario: dentroDoHorario, numero_da_equipe: config.numero_da_equipe };\nconst paraEquipe = (motivo, texto) => `Atendimento automático de ${negocio}\\nMotivo: ${motivo}\\nCliente: ${nome || 'sem nome'} (${numero})\\nMensagem: ${texto}`;\n\n// 3) Mensagem que não é texto (áudio, foto, figurinha): passa para uma pessoa.\nif (mensagem.type !== 'text' || !mensagem.text || !mensagem.text.body) {\n  return [{ json: { ...base, texto: `[${mensagem.type}]`, regra: 'nao_texto', resposta: `${config.texto_so_texto} ${avisoPessoa}`, chamar_pessoa: true, aviso_equipe: paraEquipe('mensagem que não é texto', `[${mensagem.type}]`) } }];\n}\nconst original = mensagem.text.body;\nconst texto = semAcento(original);\n\n// 4) Pediu para sair: confirma e avisa a equipe, para tirar o contato das listas.\n// Uma palavra só (ex.: SAIR) vale quando é a mensagem inteira, para \"vou sair de casa\" não contar.\nconst pediuSair = regras.palavras_sair.some((p) => {\n  const palavra = semAcento(p);\n  return palavra.includes(' ') ? texto.includes(palavra) : texto.replace(/[^a-z0-9 ]/g, '').trim() === palavra;\n});\nif (pediuSair) {\n  return [{ json: { ...base, texto: original, regra: 'sair', resposta: config.texto_saida, chamar_pessoa: true, saiu: true, aviso_equipe: paraEquipe('pediu para NÃO receber mais mensagens', original) } }];\n}\n\n// 5) Pediu uma pessoa, ou o assunto é delicado.\nif (regras.palavras_pessoa.some((p) => contem(texto, semAcento(p), false))) {\n  return [{ json: { ...base, texto: original, regra: 'pessoa', resposta: avisoPessoa, chamar_pessoa: true, aviso_equipe: paraEquipe('pediu atendimento de uma pessoa', original) } }];\n}\n\n// 6) Procura a primeira resposta pronta que combina com a mensagem.\nconst regra = regras.respostas.find((r) => r.palavras.some((p) => contem(texto, semAcento(p), Boolean(r.palavra_inteira))));\nif (regra) {\n  const resposta = regra.resposta.split('[NEGOCIO]').join(negocio);\n  const chamar = Boolean(regra.chamar_pessoa);\n  return [{ json: { ...base, texto: original, regra: regra.nome, resposta: chamar ? `${resposta}\\n\\n${avisoPessoa}` : resposta, chamar_pessoa: chamar, aviso_equipe: chamar ? paraEquipe(`regra \"${regra.nome}\" pede uma pessoa`, original) : '' } }];\n}\n\n// 7) Não achou resposta: não inventa. Chama uma pessoa.\nreturn [{ json: { ...base, texto: original, regra: 'sem_resposta', resposta: avisoPessoa, chamar_pessoa: true, aviso_equipe: paraEquipe('sem resposta pronta para esta pergunta', original) } }];\n"
+      },
+      "id": "2a9a0648-c3c3-5122-a819-e700f225a332",
+      "name": "Escolher a resposta",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        660,
+        0
+      ],
+      "notes": "Procura a resposta pronta, confere o horário e decide se chama uma pessoa. Não precisa editar.",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "64477a96-aeed-5b06-a18b-07fd35a9372d",
+              "leftValue": "={{ $json.valido }}",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "ec2d63a6-ba66-59c1-a8b3-8c223d9bba2a",
+      "name": "Mensagem válida?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        880,
+        0
+      ],
+      "notes": "Deixa passar só mensagens de clientes. Avisos de entrega e de leitura param aqui.",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "operation": "send",
+        "phoneNumberId": "",
+        "recipientPhoneNumber": "={{ $json.numero }}",
+        "textBody": "={{ $json.resposta }}",
+        "additionalFields": {}
+      },
+      "id": "7665bf8a-aa99-5b77-b82e-dad7914b5e74",
+      "name": "Enviar a resposta",
+      "type": "n8n-nodes-base.whatsApp",
+      "typeVersion": 1.1,
+      "position": [
+        1100,
+        -20
+      ],
+      "notes": "Envia a resposta ao cliente. Escolha a credencial e o número do negócio.",
+      "notesInFlow": true,
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "8cf4d201-e48e-5a9e-8f95-4e4f3279de5d",
+              "leftValue": "={{ $('Escolher a resposta').first().json.chamar_pessoa }}",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "44ded28e-7d97-5730-ad2d-459018cc6e61",
+      "name": "Chamar uma pessoa?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1320,
+        -20
+      ],
+      "notes": "Segue só quando a pergunta não tem resposta pronta, o cliente pediu uma pessoa ou pediu para sair.",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "operation": "send",
+        "phoneNumberId": "",
+        "recipientPhoneNumber": "={{ $('Escolher a resposta').first().json.numero_da_equipe }}",
+        "textBody": "={{ $('Escolher a resposta').first().json.aviso_equipe }}",
+        "additionalFields": {}
+      },
+      "id": "824dfa5c-2c53-5b37-9e27-f4fd60bb8e95",
+      "name": "Avisar a equipe",
+      "type": "n8n-nodes-base.whatsApp",
+      "typeVersion": 1.1,
+      "position": [
+        1540,
+        -40
+      ],
+      "notes": "Manda para a equipe o nome, o número e a mensagem do cliente. Leia a nota ao lado sobre a regra das 24 horas.",
+      "notesInFlow": true,
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000
+    }
+  ],
+  "connections": {
+    "Mensagem do WhatsApp": {
+      "main": [
+        [
+          {
+            "node": "Configuração",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Configuração": {
+      "main": [
+        [
+          {
+            "node": "Respostas prontas",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Respostas prontas": {
+      "main": [
+        [
+          {
+            "node": "Escolher a resposta",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Escolher a resposta": {
+      "main": [
+        [
+          {
+            "node": "Mensagem válida?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mensagem válida?": {
+      "main": [
+        [
+          {
+            "node": "Enviar a resposta",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Enviar a resposta": {
+      "main": [
+        [
+          {
+            "node": "Chamar uma pessoa?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Chamar uma pessoa?": {
+      "main": [
+        [
+          {
+            "node": "Avisar a equipe",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "America/Sao_Paulo"
+  },
+  "pinData": {},
+  "active": false,
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": []
+}
