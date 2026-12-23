@@ -162,7 +162,7 @@
       var velha = cena.querySelector('.tri-foto:not(.sai)'), nova = velha.cloneNode();
       nova.src = endereco(k); nova.classList.remove('entra');
       cena.querySelectorAll('.tri-foto.sai').forEach(function (i) { i.remove(); });
-      if (semMovimento || cena.cena) { velha.replaceWith(nova); return; }
+      if (semMovimento || cena.classList.contains('viva')) { velha.replaceWith(nova); return; }
       cena.style.setProperty('--lado', lado); velha.classList.remove('entra'); velha.classList.add('sai'); nova.classList.add('entra');
       cena.insertBefore(nova, velha); velha.addEventListener('animationend', function () { velha.remove(); });
     }
@@ -201,12 +201,12 @@
   // Cenário do fundo: escurece ao descer a página
   var mundo = document.querySelector('.mundo');
   if (mundo) {
-    var desce = function () { mundo.style.setProperty('--desce', Math.min(1, window.scrollY / (window.innerHeight * .8)).toFixed(3)); };
+    var antes = '', desce = function () { var v = Math.min(1, window.scrollY / (window.innerHeight * .8)).toFixed(3); if (v !== antes) mundo.style.setProperty('--desce', antes = v); };
     window.addEventListener('scroll', desce, { passive: true }); desce();
   }
 
-  // 3D ao vivo: só depois que a página carregou, e só quando o aparelho aguenta.
-  // Senão, o fundo vira um vídeo do mesmo cenário e os objetos ficam na imagem parada.
+  // 3D ao vivo: só depois que a página abriu, e só quando o aparelho aguenta. Ele se monta e se mexe em fios separados (assets/cena.js), um para o fundo e um para os objetos;
+  // aqui ficam só os recados: tamanho, rolagem, ponteiro. Sem placa de vídeo, o fundo vira um vídeo do mesmo cenário e os objetos ficam na imagem parada.
   (function () {
     var rede = navigator.connection || {}, eu = document.querySelector('script[src*="assets/site.js"]');
     if (!document.querySelector('[data-cena]') || semMovimento || rede.saveData || /2g/.test(rede.effectiveType || '') || !eu) return;
@@ -222,20 +222,66 @@
       var p = v.play(); if (p && p.catch) p.catch(function () {});
     };
     if (mundo) mundo.addEventListener('cena:parou', filme);
-    // Computador sem placa de vídeo desenha o 3D no processador e trava a página: nem baixa.
-    var temPlaca = function () {
-      if (window.cenaForca) return true;
-      var g = window.WebGL2RenderingContext && document.createElement('canvas').getContext('webgl2', { failIfMajorPerformanceCaveat: true }); if (!g) return false;
-      var i = g.getExtension('WEBGL_debug_renderer_info'), nome = String(g.getParameter(i ? i.UNMASKED_RENDERER_WEBGL : g.RENDERER)), x = g.getExtension('WEBGL_lose_context');
-      if (x) x.loseContext();
-      return !/swiftshader|llvmpipe|softpipe|software|basic render/i.test(nome);
+
+    var fios = {}, cenas = {}, numero = 0, pedidos = {}, acabou = false;
+    function monta(el) {
+      var id = ++numero, tipo = el.dataset.cena, fundo = tipo === 'mundo', fio = fios[fundo] || (fios[fundo] = novoFio()), tela = document.createElement('canvas'), limpa = [], naTela = true;
+      var manda = function (faz, v) { fio.postMessage({ id: id, faz: faz, v: v }); };
+      var pede = function (faz, v) { return new Promise(function (ok) { var n = ++numero; pedidos[n] = ok; manda(faz, faz === 'quadro' ? [v, n] : n); }); };
+      var ouve = function (alvo, nome, f) { alvo.addEventListener(nome, f, { passive: true }); limpa.push(function () { alvo.removeEventListener(nome, f); }); };
+      var ver = function () { manda('ver', naTela && !document.hidden); };
+      tela.className = fundo ? 'mundo-tela' : 'tri-tela'; tela.setAttribute('aria-hidden', 'true');
+      var fora = tela.transferControlToOffscreen(); el.appendChild(tela);
+      var tomada = function () { var m = document.querySelector('[data-tomada]'); return m ? m.dataset.tomada : 'geral'; };
+      fio.postMessage({ id: id, faz: 'monta', tela: fora, o: {
+        tipo: tipo, forca: window.cenaForca, w: el.clientWidth, h: el.clientHeight, dpr: window.devicePixelRatio || 1, ver: !document.hidden, y: window.scrollY, alt: document.documentElement.scrollHeight,
+        tomada: tomada(), objeto: el.dataset.objeto, zoom: +el.dataset.zoom || 1, todos: tipo === 'objeto' && !!el.closest('.escolha')
+      } }, [fora]);
+      var c = cenas[id] = {
+        el: el, fundo: fundo,
+        fim: function (avisa) { limpa.forEach(function (f) { f(); }); delete cenas[id]; el.classList.remove('viva'); el.cena = null; tela.remove(); if (avisa) { el.dataset.parou = '1'; el.dispatchEvent(new CustomEvent('cena:parou')); } },
+        tomada: function () { if (fundo) manda('tomada', tomada()); }
+      };
+      el.cena = {
+        troca: function (nome, lado) { manda('troca', [nome, lado]); }, para: function () { manda('para'); }, liga: function () { manda('liga'); },
+        quadro: function (t) { return pede('quadro', t); }, estado: function () { return pede('estado'); }
+      };
+      c.solta = function () { manda('solta'); c.fim(); };
+      ouve(document, 'visibilitychange', ver);
+      var ro = new ResizeObserver(function (i) { var r = i[0].contentRect; if (r.width && r.height) manda('mede', [Math.round(r.width), Math.round(r.height)]); }); ro.observe(el); limpa.push(function () { ro.disconnect(); });
+      var ponto = function (e) { var dedo = e.pointerType === 'touch'; if (fundo || !dedo) manda('ponto', [e.clientX / window.innerWidth * 2 - 1, 1 - e.clientY / window.innerHeight * 2, dedo]); };
+      ouve(window, 'pointermove', ponto);
+      if (fundo) {
+        var alt = document.documentElement.scrollHeight, rola = function () { manda('rola', [window.scrollY, alt]); };
+        var rp = new ResizeObserver(function () { alt = document.documentElement.scrollHeight; rola(); }); rp.observe(document.body); limpa.push(function () { rp.disconnect(); });
+        ouve(window, 'pointerdown', ponto); ouve(window, 'scroll', rola);
+      } else {
+        var io = new IntersectionObserver(function (i) { naTela = i[i.length - 1].isIntersecting; ver(); }, { rootMargin: '60px' }); io.observe(el); limpa.push(function () { io.disconnect(); });
+      }
+    }
+    function semCena() { acabou = true; Object.keys(fios).forEach(function (k) { fios[k].terminate(); }); Object.keys(cenas).forEach(function (k) { cenas[k].fim(true); }); filme(); }
+    function novoFio() {
+      var f = new Worker(eu.getAttribute('src').replace('site.js', 'cena.js')); f.onerror = semCena;
+      f.onmessage = function (e) {
+        var d = e.data, c = cenas[d.id]; if (d.sem) return semCena(); if (!c) return;
+        if (d.pronto) requestAnimationFrame(function () { requestAnimationFrame(function () { if (cenas[d.id]) c.el.classList.add('viva'); }); });
+        if (d.parou) c.fim(true);
+        if ((d.pronto || d.parou) && c.fundo) objetos();
+        if (d.n && pedidos[d.n]) { pedidos[d.n](d.estado); delete pedidos[d.n]; }
+      };
+      return f;
+    }
+    function novos(quais) { document.querySelectorAll(quais).forEach(function (el) { if (!acabou && el.clientWidth && !el.cena && !el.dataset.parou) monta(el); }); }
+    function objetos() { novos('[data-cena]:not([data-cena="mundo"])'); }
+    // Um de cada vez: os objetos só começam quando o fundo já está na tela. Chamar de novo (a prévia troca de página sem recarregar) solta as cenas que saíram e monta as novas.
+    var abre = function () {
+      if (acabou || !window.Worker || !window.ResizeObserver || !HTMLCanvasElement.prototype.transferControlToOffscreen) return semCena();
+      Object.keys(cenas).forEach(function (k) { var c = cenas[k]; c.el.isConnected ? c.tomada() : c.solta(); });
+      try { novos('[data-cena="mundo"]'); if (!mundo || mundo.classList.contains('viva') || mundo.dataset.parou) objetos(); } catch (e) { semCena(); }
     };
-    var carrega = function () {
-      if (window.cenaMonta) return window.cenaMonta();
-      if (!temPlaca()) return filme();
-      var s = document.createElement('script'); s.src = eu.getAttribute('src').replace('site.js', 'cena.js'); s.onerror = filme; document.body.appendChild(s);
-    };
-    var espera = function () { window.requestIdleCallback ? requestIdleCallback(carrega, { timeout: 1200 }) : setTimeout(carrega, 250); };
+    // Espera a entrada da página terminar: o fundo já está na tela como imagem, e ninguém percebe a troca.
+    var carrega = function () { if (window.cenaMonta) return window.cenaMonta(); window.cenaMonta = abre; abre(); };
+    var espera = function () { setTimeout(function () { window.requestIdleCallback ? requestIdleCallback(carrega, { timeout: 800 }) : carrega(); }, 700); };
     document.readyState === 'complete' ? espera() : window.addEventListener('load', espera);
   })();
 
