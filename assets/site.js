@@ -26,6 +26,11 @@
       });
     }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
     alvos.forEach(function (el) { obs.observe(el); });
+    // Animação que se repete só roda enquanto o bloco está na tela
+    var vista = new IntersectionObserver(function (itens) {
+      itens.forEach(function (it) { it.target.classList.toggle('fora', !it.isIntersecting); });
+    }, { rootMargin: '80px 0px' });
+    document.querySelectorAll('.fluxo, .vitrine, .linha-fluxo, .insta, .acoes, .cta-caixa').forEach(function (el) { vista.observe(el); });
   } else {
     alvos.forEach(function (el) { el.classList.add('visto'); });
   }
@@ -41,7 +46,7 @@
     function para() {
       clearTimeout(relogio);
       paineis.forEach(function (p) {
-        p.classList.remove('rodando');
+        p.classList.remove('rodando', 'acabou');
         p.querySelectorAll('.on, .agora').forEach(function (e) { e.classList.remove('on', 'agora'); });
         var nome = p.querySelector('.cel-nome small');
         if (nome && nome.dataset.texto) nome.textContent = nome.dataset.texto;
@@ -59,7 +64,7 @@
       (function passo() {
         var antes = p.querySelector('.agora');
         if (antes) antes.classList.remove('agora');
-        if (k >= seq.length) return;
+        if (k >= seq.length) { p.classList.add('acabou'); return; }
         var item = seq[k], num = +item.slice(1), espera = 800;
         k++;
         if (item[0] === 'n') { etapas[num].classList.add('on', 'agora'); }
@@ -98,7 +103,7 @@
     var faixa = v.querySelector('.vit-troca'), botoes = [].slice.call(faixa.querySelectorAll('button'));
     var telas = [].slice.call(v.querySelectorAll('.vit-tela'));
     var link = v.querySelector('.vit-pe a'), voltas = 0, manual = false, atual = -1, pedido = 0;
-    function traz(k) { telas.forEach(function (t) { var img = t.children[k]; if (img.dataset.src) { img.src = img.dataset.src; img.removeAttribute('data-src'); } }); }
+    function traz(k) { telas.forEach(function (t) { var img = t.children[k]; if (img.dataset.src) { img.srcset = img.dataset.srcset; img.src = img.dataset.src; img.removeAttribute('data-src'); } }); }
     function marca(k) {
       botoes.forEach(function (b, i) { b.setAttribute('aria-pressed', i === k ? 'true' : 'false'); });
       link.setAttribute('href', botoes[k].dataset.abre);
@@ -152,6 +157,28 @@
     atual = -1; troca(0); marca(0); setTimeout(function () { traz(1); }, 2500);
   });
 
+  // A planilha que vira CRM e planner: anda sozinha enquanto está na tela, duas voltas. Com o ponteiro num atalho, mostra aquele.
+  document.querySelectorAll('.vira').forEach(function (v) {
+    var portas = [].slice.call(v.querySelectorAll('.vira-portas a')), ordem = ['planilha', 'crm', 'planner'], tempo = [2800, 3600, 3600];
+    var atual = 0, trocas = 0, naTela = false, preso = false, relogio = null;
+    function mostra(c) { v.dataset.cena = c; atual = ordem.indexOf(c); portas.forEach(function (p) { p.classList.toggle('on', p.dataset.cena === c); }); }
+    function anda() {
+      clearTimeout(relogio);
+      if (semMovimento || preso || !naTela || document.hidden || trocas >= 5) return;
+      relogio = setTimeout(function () { trocas++; mostra(ordem[(atual + 1) % 3]); anda(); }, tempo[atual]);
+    }
+    if (semMovimento) mostra('crm');
+    portas.forEach(function (p) {
+      function prende() { preso = true; clearTimeout(relogio); mostra(p.dataset.cena); }
+      function solta() { var f = portas.indexOf(document.activeElement); preso = f >= 0; if (preso) mostra(portas[f].dataset.cena); else anda(); }
+      p.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') prende(); }); p.addEventListener('pointerleave', solta);
+      p.addEventListener('focus', prende); p.addEventListener('blur', solta);
+    });
+    document.addEventListener('visibilitychange', anda);
+    if (!('IntersectionObserver' in window)) return;
+    new IntersectionObserver(function (itens) { naTela = itens[itens.length - 1].isIntersecting; anda(); }, { threshold: .5 }).observe(v.querySelector('.vira-palco'));
+  });
+
   // Automações: cada tarefa traz o seu objeto. Sem JavaScript, a lista leva direto para a página de cada uma.
   document.querySelectorAll('.escolha').forEach(function (v) {
     var links = [].slice.call(v.querySelectorAll('.esc-lista a')), fichas = [].slice.call(v.querySelectorAll('.esc-ficha'));
@@ -198,10 +225,36 @@
     fichas[0].classList.add('chega'); agenda();
   });
 
+  // Aba Sites: o site se monta conforme a página desce. Aqui a rolagem vira andamento (0 na abertura, 1 a 8 nos passos), os textos aparecem e somem
+  // e, sem 3D, a foto de cada passo troca. A cena lê o mesmo andamento em `montagem.andamento()`.
+  var mundo = document.querySelector('.mundo'), montagem = document.querySelector('.obra');
+  if (montagem) (function () {
+    var passos = [].slice.call(montagem.querySelectorAll('.obra-passo')), textos = passos.map(function (e) { return e.firstElementChild; }), caixa = montagem.querySelector('.obra-fotos'), fotos = [].slice.call(caixa.children), meio = [], fim = 0, alto = 1, ultimo = '';
+    function mede() {
+      alto = window.innerHeight; var y = window.scrollY;
+      meio = passos.map(function (e, k) { var r = e.getBoundingClientRect(); fim = r.bottom + y - alto; return k ? r.top + y + (r.height - alto) / 2 : 0; });
+      ultimo = ''; pinta();
+    }
+    montagem.andamento = function () {
+      var y = window.scrollY, k = 0; while (k < meio.length - 1 && y >= meio[k + 1]) k++;
+      return [k === meio.length - 1 ? k : k + Math.max(0, (y - meio[k]) / (meio[k + 1] - meio[k])), Math.max(0, (y - fim) / alto)];
+    };
+    function traz(k) { var f = fotos[k]; if (!f) return; var i = f.lastElementChild, s = f.firstElementChild; if (i.dataset.src) { s.srcset = s.dataset.srcset; i.src = i.dataset.src; i.removeAttribute('data-src'); } }
+    function pinta() {
+      var a = montagem.andamento(), p = a[0], s = a[1], agora = p.toFixed(3) + ' ' + s.toFixed(3); if (agora === ultimo) return; ultimo = agora;
+      textos.forEach(function (e, k) { var d = Math.abs(p - k), o = Math.max(0, Math.min(1, (.56 - d) / .22)); if (k === passos.length - 1 && p >= k) o = 1; e.style.opacity = o.toFixed(3); e.style.visibility = o ? '' : 'hidden'; });
+      [mundo, caixa].forEach(function (e) { if (e) e.style.setProperty('--lado', Math.max(0, Math.min(1, (passos.length - 1 - p) * 1.4)).toFixed(3)); });
+      if (mundo && mundo.classList.contains('viva')) return;
+      var k = Math.round(p); traz(k); traz(k + 1); fotos.forEach(function (f, n) { f.classList.toggle('on', n === k); }); caixa.style.transform = s ? 'translateY(' + (-s * 100).toFixed(2) + '%)' : ''; caixa.style.visibility = s > 1 ? 'hidden' : '';
+    }
+    window.addEventListener('scroll', pinta, { passive: true }); window.addEventListener('resize', mede); window.addEventListener('load', mede);
+    if (mundo) mundo.addEventListener('cena:parou', function () { ultimo = ''; pinta(); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(mede); montagem.mede = mede; mede();
+  })();
+
   // Cenário do fundo: escurece ao descer a página
-  var mundo = document.querySelector('.mundo');
   if (mundo) {
-    var antes = '', desce = function () { var v = Math.min(1, window.scrollY / (window.innerHeight * .8)).toFixed(3); if (v !== antes) mundo.style.setProperty('--desce', antes = v); };
+    var antes = '', desce = function () { var o = document.querySelector('.obra'), v = (o && o.andamento ? Math.min(1, o.andamento()[1]) : Math.min(1, window.scrollY / (window.innerHeight * .8))).toFixed(3); if (v !== antes) mundo.style.setProperty('--desce', antes = v); };
     window.addEventListener('scroll', desce, { passive: true }); desce();
   }
 
@@ -211,7 +264,7 @@
     var rede = navigator.connection || {}, eu = document.querySelector('script[src*="assets/site.js"]');
     if (!document.querySelector('[data-cena]') || semMovimento || rede.saveData || /2g/.test(rede.effectiveType || '') || !eu) return;
     var filme = function () {
-      if (!mundo || mundo.querySelector('video')) return;
+      if (!mundo || mundo.querySelector('video') || document.querySelector('.obra')) return;
       var v = document.createElement('video'), cel = window.matchMedia('(max-aspect-ratio: 4/5)').matches;
       v.muted = v.loop = v.autoplay = v.playsInline = true; v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.tabIndex = -1;
       v.addEventListener('playing', function () { mundo.classList.add('filme'); });
@@ -224,7 +277,15 @@
     if (mundo) mundo.addEventListener('cena:parou', filme);
 
     var fios = {}, cenas = {}, numero = 0, pedidos = {}, acabou = false;
-    function monta(el) {
+    // As imagens da montagem saem daqui, já como arquivo, e vão prontas para o fio da cena
+    var pasta = function (arq) { var u = eu.getAttribute('src'); return u.slice(0, u.indexOf('site.js')) + arq + (u.match(/\?v=.*/) || [''])[0]; };
+    var busca = function (nomes, onde) { var o = {}; return Promise.all(nomes.map(function (n) { return fetch(pasta(onde.replace('*', n))).then(function (r) { if (!r.ok) throw r.status; return r.blob(); }).then(function (b) { o[n] = b; }); })).then(function () { return o; }); };
+    function fundoDaMontagem(el, mt) {
+      el.cena = { espera: 1 };
+      busca(['pecas', 'foto', 'cel'], '3d/monta-*.webp').then(function (o) { el.cena = null; if (!acabou && mt.isConnected) monta(el, mt, o); }, function () { el.cena = null; el.dataset.parou = '1'; el.dispatchEvent(new CustomEvent('cena:parou')); });
+    }
+    function monta(el, mt, pecas) {
+      if (!mt && el.dataset.cena === 'mundo' && (mt = document.querySelector('.obra')) && mt.andamento) return fundoDaMontagem(el, mt);
       var id = ++numero, tipo = el.dataset.cena, fundo = tipo === 'mundo', fio = fios[fundo] || (fios[fundo] = novoFio()), tela = document.createElement('canvas'), limpa = [], naTela = true;
       var manda = function (faz, v) { fio.postMessage({ id: id, faz: faz, v: v }); };
       var pede = function (faz, v) { return new Promise(function (ok) { var n = ++numero; pedidos[n] = ok; manda(faz, faz === 'quadro' ? [v, n] : n); }); };
@@ -235,10 +296,10 @@
       var tomada = function () { var m = document.querySelector('[data-tomada]'); return m ? m.dataset.tomada : 'geral'; };
       fio.postMessage({ id: id, faz: 'monta', tela: fora, o: {
         tipo: tipo, forca: window.cenaForca, w: el.clientWidth, h: el.clientHeight, dpr: window.devicePixelRatio || 1, ver: !document.hidden, y: window.scrollY, alt: document.documentElement.scrollHeight,
-        tomada: tomada(), objeto: el.dataset.objeto, zoom: +el.dataset.zoom || 1, todos: tipo === 'objeto' && !!el.closest('.escolha')
+        tomada: tomada(), monta: mt ? mt.andamento() : null, pecas: pecas, objeto: el.dataset.objeto, zoom: +el.dataset.zoom || 1, todos: tipo === 'objeto' && !!el.closest('.escolha')
       } }, [fora]);
       var c = cenas[id] = {
-        el: el, fundo: fundo,
+        el: el, fundo: fundo, monta: mt || null,
         fim: function (avisa) { limpa.forEach(function (f) { f(); }); delete cenas[id]; el.classList.remove('viva'); el.cena = null; tela.remove(); if (avisa) { el.dataset.parou = '1'; el.dispatchEvent(new CustomEvent('cena:parou')); } },
         tomada: function () { if (fundo) manda('tomada', tomada()); }
       };
@@ -252,7 +313,11 @@
       var ponto = function (e) { var dedo = e.pointerType === 'touch'; if (fundo || !dedo) manda('ponto', [e.clientX / window.innerWidth * 2 - 1, 1 - e.clientY / window.innerHeight * 2, dedo]); };
       ouve(window, 'pointermove', ponto);
       if (fundo) {
-        var alt = document.documentElement.scrollHeight, rola = function () { manda('rola', [window.scrollY, alt]); };
+        var alt = document.documentElement.scrollHeight, rola = function () {
+          manda('rola', [window.scrollY, alt]); if (!mt || !mt.isConnected) return;
+          var a = mt.andamento(); manda('andamento', a);
+          if (!mt.outros && a[0] > 3) { mt.outros = 1; busca(['barbearia', 'academia', 'advocacia', 'construcao'], 'projetos/site-*-960.webp').then(function (o) { manda('outros', o); }, function () {}); }
+        };
         var rp = new ResizeObserver(function () { alt = document.documentElement.scrollHeight; rola(); }); rp.observe(document.body); limpa.push(function () { rp.disconnect(); });
         ouve(window, 'pointerdown', ponto); ouve(window, 'scroll', rola);
       } else {
@@ -276,7 +341,7 @@
     // Um de cada vez: os objetos só começam quando o fundo já está na tela. Chamar de novo (a prévia troca de página sem recarregar) solta as cenas que saíram e monta as novas.
     var abre = function () {
       if (acabou || !window.Worker || !window.ResizeObserver || !HTMLCanvasElement.prototype.transferControlToOffscreen) return semCena();
-      Object.keys(cenas).forEach(function (k) { var c = cenas[k]; c.el.isConnected ? c.tomada() : c.solta(); });
+      Object.keys(cenas).forEach(function (k) { var c = cenas[k]; c.el.isConnected && (!c.fundo || c.monta === document.querySelector('.obra')) ? c.tomada() : c.solta(); });
       try { novos('[data-cena="mundo"]'); if (!mundo || mundo.classList.contains('viva') || mundo.dataset.parou) objetos(); } catch (e) { semCena(); }
     };
     // Espera a entrada da página terminar: o fundo já está na tela como imagem, e ninguém percebe a troca.
@@ -342,7 +407,7 @@
   var flutua = document.querySelector('.flutua');
   if (flutua && 'IntersectionObserver' in window) {
     var perto = new Set();
-    var ajusta = function () { flutua.classList.toggle('mostra', window.scrollY > window.innerHeight * 0.8 && !perto.size); };
+    var ajusta = function () { flutua.classList.toggle('mostra', window.scrollY > window.innerHeight * 0.8 && !perto.size && !(montagem && montagem.andamento()[1] < .5)); };
     var vigia = new IntersectionObserver(function (itens) {
       itens.forEach(function (i) { if (i.isIntersecting) perto.add(i.target); else perto.delete(i.target); });
       ajusta();
