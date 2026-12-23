@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Salão Exemplo · Simulação</title>
+<meta name="description" content="Site de exemplo (simulação) de um salão de beleza: escolha dos serviços e do dia, fotos, endereço, horário e agendamento pelo WhatsApp.">
+<style>
+@font-face { font-family: "Cormorant Garamond"; font-weight: 500; src: url("fontes/CormorantGaramond-500.ttf"); font-display: swap; }
+@font-face { font-family: "Cormorant Garamond"; font-weight: 500; font-style: italic; src: url("fontes/CormorantGaramond-500i.ttf"); font-display: swap; }
+@font-face { font-family: "Jost"; font-weight: 400; src: url("fontes/Jost-400.ttf"); font-display: swap; }
+@font-face { font-family: "Jost"; font-weight: 500; src: url("fontes/Jost-500.ttf"); font-display: swap; }
+:root { --parede: #13242A; --parede-2: #1C343C; --blush: #EBC9BB; --papel: #FFFFFF; --tinta: #14252B; --apoio: #56676D; --linha: #D3DCDF; --po: #F5EDEA; }
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 60px; }
+img { display: block; width: 100%; height: 100%; object-fit: cover; }
+figure { overflow: hidden; }
+a { color: inherit; }
+.largura { width: min(1120px, 100% - 40px); margin-inline: auto; }
+.aviso { position: sticky; top: 0; z-index: 20; padding: 8px 16px; font-weight: 600; font-size: 14px; line-height: 1.5; text-align: center; }
+.botao { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 13px 26px; font-weight: 600; line-height: 1.25; text-decoration: none; transition: background-color .15s; }
+.botao svg { width: 20px; height: 20px; flex: none; }
+.botao:focus-visible, a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+.horas { width: 100%; border-collapse: collapse; } .horas td { padding: 5px 0; } .horas td:last-child { text-align: right; }
+footer { padding: 28px 0 100px; font-size: 14px; } footer p + p { margin-top: 8px; }
+.flutuante { position: fixed; right: 16px; bottom: 16px; z-index: 15; display: none; opacity: 0; visibility: hidden; transition: opacity .2s, visibility .2s; box-shadow: 0 10px 28px rgba(0, 0, 0, .28); } .flutuante.visivel { opacity: 1; visibility: visible; }
+@media (max-width: 860px) { .flutuante { display: inline-flex; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+body { background: var(--papel); color: var(--tinta); font: 400 18px/1.6 "Jost", system-ui, sans-serif; }
+h1, h2, h3, .marca { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 500; line-height: .96; letter-spacing: -.02em; }
+.aviso { background: var(--blush); color: var(--tinta); font-weight: 500; }
+.capa { position: relative; min-height: min(100vh - 37px, 840px); display: flex; flex-direction: column; background: var(--parede); color: #FFFFFF; overflow: hidden; }
+.capa figure { position: absolute; inset: 0 0 0 auto; width: 66%; } .capa figure img { object-position: 60% 62%; } .capa figure::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--parede), rgba(19, 36, 42, .72) 13%, rgba(19, 36, 42, 0) 40%); }
+.topo { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 26px 0; }
+.marca { font-size: 34px; font-style: italic; text-decoration: none; }
+.topo nav { display: flex; gap: 28px; } .topo nav a { font-size: 16px; text-decoration: none; } .topo nav a:hover { text-decoration: underline; text-underline-offset: 6px; }
+.capa-in { position: relative; z-index: 1; margin-block: auto clamp(44px, 7vw, 96px); } .capa h1 { font-size: clamp(66px, 8.8vw, 138px); font-style: italic; max-width: 5.4ch; line-height: .84; } .capa p { max-width: 24em; margin: 30px 0 32px; font-size: 19px; color: #DCE6E8; }
+.botao { background: var(--blush); color: var(--tinta); border-radius: 999px; font-weight: 500; } .botao:hover { background: #FFFFFF; }
+section { padding: clamp(64px, 9vw, 120px) 0; } h2 { font-size: clamp(50px, 7vw, 98px); }
+.monta .largura { display: grid; grid-template-columns: 1.15fr .85fr; gap: 40px clamp(32px, 7vw, 104px); align-items: start; }
+.servicos { margin-top: 40px; border: 0; padding: 0; } .servicos legend, .dia legend { padding: 0; color: var(--apoio); font-size: 16px; }
+.servicos label { position: relative; display: grid; grid-template-columns: 1fr auto; gap: 2px 20px; align-items: center; padding: 20px 0; border-bottom: 1px solid var(--linha); cursor: pointer; } .servicos b { font: 500 36px/1.05 "Cormorant Garamond", Georgia, serif; letter-spacing: -.015em; } .servicos span { grid-column: 1; color: var(--apoio); }
+.servicos input, .dia input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; } .servicos i { grid-column: 2; grid-row: 1 / 3; width: 34px; height: 34px; border: 1.5px solid var(--tinta); border-radius: 50%; display: grid; place-items: center; transition: background-color .2s; } .servicos i::after { content: ""; width: 14px; height: 7px; margin-top: -3px; border: solid var(--tinta); border-width: 0 0 2px 2px; transform: rotate(-45deg); opacity: 0; } .servicos input:checked ~ i { background: var(--blush); } .servicos input:checked ~ i::after { opacity: 1; } .servicos input:checked ~ b { font-style: italic; } .servicos input:focus-visible ~ i { outline: 3px solid var(--tinta); outline-offset: 3px; }
+.pedido { position: sticky; top: 60px; background: var(--parede); color: #FFFFFF; padding: clamp(26px, 3.4vw, 44px); } .pedido h3 { font-size: 42px; font-style: italic; } .pedido p { margin: 14px 0 26px; min-height: 5.4em; font-size: 18px; color: #DCE6E8; } .pedido .botao { width: 100%; }
+.dia { display: flex; flex-wrap: wrap; gap: 8px; border: 0; padding: 0; margin: 22px 0 0; } .dia legend { margin-bottom: 10px; color: #B9C9CD; } .dia label { position: relative; } .dia span { display: grid; place-items: center; min-height: 44px; padding: 0 18px; border: 1px solid #55707A; border-radius: 999px; } .dia input:checked + span { background: #FFFFFF; color: var(--tinta); border-color: #FFFFFF; } .dia input:focus-visible + span { outline: 3px solid var(--blush); outline-offset: 2px; }
+.fotos { padding: 0; display: grid; grid-template-columns: 1.7fr 1fr; } .fotos figure { height: clamp(300px, 48vw, 700px); }
+.onde { background: var(--po); } .onde .largura { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 40px; } .onde h3 { font-size: 30px; margin-bottom: 10px; } address { font-style: normal; }
+footer { color: var(--apoio); }
+@media (max-width: 860px) {
+  .topo nav { display: none; } .capa { min-height: 700px; } .capa figure { width: 100%; height: 480px; bottom: auto; } .capa figure img { object-position: 34% 50%; } .capa figure::after { background: linear-gradient(0deg, var(--parede), rgba(19, 36, 42, 0) 46%), linear-gradient(180deg, rgba(19, 36, 42, .7), rgba(19, 36, 42, 0) 26%); } .capa-in { margin-bottom: 38px; } .capa h1 { font-size: 17.4vw; max-width: none; } .capa p { margin: 20px 0 24px; font-size: 18px; }
+  .monta .largura, .onde .largura { grid-template-columns: 1fr; } .pedido { position: static; margin-inline: -20px; } .pedido p { min-height: 0; } .fotos { grid-template-columns: 1.3fr 1fr; } .fotos figure { height: 74vw; }
+}
+</style>
+</head>
+<body>
+<div class="aviso">Simulação: site de exemplo. Nome, endereço e telefone não são reais.</div>
+<main id="inicio">
+<div class="capa">
+  <figure><img src="fotos/espelhos.jpg" alt="Cadeiras pretas de frente para espelhos redondos em uma parede escura"></figure>
+  <header class="largura topo"><a class="marca" href="#inicio">Salão Exemplo</a><nav aria-label="Seções"><a href="#servicos">Serviços</a><a href="#onde">Endereço e horário</a></nav></header>
+  <div class="largura capa-in">
+    <h1>Seu horário, sem espera.</h1>
+    <p>Escolha os serviços e o melhor período. A mensagem sai escrita, e o salão responde com os horários livres.</p>
+    <a class="botao" href="#servicos">Montar meu horário</a>
+  </div>
+</div>
+
+<section id="servicos" class="monta"><form class="largura" onsubmit="return false">
+  <div><h2>O que vamos fazer?</h2>
+    <fieldset class="servicos"><legend>Pode escolher mais de um</legend>
+      <label><input type="checkbox" name="s" value="corte e escova"><b>Corte e escova</b><span>Com lavagem e finalização.</span><i></i></label>
+      <label><input type="checkbox" name="s" value="coloração ou mechas"><b>Coloração e mechas</b><span>Sempre com avaliação antes.</span><i></i></label>
+      <label><input type="checkbox" name="s" value="hidratação"><b>Hidratação</b><span>Para devolver brilho e maciez.</span><i></i></label>
+      <label><input type="checkbox" name="s" value="manicure e pedicure"><b>Manicure e pedicure</b><span>Esmaltação comum ou em gel.</span><i></i></label>
+    </fieldset></div>
+  <div class="pedido"><h3>Seu horário</h3>
+    <fieldset class="dia"><legend>Quando fica melhor?</legend>
+      <label><input type="radio" name="p" value="de manhã"><span>Manhã</span></label><label><input type="radio" name="p" value="à tarde"><span>Tarde</span></label><label><input type="radio" name="p" value="no fim do dia"><span>Fim do dia</span></label><label><input type="radio" name="p" value="no sábado"><span>Sábado</span></label></fieldset>
+    <p id="resumo" aria-live="polite">Escolha um serviço para começar.</p>
+    <a class="botao" id="envia" data-zap href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Vi%20o%20site%20e%20quero%20marcar%20um%20hor%C3%A1rio.%20Quais%20dias%20est%C3%A3o%20livres%3F"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.700-5.100A8.500 8.500 0 1 1 21 11.500Z"/></svg> Agendar pelo WhatsApp</a></div>
+</form></section>
+
+<section class="fotos" aria-label="Fotos do salão">
+  <figure><img src="fotos/arcos.jpg" alt="Salão com nichos em arco, cadeiras e piso de madeira, em preto e branco" loading="lazy"></figure>
+  <figure><img src="fotos/ramos.jpg" alt="Ramos secos em um vaso branco canelado" loading="lazy"></figure>
+</section>
+
+<section id="onde" class="onde"><div class="largura">
+  <h2>Vem com calma</h2>
+  <div><h3>Endereço</h3><address>Avenida de Exemplo, 200, sala 3<br>Centro · Cidade Exemplo</address></div>
+  <div><h3>Horário</h3><table class="horas"><tr><td>Terça a sexta</td><td>9h às 19h</td></tr><tr><td>Sábado</td><td>8h às 17h</td></tr><tr><td>Domingo e segunda</td><td>Fechado</td></tr></table></div>
+</div></section>
+</main>
+<footer><div class="largura"><p><strong>Simulação.</strong> Site de exemplo feito por Gabriel Beitum. O salão, o endereço e o número de WhatsApp não existem.</p><p>Fotos: Greg Trowman, Barney Goodman e Serafima Lazarenko.</p></div></footer>
+<a class="botao flutuante" data-zap href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Vi%20o%20site%20e%20quero%20marcar%20um%20hor%C3%A1rio.%20Quais%20dias%20est%C3%A3o%20livres%3F"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.700-5.100A8.500 8.500 0 1 1 21 11.500Z"/></svg> Agendar</a>
+<script>
+// Os serviços e o período escolhidos viram o texto da mensagem.
+(function () {
+  var f = document.querySelector('.monta form'), resumo = document.getElementById('resumo'), envia = document.getElementById('envia');
+  f.addEventListener('change', function () {
+    var s = [].slice.call(f.querySelectorAll('[name="s"]:checked')).map(function (i) { return i.value; }), p = f.querySelector('[name="p"]:checked');
+    var lista = s.length > 1 ? s.slice(0, -1).join(', ') + ' e ' + s[s.length - 1] : s[0] || '', quando = p ? ', ' + p.value : '';
+    var texto = s.length ? 'Olá! Quero marcar ' + lista + quando + '. Quais horários estão livres?' : p ? 'Olá! Quero marcar um horário ' + p.value + '. Quais dias estão livres?' : 'Olá! Vi o site e quero marcar um horário. Quais dias estão livres?';
+    resumo.textContent = s.length || p ? 'Vai escrito: “' + texto + '”' : 'Escolha um serviço para começar.';
+    envia.href = 'https://wa.me/5500000000000?text=' + encodeURIComponent(texto);
+  });
+})();
+// O botão flutuante só aparece depois que o botão da capa sai da tela.
+(function () {
+  var capa = document.querySelector('.capa .botao'), f = document.querySelector('.flutuante');
+  if (!('IntersectionObserver' in window)) { f.classList.add('visivel'); return; }
+  new IntersectionObserver(function (e) { f.classList.toggle('visivel', !e[0].isIntersecting && e[0].boundingClientRect.top < 0); }).observe(capa);
+})();
+</script>
+</body>
+</html>

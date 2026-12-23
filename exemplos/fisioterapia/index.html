@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Fisioterapia Exemplo · Simulação</title>
+<meta name="description" content="Site de exemplo (simulação) de uma clínica de fisioterapia: toque onde incomoda, veja o que contar e marque a avaliação.">
+<style>
+@font-face { font-family: "Onest"; font-weight: 400; src: url("fontes/onest-latin-400-normal.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Onest"; font-weight: 600; src: url("fontes/onest-latin-600-normal.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Onest"; font-weight: 800; src: url("fontes/onest-latin-800-normal.woff2") format("woff2"); font-display: swap; }
+:root { --luz: #FFD2B3; --papel: #FFFFFF; --tinta: #14302D; --apoio: #4F6562; --linha: #D3DEDB; --jardim: #0F3B36; --areia: #F4EEEA; }
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 60px; }
+img { display: block; width: 100%; height: 100%; object-fit: cover; }
+figure { overflow: hidden; }
+a { color: inherit; }
+.largura { width: min(1120px, 100% - 40px); margin-inline: auto; }
+.aviso { position: sticky; top: 0; z-index: 20; padding: 8px 16px; font-weight: 600; font-size: 14px; line-height: 1.5; text-align: center; }
+.botao { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 13px 26px; font-weight: 600; line-height: 1.25; text-decoration: none; transition: background-color .15s; }
+.botao svg { width: 20px; height: 20px; flex: none; }
+.botao:focus-visible, a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+.horas { width: 100%; border-collapse: collapse; } .horas td { padding: 5px 0; } .horas td:last-child { text-align: right; }
+footer { padding: 28px 0 100px; font-size: 14px; } footer p + p { margin-top: 8px; }
+.flutuante { position: fixed; right: 16px; bottom: 16px; z-index: 15; display: none; opacity: 0; visibility: hidden; transition: opacity .2s, visibility .2s; box-shadow: 0 10px 28px rgba(0, 0, 0, .28); } .flutuante.visivel { opacity: 1; visibility: visible; }
+@media (max-width: 860px) { .flutuante { display: inline-flex; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+body { background: var(--papel); color: var(--tinta); font: 400 17px/1.6 "Onest", system-ui, sans-serif; }
+h1, h2, h3, .marca { font-weight: 800; letter-spacing: -.045em; line-height: 1; }
+.aviso { background: var(--jardim); color: #FFFFFF; }
+.capa { position: relative; min-height: min(100vh - 37px, 880px); display: flex; flex-direction: column; text-align: center; overflow: hidden; background: #D9D5D3; }
+.capa figure { position: absolute; inset: 0; } .capa figure img { object-position: 47% 0; } .capa figure::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(243, 240, 239, .86) 8%, rgba(243, 240, 239, .3) 34%, rgba(243, 240, 239, 0) 44%), linear-gradient(0deg, rgba(16, 24, 24, .94), rgba(16, 24, 24, .72) 24%, rgba(16, 24, 24, 0) 50%); }
+.topo { position: relative; z-index: 1; display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; padding: 24px 0 0; text-align: left; } .marca { font-size: 23px; text-decoration: none; } .marca small { display: block; margin-top: 7px; font-size: 14px; font-weight: 400; letter-spacing: 0; line-height: 1.4; }
+.topo nav { display: flex; gap: 26px; } .topo nav a { font-weight: 600; font-size: 15px; text-decoration: none; } .topo nav a:hover { text-decoration: underline; text-underline-offset: 5px; }
+.capa h1 { position: relative; z-index: 1; padding: clamp(14px, 3vh, 34px) 20px 0; font-size: clamp(46px, 6.4vw, 96px); }
+.capa-pe { position: relative; z-index: 1; margin-top: auto; padding: 0 20px clamp(34px, 5vw, 60px); color: #FFFFFF; } .capa-pe p { max-width: 34em; margin: 0 auto 24px; font-size: 19px; }
+.botao { background: var(--jardim); color: #FFFFFF; border-radius: 12px; } .botao:hover { background: #1C5952; } .capa .botao, .toque .botao { background: var(--luz); color: var(--tinta); } .capa .botao:hover, .toque .botao:hover { background: #FFE4D1; }
+.toque { background: var(--jardim); color: #FFFFFF; } .toque .largura { display: grid; grid-template-columns: 1.05fr .95fr; gap: 24px clamp(24px, 6vw, 88px); align-items: center; }
+.toque h2.grande { font-size: clamp(46px, 6.6vw, 92px); max-width: 7ch; }
+.resposta { margin-top: 38px; padding-top: 26px; border-top: 1px solid #3B6B65; min-height: 236px; max-width: 32em; } .resposta[hidden] { display: none; } .resposta h2 { font-size: 34px; margin-bottom: 10px; color: var(--luz); } .resposta p { margin-bottom: 24px; font-size: 18px; color: #DCEAE7; }
+.corpo { position: relative; width: min(100%, 470px); aspect-ratio: 360 / 520; margin-inline: auto; } .corpo svg { width: 100%; height: 100%; }
+.corpo button { position: absolute; transform: translateY(-50%); display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0; border: 0; background: none; color: #FFFFFF; font: 600 18px/1 "Onest", sans-serif; cursor: pointer; white-space: nowrap; } .corpo button i { flex: none; width: 26px; height: 26px; border-radius: 50%; background: #FFFFFF; border: 7px solid var(--jardim); box-shadow: 0 0 0 2px #FFFFFF; transition: transform .2s, background-color .2s; } .corpo button:hover i { transform: scale(1.15); } .corpo button[aria-selected="true"] i { background: #FF7A3D; border-color: #FFFFFF; transform: scale(1.3); box-shadow: 0 0 0 5px rgba(255, 122, 61, .45); } .corpo button[aria-selected="true"] { text-decoration: underline; text-underline-offset: 7px; text-decoration-thickness: 2px; }
+.corpo .esq { flex-direction: row-reverse; }
+.corpo #ca1 { gap: clamp(74px, 25%, 116px); }
+section { padding: clamp(64px, 9vw, 120px) 0; } section h2 { font-size: clamp(40px, 5.4vw, 72px); }
+.urgente { background: var(--luz); padding: 20px 0; } .urgente b { font-weight: 800; }
+.par { padding: 0; } .par-g { display: grid; grid-template-columns: 1fr 1fr; } .par figure { min-height: 660px; } .par-txt { padding: clamp(56px, 7vw, 104px) max(20px, (100vw - 1120px) / 2) clamp(56px, 7vw, 104px) clamp(20px, 5vw, 72px); align-self: center; }
+.aval { margin-top: 36px; list-style: none; padding: 0; } .aval b { display: block; font-size: 24px; letter-spacing: -.025em; margin-bottom: 4px; } .aval li { border-top: 1px solid var(--linha); padding: 20px 0; } .aval span { color: var(--apoio); }
+.leva { background: var(--areia); } .leva .par-txt { padding: clamp(56px, 7vw, 104px) clamp(20px, 5vw, 72px) clamp(56px, 7vw, 104px) max(20px, (100vw - 1120px) / 2); } .leva figure { min-height: 560px; } .leva figure img { object-position: 50% 45%; } .leva ul { list-style: none; padding: 0; margin-top: 32px; } .leva li { padding: 17px 0; border-top: 1px solid #DDD3CC; font-size: 18px; }
+.onde { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 40px; } .onde h3 { font-size: 19px; letter-spacing: -.02em; margin-bottom: 8px; } address { font-style: normal; }
+footer { border-top: 1px solid var(--linha); color: var(--apoio); }
+.par figure { position: relative; overflow: hidden; } .par figure img { position: absolute; inset: 0; }
+@media (max-width: 860px) {
+  .topo nav { display: none; } .capa { min-height: 700px; } .capa h1 { font-size: 13.4vw; padding-top: 26px; } .capa figure::after { background: linear-gradient(180deg, rgba(243, 240, 239, .93) 22%, rgba(243, 240, 239, 0) 48%), linear-gradient(0deg, rgba(16, 24, 24, .94) 14%, rgba(16, 24, 24, 0) 52%); }
+  .toque .largura { grid-template-columns: 1fr; } .toque .txt { display: contents; } .toque h2.grande { order: 1; } .corpo { order: 2; width: min(100%, 340px); } .respostas { order: 3; } .resposta { margin-top: 0; min-height: 0; }
+  .par-g, .onde { grid-template-columns: 1fr; } .par figure { min-height: 0; height: 74vw; } .par-txt, .leva .par-txt { padding-inline: 20px; }
+}
+</style>
+</head>
+<body>
+<div class="aviso">Simulação: site de exemplo. Nome, endereço e telefone não são reais.</div>
+<main id="inicio">
+<div class="capa">
+  <figure><img src="fotos/sala.jpg" alt="Sala ampla de exercícios com colchonetes no chão, luz suave no teto e janelas para o jardim"></figure>
+  <header class="largura topo"><a class="marca" href="#inicio">Fisioterapia Exemplo<small>Nome da Profissional, fisioterapeuta<br>CREFITO-0 000000-F (exemplo)</small></a><nav aria-label="Seções"><a href="#toque">Onde incomoda</a><a href="#avaliacao">A avaliação</a><a href="#levar">O que levar</a><a href="#onde">Endereço</a></nav></header>
+  <h1>Cada corpo no seu ritmo.</h1>
+  <div class="capa-pe"><p>O atendimento começa por uma avaliação, com tempo para ouvir, examinar e combinar o caminho.</p><a class="botao" data-zap href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Vi%20o%20site%20da%20cl%C3%ADnica%20e%20quero%20marcar%20uma%20avalia%C3%A7%C3%A3o.%20Quais%20hor%C3%A1rios%20est%C3%A3o%20livres%3F"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.700-5.100A8.500 8.500 0 1 1 21 11.500Z"/></svg> Marcar avaliação</a></div>
+</div>
+<section id="toque" class="toque"><div class="largura">
+    <div class="txt"><h2 class="grande">Toque onde incomoda.</h2><div class="respostas">
+      <div class="resposta" id="c0" role="tabpanel" aria-labelledby="ca0"><h2>Pescoço</h2><p>Conte se a dor sobe para a cabeça ou desce para o braço, e como você usa o computador e o celular.</p><a class="botao" data-zap href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Estou%20com%20dor%20no%20pesco%C3%A7o%20e%20quero%20marcar%20uma%20avalia%C3%A7%C3%A3o.%20Quais%20hor%C3%A1rios%20est%C3%A3o%20livres%3F"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.700-5.100A8.500 8.500 0 1 1 21 11.500Z"/></svg> Marcar avaliação</a></div>
+      <div class="resposta" id="c1" role="tabpanel" aria-labelledby="ca1" hidden><h2>Coluna</h2><p>Conte se a dor desce para a perna e em que posição ela piora: sentado, em pé ou deitado.</p><a class="botao" data-zap href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Estou%20com%20dor%20na%20coluna%20e%20quero%20marcar%20uma%20avalia%C3%A7%C3%A3o.%20Quais%20hor%C3%A1rios%20est%C3%A3o%20livres%3F"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.700-5.100A8.500 8.500 0 1 1 21 11.500Z"/></svg> Marcar avaliação</a></div>
+      <div class="resposta" id="c2" role="tabpanel" aria-labelledby="ca2" hidden><h2>Tornozelo e pé</h2><p>Conte se torceu, se inchou e se dói mais nos primeiros passos da manhã.</p><a class="botao" data-zap href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Estou%20com%20dor%20no%20tornozelo%20e%20quero%20marcar%20uma%20avalia%C3%A7%C3%A3o.%20Quais%20hor%C3%A1rios%20est%C3%A3o%20livres%3F"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.700-5.100A8.500 8.500 0 1 1 21 11.500Z"/></svg> Marcar avaliação</a></div>
+      <div class="resposta" id="c3" role="tabpanel" aria-labelledby="ca3" hidden><h2>Ombro</h2><p>Conte se dói ao levantar o braço, ao dormir de lado ou ao carregar peso.</p><a class="botao" data-zap href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Estou%20com%20dor%20no%20ombro%20e%20quero%20marcar%20uma%20avalia%C3%A7%C3%A3o.%20Quais%20hor%C3%A1rios%20est%C3%A3o%20livres%3F"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.700-5.100A8.500 8.500 0 1 1 21 11.500Z"/></svg> Marcar avaliação</a></div>
+      <div class="resposta" id="c4" role="tabpanel" aria-labelledby="ca4" hidden><h2>Punho e mão</h2><p>Conte se há formigamento, se piora à noite e que movimento você repete no trabalho.</p><a class="botao" data-zap href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Estou%20com%20dor%20no%20punho%20e%20quero%20marcar%20uma%20avalia%C3%A7%C3%A3o.%20Quais%20hor%C3%A1rios%20est%C3%A3o%20livres%3F"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.700-5.100A8.500 8.500 0 1 1 21 11.500Z"/></svg> Marcar avaliação</a></div>
+      <div class="resposta" id="c5" role="tabpanel" aria-labelledby="ca5" hidden><h2>Joelho</h2><p>Conte se dói na escada, se incha ou se dá a sensação de falhar.</p><a class="botao" data-zap href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Estou%20com%20dor%20no%20joelho%20e%20quero%20marcar%20uma%20avalia%C3%A7%C3%A3o.%20Quais%20hor%C3%A1rios%20est%C3%A3o%20livres%3F"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.700-5.100A8.500 8.500 0 1 1 21 11.500Z"/></svg> Marcar avaliação</a></div>
+    </div></div>
+    <div class="corpo" role="tablist" aria-label="Parte do corpo">
+      <svg viewBox="0 0 360 520" aria-hidden="true"><defs><linearGradient id="pele" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE3CF"/><stop offset="1" stop-color="#F2A97F"/></linearGradient></defs><path d="M180 16C173.7 16.0 165.3 17.3 161 22C156.7 26.7 154.3 36.7 154 44C153.7 51.3 156.5 60.2 159 66C161.5 71.8 167.5 74.7 169 79C170.5 83.3 171.2 88.2 168 92C164.8 95.8 155.2 98.3 150 102C144.8 105.7 140.2 108.7 137 114C133.8 119.3 132.8 124.7 131 134C129.2 143.3 128.3 157.7 126 170C123.7 182.3 119.8 196.0 117 208C114.2 220.0 111.3 232.3 109 242C106.7 251.7 104.8 259.0 103 266C101.2 273.0 98.0 278.0 98 284C98.0 290.0 100.8 299.3 103 302C105.2 304.7 108.8 303.0 111 300C113.2 297.0 114.8 289.3 116 284C117.2 278.7 116.2 275.3 118 268C119.8 260.7 124.0 250.0 127 240C130.0 230.0 133.3 218.7 136 208C138.7 197.3 141.0 184.3 143 176C145.0 167.7 146.5 156.0 148 158C149.5 160.0 151.7 177.7 152 188C152.3 198.3 151.2 210.0 150 220C148.8 230.0 146.3 238.0 145 248C143.7 258.0 142.3 268.0 142 280C141.7 292.0 141.8 307.0 143 320C144.2 333.0 147.8 347.3 149 358C150.2 368.7 150.7 374.3 150 384C149.3 393.7 145.2 405.0 145 416C144.8 427.0 147.5 440.3 149 450C150.5 459.7 154.0 467.3 154 474C154.0 480.7 151.7 485.7 149 490C146.3 494.3 138.5 497.2 138 500C137.5 502.8 141.3 506.0 146 507C150.7 508.0 161.8 508.2 166 506C170.2 503.8 170.7 500.0 171 494C171.3 488.0 168.0 479.7 168 470C168.0 460.3 170.3 447.0 171 436C171.7 425.0 172.0 413.3 172 404C172.0 394.7 170.5 389.7 171 380C171.5 370.3 173.8 357.7 175 346C176.2 334.3 177.2 319.0 178 310C178.8 301.0 179.3 292.0 180 292C180.7 292.0 181.2 301.0 182 310C182.8 319.0 183.8 334.3 185 346C186.2 357.7 188.5 370.3 189 380C189.5 389.7 188.0 394.7 188 404C188.0 413.3 188.3 425.0 189 436C189.7 447.0 192.0 460.3 192 470C192.0 479.7 188.7 488.0 189 494C189.3 500.0 189.8 503.8 194 506C198.2 508.2 209.3 508.0 214 507C218.7 506.0 222.5 502.8 222 500C221.5 497.2 213.7 494.3 211 490C208.3 485.7 206.0 480.7 206 474C206.0 467.3 209.5 459.7 211 450C212.5 440.3 215.2 427.0 215 416C214.8 405.0 210.7 393.7 210 384C209.3 374.3 209.8 368.7 211 358C212.2 347.3 215.8 333.0 217 320C218.2 307.0 218.3 292.0 218 280C217.7 268.0 216.3 258.0 215 248C213.7 238.0 211.2 230.0 210 220C208.8 210.0 207.7 198.3 208 188C208.3 177.7 210.5 160.0 212 158C213.5 156.0 215.0 167.7 217 176C219.0 184.3 221.3 197.3 224 208C226.7 218.7 230.0 230.0 233 240C236.0 250.0 240.2 260.7 242 268C243.8 275.3 242.8 278.7 244 284C245.2 289.3 246.8 297.0 249 300C251.2 303.0 254.8 304.7 257 302C259.2 299.3 262.0 290.0 262 284C262.0 278.0 258.8 273.0 257 266C255.2 259.0 253.3 251.7 251 242C248.7 232.3 245.8 220.0 243 208C240.2 196.0 236.3 182.3 234 170C231.7 157.7 230.8 143.3 229 134C227.2 124.7 226.2 119.3 223 114C219.8 108.7 215.2 105.7 210 102C204.8 98.3 195.2 95.8 192 92C188.8 88.2 189.5 83.3 191 79C192.5 74.7 198.5 71.8 201 66C203.5 60.2 206.3 51.3 206 44C205.7 36.7 203.3 26.7 199 22C194.7 17.3 186.3 16.0 180 16Z" fill="url(#pele)"/><path d="M180 96V262" stroke="#C97B52" stroke-width="2.5" stroke-dasharray="1 8" stroke-linecap="round"/></svg>
+      <button type="button" role="tab" id="ca0" aria-controls="c0" aria-selected="true" class="dir" style="left:calc(50.0% - 13px);top:18.6%"><i></i>Pescoço</button>
+      <button type="button" role="tab" id="ca1" aria-controls="c1" aria-selected="false" class="dir" style="left:calc(50.0% - 13px);top:42.0%"><i></i>Coluna</button>
+      <button type="button" role="tab" id="ca2" aria-controls="c2" aria-selected="false" class="dir" style="left:calc(56.4% - 13px);top:92.6%"><i></i>Tornozelo</button>
+      <button type="button" role="tab" id="ca3" aria-controls="c3" aria-selected="false" class="esq" style="right:calc(61.4% - 13px);top:24.8%"><i></i>Ombro</button>
+      <button type="button" role="tab" id="ca4" aria-controls="c4" aria-selected="false" class="esq" style="right:calc(69.4% - 13px);top:50.8%"><i></i>Punho</button>
+      <button type="button" role="tab" id="ca5" aria-controls="c5" aria-selected="false" class="esq" style="right:calc(56.1% - 13px);top:74.0%"><i></i>Joelho</button>
+    </div>
+</div></section>
+<div class="urgente"><p class="largura"><b>Queda forte, perda de força ou dormência que começou de repente?</b> Procure um pronto atendimento antes de marcar.</p></div>
+<section id="avaliacao" class="par"><div class="par-g"><figure><img src="fotos/aparelhos.jpg" alt="Aparelhos de madeira para exercício em uma sala clara, com uma planta na frente" loading="lazy"></figure><div class="par-txt"><h2>Tudo começa pela avaliação</h2><ol class="aval">
+  <li><b>Escutar</b><span>Quando começou, o que piora, o que você faz no trabalho e em casa.</span></li>
+  <li><b>Examinar</b><span>Força, movimento e postura, com calma e explicando cada teste.</span></li>
+  <li><b>Combinar</b><span>Quantas sessões, com que objetivo e o que fazer em casa.</span></li>
+</ol></div></div></section>
+<section id="levar" class="par leva"><div class="par-g"><div class="par-txt"><h2>O que levar no primeiro dia</h2><ul><li>Documento com foto</li><li>Pedido médico e exames, se tiver</li><li>Lista dos remédios que você usa</li><li>Roupa confortável, que deixe mexer a parte que dói</li></ul></div><figure><img src="fotos/parede.jpg" alt="Bolas, argolas, elásticos e halteres pequenos organizados em uma parede de madeira" loading="lazy"></figure></div></section>
+<section id="onde" class="largura onde"><h2>Entrada no térreo</h2>
+  <div><h3>Endereço</h3><address>Rua de Exemplo, 1100<br>Centro · Cidade Exemplo</address></div>
+  <div><h3>Horário</h3><table class="horas"><tr><td>Segunda a sexta</td><td>7h às 20h</td></tr><tr><td>Sábado</td><td>8h às 12h</td></tr></table></div>
+</section>
+</main>
+<footer><div class="largura"><p>Responsável técnica: Nome da Profissional, fisioterapeuta, CREFITO-0 000000-F (exemplo).</p><p><strong>Simulação.</strong> Site de exemplo feito por Gabriel Beitum. A clínica, a profissional, o registro, o endereço e o número de WhatsApp não existem.</p><p>Fotos: eran design, Ahmet Kurt e Caroline Badran.</p></div></footer>
+<script>
+// Abas: clique ou setas do teclado.
+(function () {
+  var abas = [].slice.call(document.querySelectorAll('.corpo [role="tab"]'));
+  function abre(k, foco) {
+    abas.forEach(function (a, i) { a.setAttribute('aria-selected', i === k); a.tabIndex = i === k ? 0 : -1; document.getElementById(a.getAttribute('aria-controls')).hidden = i !== k; });
+    if (foco) abas[k].focus();
+  }
+  abas.forEach(function (a, i) {
+    a.addEventListener('click', function () { abre(i); });
+    a.addEventListener('keydown', function (e) { var d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (d) { e.preventDefault(); abre((i + d + abas.length) % abas.length, true); } });
+  });
+  abre(0);
+})();
+</script>
+</body>
+</html>

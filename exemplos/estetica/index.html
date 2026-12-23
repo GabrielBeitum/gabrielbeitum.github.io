@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Estética Exemplo · Simulação</title>
+<meta name="description" content="Site de exemplo (simulação) de uma clínica de estética: cuidados por área, avaliação, orientações, endereço e agendamento.">
+<style>
+@font-face { font-family: "Marcellus"; font-weight: 400; src: url("fontes/marcellus-latin-400-normal.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Figtree"; font-weight: 400; src: url("fontes/figtree-latin-400-normal.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Figtree"; font-weight: 600; src: url("fontes/figtree-latin-600-normal.woff2") format("woff2"); font-display: swap; }
+:root { --vinho: #4B1426; --vinho-2: #641D35; --rosa: #F4DDE0; --papel: #FFF9F9; --tinta: #34101C; --apoio: #74525B; --linha: #E3C5CA; }
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 60px; }
+img { display: block; width: 100%; height: 100%; object-fit: cover; }
+figure { overflow: hidden; }
+a { color: inherit; }
+.largura { width: min(1120px, 100% - 40px); margin-inline: auto; }
+.aviso { position: sticky; top: 0; z-index: 20; padding: 8px 16px; font-weight: 600; font-size: 14px; line-height: 1.5; text-align: center; }
+.botao { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 13px 26px; font-weight: 600; line-height: 1.25; text-decoration: none; transition: background-color .15s; }
+.botao svg { width: 20px; height: 20px; flex: none; }
+.botao:focus-visible, a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+.horas { width: 100%; border-collapse: collapse; } .horas td { padding: 5px 0; } .horas td:last-child { text-align: right; }
+footer { padding: 28px 0 100px; font-size: 14px; } footer p + p { margin-top: 8px; }
+.flutuante { position: fixed; right: 16px; bottom: 16px; z-index: 15; display: none; opacity: 0; visibility: hidden; transition: opacity .2s, visibility .2s; box-shadow: 0 10px 28px rgba(0, 0, 0, .28); } .flutuante.visivel { opacity: 1; visibility: visible; }
+@media (max-width: 860px) { .flutuante { display: inline-flex; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+body { background: var(--papel); color: var(--tinta); font: 400 17px/1.6 "Figtree", system-ui, sans-serif; }
+h1, h2, h3, .marca { font-family: "Marcellus", Georgia, serif; font-weight: 400; letter-spacing: -.015em; line-height: 1.06; }
+.aviso { background: var(--rosa); color: var(--vinho); }
+.capa { position: relative; background: var(--vinho); color: #FFFFFF; display: grid; grid-template-columns: 46fr 54fr; min-height: min(88vh, 800px); }
+.capa-txt { display: flex; flex-direction: column; padding: 26px clamp(20px, 4vw, 56px) clamp(36px, 5vw, 64px) max(20px, (100vw - 1120px) / 2); }
+.marca { font-size: 25px; text-decoration: none; }
+.capa h1 { font-size: clamp(48px, 6.7vw, 98px); margin-top: auto; padding-top: 60px; }
+.capa p { max-width: 27em; margin: 24px 0 30px; color: #F0D5DA; font-size: 18px; }
+.capa figure { min-height: 380px; }
+.botao { align-self: flex-start; background: var(--rosa); color: var(--vinho); border-radius: 0; } .botao:hover { background: #FFFFFF; }
+section { padding: clamp(60px, 8vw, 108px) 0; }
+h2 { font-size: clamp(36px, 5.4vw, 72px); max-width: 14ch; }
+.areas-abas { display: flex; flex-wrap: wrap; gap: 6px 36px; margin: 38px 0 0; border-bottom: 1px solid var(--linha); }
+.areas-abas button { min-height: 56px; padding: 0; margin-bottom: -1px; border: 0; border-bottom: 3px solid transparent; background: none; color: var(--apoio); font: 400 clamp(24px, 3vw, 34px)/1.2 "Marcellus", serif; cursor: pointer; } .areas-abas button[aria-selected="true"] { color: var(--vinho); border-color: var(--vinho); }
+.area[hidden] { display: none; }
+.area ul { list-style: none; padding: 0; } .area li { display: grid; grid-template-columns: 1fr 1.4fr auto; gap: 6px 36px; align-items: baseline; padding: 24px 0; border-bottom: 1px solid var(--linha); }
+.area h3 { font-size: 25px; } .area li p { color: var(--apoio); } .area li a { font-weight: 600; color: var(--vinho); text-underline-offset: 5px; min-height: 44px; display: inline-flex; align-items: center; }
+.avalia { background: var(--rosa); } .avalia .largura { display: grid; grid-template-columns: 1fr 1fr; gap: 0 clamp(32px, 6vw, 88px); align-items: center; }
+.avalia figure { height: clamp(320px, 44vw, 600px); } .avalia .txt > p { margin: 24px 0; font-size: 18px; max-width: 30em; } .avalia ul { list-style: none; padding: 0; } .avalia .txt li { padding: 13px 0; border-top: 1px solid #DDB9C0; }
+.onde { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 40px; } .onde h3 { font-size: 22px; margin-bottom: 8px; } address { font-style: normal; }
+footer { border-top: 1px solid var(--linha); color: var(--apoio); }
+@media (max-width: 860px) {
+  .capa { grid-template-columns: 1fr; } .capa figure { height: 52vh; min-height: 0; } .capa h1 { padding-top: 44px; }
+  .area li { grid-template-columns: 1fr; gap: 4px; } .avalia .largura, .onde { grid-template-columns: 1fr; gap: 32px; }
+}
+</style>
+</head>
+<body>
+<div class="aviso">Simulação: site de exemplo. Nome, endereço e telefone não são reais.</div>
+<main id="inicio">
+<div class="capa">
+  <div class="capa-txt">
+    <a class="marca" href="#inicio">Estética Exemplo</a>
+    <h1>Uma hora só sua.</h1>
+    <p>Cuidados para rosto, corpo e pele, sempre depois de uma avaliação. Escolha a área e marque pelo WhatsApp.</p>
+    <a class="botao" data-zap href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Vi%20o%20site%20e%20quero%20marcar%20uma%20avalia%C3%A7%C3%A3o.%20Quais%20hor%C3%A1rios%20est%C3%A3o%20livres%3F"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.700-5.100A8.500 8.500 0 1 1 21 11.500Z"/></svg> Marcar avaliação</a>
+  </div>
+  <figure><img src="fotos/sala.jpg" alt="Recepção branca de uma clínica, com balcão curvo e flores"></figure>
+</div>
+
+<section id="areas" class="largura">
+  <h2>Por onde você quer começar?</h2>
+  <div class="areas-abas" role="tablist" aria-label="Área">
+      <button type="button" role="tab" id="ra0" aria-controls="r0" aria-selected="true">Rosto</button>
+      <button type="button" role="tab" id="ra1" aria-controls="r1" aria-selected="false">Corpo</button>
+      <button type="button" role="tab" id="ra2" aria-controls="r2" aria-selected="false">Depilação</button>
+  </div>
+  <div class="area" id="r0" role="tabpanel" aria-labelledby="ra0"><ul><li><h3>Limpeza de pele</h3><p>Higienização, extração e finalização calmante.</p><a data-zap href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Vi%20no%20site%3A%20limpeza%20de%20pele.%20Quero%20marcar%20uma%20avalia%C3%A7%C3%A3o.">Perguntar</a></li><li><h3>Hidratação facial</h3><p>Para pele ressecada ou sem viço.</p><a data-zap href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Vi%20no%20site%3A%20hidrata%C3%A7%C3%A3o%20facial.%20Quero%20marcar%20uma%20avalia%C3%A7%C3%A3o.">Perguntar</a></li><li><h3>Sobrancelha</h3><p>Desenho conforme o seu rosto.</p><a data-zap href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Vi%20no%20site%3A%20sobrancelha.%20Quero%20marcar%20uma%20avalia%C3%A7%C3%A3o.">Perguntar</a></li></ul></div>
+  <div class="area" id="r1" role="tabpanel" aria-labelledby="ra1" hidden><ul><li><h3>Drenagem linfática</h3><p>Manual, com pressão leve.</p><a data-zap href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Vi%20no%20site%3A%20drenagem%20linf%C3%A1tica.%20Quero%20marcar%20uma%20avalia%C3%A7%C3%A3o.">Perguntar</a></li><li><h3>Massagem relaxante</h3><p>Costas, pernas ou corpo inteiro.</p><a data-zap href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Vi%20no%20site%3A%20massagem%20relaxante.%20Quero%20marcar%20uma%20avalia%C3%A7%C3%A3o.">Perguntar</a></li><li><h3>Esfoliação corporal</h3><p>Seguida de hidratação.</p><a data-zap href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Vi%20no%20site%3A%20esfolia%C3%A7%C3%A3o%20corporal.%20Quero%20marcar%20uma%20avalia%C3%A7%C3%A3o.">Perguntar</a></li></ul></div>
+  <div class="area" id="r2" role="tabpanel" aria-labelledby="ra2" hidden><ul><li><h3>Rosto</h3><p>Buço, queixo e lateral.</p><a data-zap href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Vi%20no%20site%3A%20rosto.%20Quero%20marcar%20uma%20avalia%C3%A7%C3%A3o.">Perguntar</a></li><li><h3>Pernas e axilas</h3><p>Com cera, em um horário só.</p><a data-zap href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Vi%20no%20site%3A%20pernas%20e%20axilas.%20Quero%20marcar%20uma%20avalia%C3%A7%C3%A3o.">Perguntar</a></li><li><h3>Virilha</h3><p>Sala reservada e material descartável.</p><a data-zap href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Vi%20no%20site%3A%20virilha.%20Quero%20marcar%20uma%20avalia%C3%A7%C3%A3o.">Perguntar</a></li></ul></div>
+</section>
+
+<section class="avalia">
+  <div class="largura">
+    <figure><img src="fotos/cuidado.jpg" alt="Sala de atendimento com maca coberta por lençol branco e velas acesas" loading="lazy"></figure>
+    <div class="txt">
+      <h2>Primeiro, a avaliação.</h2>
+      <p>Cada pele responde de um jeito. Antes de indicar qualquer cuidado, a profissional olha, pergunta e explica.</p>
+      <ul><li>O que incomoda e o que você já fez</li><li>Alergias, remédios e gestação</li><li>O que é indicado para você, e o que não é</li><li>Cuidados em casa, antes e depois</li></ul>
+    </div>
+  </div>
+</section>
+
+<section class="largura onde">
+  <h2>Venha com calma</h2>
+  <div><h3>Endereço</h3><address>Rua de Exemplo, 700, sala 2<br>Centro · Cidade Exemplo</address></div>
+  <div><h3>Horário</h3><table class="horas"><tr><td>Terça a sexta</td><td>9h às 19h</td></tr><tr><td>Sábado</td><td>9h às 14h</td></tr></table></div>
+</section>
+</main>
+<footer><div class="largura"><p>Responsável técnica: Nome da Profissional, registro 00000 (exemplo).</p><p><strong>Simulação.</strong> Site de exemplo feito por Gabriel Beitum. A clínica, a profissional, o endereço e o número de WhatsApp não existem.</p><p>Fotos: 何青蓝 e Shopify Photos (Burst).</p></div></footer>
+<a class="botao flutuante" data-zap href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Vi%20o%20site%20e%20quero%20marcar%20uma%20avalia%C3%A7%C3%A3o.%20Quais%20hor%C3%A1rios%20est%C3%A3o%20livres%3F"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.700-5.100A8.500 8.500 0 1 1 21 11.500Z"/></svg> Marcar</a>
+<script>
+// Abas: clique ou setas do teclado.
+(function () {
+  var abas = [].slice.call(document.querySelectorAll('.areas-abas [role="tab"]'));
+  function abre(k, foco) {
+    abas.forEach(function (a, i) { a.setAttribute('aria-selected', i === k); a.tabIndex = i === k ? 0 : -1; document.getElementById(a.getAttribute('aria-controls')).hidden = i !== k; });
+    if (foco) abas[k].focus();
+  }
+  abas.forEach(function (a, i) {
+    a.addEventListener('click', function () { abre(i); });
+    a.addEventListener('keydown', function (e) { var d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (d) { e.preventDefault(); abre((i + d + abas.length) % abas.length, true); } });
+  });
+  abre(0);
+})();
+// O botão flutuante só aparece depois que o botão da capa sai da tela.
+(function () {
+  var capa = document.querySelector('.capa .botao'), f = document.querySelector('.flutuante');
+  if (!('IntersectionObserver' in window)) { f.classList.add('visivel'); return; }
+  new IntersectionObserver(function (e) { f.classList.toggle('visivel', !e[0].isIntersecting && e[0].boundingClientRect.top < 0); }).observe(capa);
+})();
+</script>
+</body>
+</html>

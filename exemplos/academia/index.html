@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Academia Exemplo · Simulação</title>
+<meta name="description" content="Site de exemplo (simulação) de uma academia: grade de aulas por dia, primeira visita, endereço e horário.">
+<style>
+@font-face { font-family: "Big Shoulders Display"; font-weight: 800; src: url("fontes/big-shoulders-display-latin-800-normal.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Big Shoulders Display"; font-weight: 900; src: url("fontes/big-shoulders-display-latin-900-normal.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Sofia Sans"; font-weight: 400; src: url("fontes/sofia-sans-latin-400-normal.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Sofia Sans"; font-weight: 700; src: url("fontes/sofia-sans-latin-700-normal.woff2") format("woff2"); font-display: swap; }
+:root { --breu: #05080B; --aco: #0F161C; --luz: #CDE9FF; --papel: #FFFFFF; --apoio: #A9B7C2; --fio: #26323B; }
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 60px; }
+img { display: block; width: 100%; height: 100%; object-fit: cover; }
+figure { overflow: hidden; }
+a { color: inherit; }
+.largura { width: min(1120px, 100% - 40px); margin-inline: auto; }
+.aviso { position: sticky; top: 0; z-index: 20; padding: 8px 16px; font-weight: 600; font-size: 14px; line-height: 1.5; text-align: center; }
+.botao { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 13px 26px; font-weight: 600; line-height: 1.25; text-decoration: none; transition: background-color .15s; }
+.botao svg { width: 20px; height: 20px; flex: none; }
+.botao:focus-visible, a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+.horas { width: 100%; border-collapse: collapse; } .horas td { padding: 5px 0; } .horas td:last-child { text-align: right; }
+footer { padding: 28px 0 100px; font-size: 14px; } footer p + p { margin-top: 8px; }
+.flutuante { position: fixed; right: 16px; bottom: 16px; z-index: 15; display: none; opacity: 0; visibility: hidden; transition: opacity .2s, visibility .2s; box-shadow: 0 10px 28px rgba(0, 0, 0, .28); } .flutuante.visivel { opacity: 1; visibility: visible; }
+@media (max-width: 860px) { .flutuante { display: inline-flex; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+body { background: var(--breu); color: #FFFFFF; font: 400 18px/1.5 "Sofia Sans", system-ui, sans-serif; }
+h1, h2, .marca { font-family: "Big Shoulders Display", Impact, sans-serif; font-weight: 900; text-transform: uppercase; line-height: .82; letter-spacing: -.01em; }
+.aviso { background: var(--luz); color: var(--breu); }
+.capa { position: relative; min-height: min(100vh - 37px, 860px); display: flex; flex-direction: column; overflow: hidden; }
+.capa figure { position: absolute; inset: 0; } .capa figure img { object-position: 60% 30%; } .capa figure::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, var(--breu) 4%, rgba(5, 8, 11, .62) 34%, rgba(5, 8, 11, 0) 62%); }
+.topo { position: relative; z-index: 1; display: flex; align-items: center; gap: 56px; padding: 24px 0; }
+.marca { font-size: 34px; text-decoration: none; }
+.topo nav { display: flex; gap: 28px; } .topo nav a { font-weight: 700; text-decoration: none; } .topo nav a:hover { text-decoration: underline; text-underline-offset: 5px; }
+.capa-in { position: relative; z-index: 1; margin-top: auto; padding-bottom: clamp(18px, 2.4vw, 34px); } .capa-linha { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px 48px; margin-bottom: clamp(22px, 2.6vw, 36px); }
+.capa h1 { font-size: clamp(92px, 17.7vw, 262px); margin-left: -.03em; white-space: nowrap; }
+.capa p { max-width: 27em; font-size: 20px; }
+.botao { background: #FFFFFF; color: var(--breu); font-weight: 700; } .botao:hover { background: var(--luz); }
+section { padding: clamp(64px, 9vw, 120px) 0; }
+h2 { font-size: clamp(62px, 9.6vw, 136px); }
+.dias { display: grid; grid-template-columns: repeat(6, 1fr); margin-top: 40px; border-bottom: 1px solid var(--fio); }
+.dias button { position: relative; min-width: 0; padding: 0; min-height: 68px; border: 0; background: none; color: #7F909C; font: 800 clamp(26px, 3.8vw, 46px)/1 "Big Shoulders Display", sans-serif; text-transform: uppercase; cursor: pointer; } .dias button:hover { color: #FFFFFF; } .dias button[aria-selected="true"] { color: #FFFFFF; } .dias button[aria-selected="true"]::after { content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 4px; background: var(--luz); box-shadow: 0 0 22px 2px rgba(205, 233, 255, .75); }
+.dia[hidden] { display: none; } .dia { min-height: 316px; } .dia ul { list-style: none; padding: 0; }
+.dia li { display: grid; grid-template-columns: 150px 1fr 1fr auto; align-items: center; gap: 4px 24px; padding: 16px 0; border-bottom: 1px solid var(--fio); }
+.dia b { font: 800 46px/1 "Big Shoulders Display", sans-serif; } .dia strong { font-size: 22px; } .dia span { color: var(--apoio); } .dia a { min-height: 44px; display: inline-flex; align-items: center; font-weight: 700; color: var(--luz); text-underline-offset: 5px; }
+.visita { padding: 0; background: var(--aco); } .visita-g { display: grid; grid-template-columns: 1.05fr .95fr; } .visita figure { min-height: 640px; } .visita .txt { padding: clamp(48px, 7vw, 104px) max(20px, (100vw - 1120px) / 2) clamp(48px, 7vw, 104px) clamp(20px, 5vw, 72px); }
+.visita ol { list-style: none; padding: 0; margin-top: 36px; } .visita li { padding: 18px 0; border-top: 1px solid var(--fio); } .visita li b { display: block; font-size: 22px; } .visita li span { color: var(--apoio); }
+.onde { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 40px; } .onde h2 { font-size: clamp(56px, 7vw, 96px); } .onde h3 { font-size: 20px; margin-bottom: 8px; } .onde td, .onde address { color: #D8E1E8; } address { font-style: normal; }
+footer { border-top: 1px solid var(--fio); color: var(--apoio); }
+.visita figure { position: relative; overflow: hidden; } .visita figure img { position: absolute; inset: 0; }
+@media (max-width: 860px) {
+  .topo nav { display: none; } .capa { min-height: 690px; } .capa figure img { object-position: 66% 30%; } .capa figure::after { background: linear-gradient(0deg, var(--breu) 12%, rgba(5, 8, 11, .74) 44%, rgba(5, 8, 11, 0) 70%); } .capa h1 { font-size: 29vw; white-space: normal; } .capa-linha { display: grid; justify-items: start; }
+  .dia li { grid-template-columns: 82px minmax(0, 1fr) auto; column-gap: 14px; } .dia li span { grid-column: 2; grid-row: 2; } .dia li a { grid-column: 3; grid-row: 1 / 3; } .dia b { font-size: 36px; }
+  .visita-g, .onde { grid-template-columns: 1fr; } .visita figure { min-height: 0; height: 86vw; }
+}
+</style>
+</head>
+<body>
+<div class="aviso">Simulação: site de exemplo. Nome, endereço e telefone não são reais.</div>
+<main id="inicio">
+<div class="capa">
+  <figure><img src="fotos/salao.jpg" alt="Salão de musculação escuro, com aparelhos dos dois lados e uma faixa de luz no teto"></figure>
+  <header class="largura topo"><a class="marca" href="#inicio">Academia Exemplo</a><nav aria-label="Seções"><a href="#aulas">Aulas</a><a href="#visita">Primeira visita</a><a href="#onde">Endereço</a></nav></header>
+  <div class="largura capa-in">
+    <div class="capa-linha"><p>Musculação e aulas em grupo, da primeira semana ao treino pesado. Escolha a aula e marque uma visita.</p><a class="botao" data-zap href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Vi%20o%20site%20da%20academia%20e%20quero%20marcar%20uma%20visita."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.700-5.100A8.500 8.500 0 1 1 21 11.500Z"/></svg> Marcar visita</a></div>
+    <h1>Começa hoje</h1>
+  </div>
+</div>
+<section id="aulas" class="largura">
+  <h2>Que dia você vem?</h2>
+  <div class="dias" role="tablist" aria-label="Dia da semana">
+      <button type="button" role="tab" id="ga0" aria-controls="g0" aria-selected="true">Seg</button>
+      <button type="button" role="tab" id="ga1" aria-controls="g1" aria-selected="false">Ter</button>
+      <button type="button" role="tab" id="ga2" aria-controls="g2" aria-selected="false">Qua</button>
+      <button type="button" role="tab" id="ga3" aria-controls="g3" aria-selected="false">Qui</button>
+      <button type="button" role="tab" id="ga4" aria-controls="g4" aria-selected="false">Sex</button>
+      <button type="button" role="tab" id="ga5" aria-controls="g5" aria-selected="false">Sáb</button>
+  </div>
+  <div class="dia" id="g0" role="tabpanel" aria-labelledby="ga0"><ul><li><b>6h</b><strong>Funcional</strong><span>45 min, todos os níveis</span><a data-zap href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Vi%20no%20site%20a%20aula%20de%20funcional%2C%20na%20segunda%2C%20%C3%A0s%206h.%20Quero%20participar.">Quero ir</a></li><li><b>12h15</b><strong>Alongamento</strong><span>30 min, na hora do almoço</span><a data-zap href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Vi%20no%20site%20a%20aula%20de%20alongamento%2C%20na%20segunda%2C%20%C3%A0s%2012h15.%20Quero%20participar.">Quero ir</a></li><li><b>18h30</b><strong>Bicicleta</strong><span>45 min, leve seu ritmo</span><a data-zap href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Vi%20no%20site%20a%20aula%20de%20bicicleta%2C%20na%20segunda%2C%20%C3%A0s%2018h30.%20Quero%20participar.">Quero ir</a></li><li><b>20h</b><strong>Luta</strong><span>60 min, com aparador</span><a data-zap href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Vi%20no%20site%20a%20aula%20de%20luta%2C%20na%20segunda%2C%20%C3%A0s%2020h.%20Quero%20participar.">Quero ir</a></li></ul></div>
+  <div class="dia" id="g1" role="tabpanel" aria-labelledby="ga1" hidden><ul><li><b>6h30</b><strong>Bicicleta</strong><span>45 min, leve seu ritmo</span><a data-zap href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Vi%20no%20site%20a%20aula%20de%20bicicleta%2C%20na%20ter%C3%A7a%2C%20%C3%A0s%206h30.%20Quero%20participar.">Quero ir</a></li><li><b>9h</b><strong>Dança</strong><span>50 min, sem saber dançar</span><a data-zap href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Vi%20no%20site%20a%20aula%20de%20dan%C3%A7a%2C%20na%20ter%C3%A7a%2C%20%C3%A0s%209h.%20Quero%20participar.">Quero ir</a></li><li><b>19h</b><strong>Funcional</strong><span>45 min, todos os níveis</span><a data-zap href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Vi%20no%20site%20a%20aula%20de%20funcional%2C%20na%20ter%C3%A7a%2C%20%C3%A0s%2019h.%20Quero%20participar.">Quero ir</a></li></ul></div>
+  <div class="dia" id="g2" role="tabpanel" aria-labelledby="ga2" hidden><ul><li><b>6h</b><strong>Funcional</strong><span>45 min, todos os níveis</span><a data-zap href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Vi%20no%20site%20a%20aula%20de%20funcional%2C%20na%20quarta%2C%20%C3%A0s%206h.%20Quero%20participar.">Quero ir</a></li><li><b>12h15</b><strong>Alongamento</strong><span>30 min, na hora do almoço</span><a data-zap href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Vi%20no%20site%20a%20aula%20de%20alongamento%2C%20na%20quarta%2C%20%C3%A0s%2012h15.%20Quero%20participar.">Quero ir</a></li><li><b>18h30</b><strong>Dança</strong><span>50 min, sem saber dançar</span><a data-zap href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Vi%20no%20site%20a%20aula%20de%20dan%C3%A7a%2C%20na%20quarta%2C%20%C3%A0s%2018h30.%20Quero%20participar.">Quero ir</a></li><li><b>20h</b><strong>Luta</strong><span>60 min, com aparador</span><a data-zap href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Vi%20no%20site%20a%20aula%20de%20luta%2C%20na%20quarta%2C%20%C3%A0s%2020h.%20Quero%20participar.">Quero ir</a></li></ul></div>
+  <div class="dia" id="g3" role="tabpanel" aria-labelledby="ga3" hidden><ul><li><b>6h30</b><strong>Bicicleta</strong><span>45 min, leve seu ritmo</span><a data-zap href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Vi%20no%20site%20a%20aula%20de%20bicicleta%2C%20na%20quinta%2C%20%C3%A0s%206h30.%20Quero%20participar.">Quero ir</a></li><li><b>9h</b><strong>Alongamento</strong><span>30 min, para começar o dia</span><a data-zap href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Vi%20no%20site%20a%20aula%20de%20alongamento%2C%20na%20quinta%2C%20%C3%A0s%209h.%20Quero%20participar.">Quero ir</a></li><li><b>19h</b><strong>Funcional</strong><span>45 min, todos os níveis</span><a data-zap href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Vi%20no%20site%20a%20aula%20de%20funcional%2C%20na%20quinta%2C%20%C3%A0s%2019h.%20Quero%20participar.">Quero ir</a></li></ul></div>
+  <div class="dia" id="g4" role="tabpanel" aria-labelledby="ga4" hidden><ul><li><b>6h</b><strong>Funcional</strong><span>45 min, todos os níveis</span><a data-zap href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Vi%20no%20site%20a%20aula%20de%20funcional%2C%20na%20sexta%2C%20%C3%A0s%206h.%20Quero%20participar.">Quero ir</a></li><li><b>18h</b><strong>Dança</strong><span>50 min, sem saber dançar</span><a data-zap href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Vi%20no%20site%20a%20aula%20de%20dan%C3%A7a%2C%20na%20sexta%2C%20%C3%A0s%2018h.%20Quero%20participar.">Quero ir</a></li><li><b>19h</b><strong>Luta</strong><span>60 min, com aparador</span><a data-zap href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Vi%20no%20site%20a%20aula%20de%20luta%2C%20na%20sexta%2C%20%C3%A0s%2019h.%20Quero%20participar.">Quero ir</a></li></ul></div>
+  <div class="dia" id="g5" role="tabpanel" aria-labelledby="ga5" hidden><ul><li><b>9h</b><strong>Aulão</strong><span>60 min, traga alguém</span><a data-zap href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Vi%20no%20site%20o%20aul%C3%A3o%20de%20s%C3%A1bado%2C%20%C3%A0s%209h.%20Quero%20participar.">Quero ir</a></li><li><b>10h30</b><strong>Alongamento</strong><span>30 min, para soltar o corpo</span><a data-zap href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Vi%20no%20site%20a%20aula%20de%20alongamento%2C%20no%20s%C3%A1bado%2C%20%C3%A0s%2010h30.%20Quero%20participar.">Quero ir</a></li></ul></div>
+</section>
+<section id="visita" class="visita"><div class="visita-g">
+  <figure><img src="fotos/pesos.jpg" alt="Fileira de halteres pretos em luz baixa" loading="lazy"></figure>
+  <div class="txt"><h2>Primeira visita</h2><ol>
+    <li><b>Conversa</b><span>Seu objetivo, sua rotina e o que você já treinou.</span></li>
+    <li><b>Avaliação</b><span>O professor vê como você se move e pergunta sobre dores e lesões.</span></li>
+    <li><b>Primeiro treino</b><span>Você aprende cada exercício com alguém do lado.</span></li>
+  </ol></div>
+</div></section>
+<section id="onde" class="largura onde">
+  <h2>Portas abertas</h2>
+  <div><h3>Endereço</h3><address>Avenida de Exemplo, 800<br>Centro · Cidade Exemplo</address></div>
+  <div><h3>Horário</h3><table class="horas"><tr><td>Segunda a sexta</td><td>5h30 às 23h</td></tr><tr><td>Sábado</td><td>8h às 16h</td></tr><tr><td>Domingo</td><td>8h às 12h</td></tr></table></div>
+</section>
+</main>
+<footer><div class="largura"><p>Responsável técnico: Nome do Profissional, CREF 000000-G/UF (exemplo).</p><p><strong>Simulação.</strong> Site de exemplo feito por Gabriel Beitum. A academia, o profissional, o registro, o endereço e o número de WhatsApp não existem.</p><p>Fotos: Salman Sidheek e Eduardo Cano Photo Co..</p></div></footer>
+<a class="botao flutuante" data-zap href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Vi%20o%20site%20da%20academia%20e%20quero%20marcar%20uma%20visita."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.700-5.100A8.500 8.500 0 1 1 21 11.500Z"/></svg> Marcar visita</a>
+<script>
+// Abas: clique ou setas do teclado.
+(function () {
+  var abas = [].slice.call(document.querySelectorAll('.dias [role="tab"]'));
+  function abre(k, foco) {
+    abas.forEach(function (a, i) { a.setAttribute('aria-selected', i === k); a.tabIndex = i === k ? 0 : -1; document.getElementById(a.getAttribute('aria-controls')).hidden = i !== k; });
+    if (foco) abas[k].focus();
+  }
+  abas.forEach(function (a, i) {
+    a.addEventListener('click', function () { abre(i); });
+    a.addEventListener('keydown', function (e) { var d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (d) { e.preventDefault(); abre((i + d + abas.length) % abas.length, true); } });
+  });
+  abre(0);
+})();
+// O botão flutuante só aparece depois que o botão da capa sai da tela.
+(function () {
+  var capa = document.querySelector('.capa .botao'), f = document.querySelector('.flutuante');
+  if (!('IntersectionObserver' in window)) { f.classList.add('visivel'); return; }
+  new IntersectionObserver(function (e) { f.classList.toggle('visivel', !e[0].isIntersecting && e[0].boundingClientRect.top < 0); }).observe(capa);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Assessor de Investimento Exemplo · Simulação</title>
+<meta name="description" content="Site de exemplo (simulação) de um escritório de assessoria de investimentos: plano de metas, como funciona a primeira reunião, avisos e contato.">
+<style>
+@font-face { font-family: "Schibsted Grotesk"; font-weight: 400; src: url("fontes/schibsted-grotesk-latin-400-normal.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Schibsted Grotesk"; font-weight: 600; src: url("fontes/schibsted-grotesk-latin-600-normal.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Schibsted Grotesk"; font-weight: 700; src: url("fontes/schibsted-grotesk-latin-700-normal.woff2") format("woff2"); font-display: swap; }
+:root { --parede: #EDEDEA; --papel: #FFFFFF; --tinta: #14231F; --apoio: #51605B; --linha: #CDD4D0; --mata: #12352D; --folha: #A9D9BF; }
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 60px; }
+img { display: block; width: 100%; height: 100%; object-fit: cover; }
+figure { overflow: hidden; }
+a { color: inherit; }
+.largura { width: min(1120px, 100% - 40px); margin-inline: auto; }
+.aviso { position: sticky; top: 0; z-index: 20; padding: 8px 16px; font-weight: 600; font-size: 14px; line-height: 1.5; text-align: center; }
+.botao { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 13px 26px; font-weight: 600; line-height: 1.25; text-decoration: none; transition: background-color .15s; }
+.botao svg { width: 20px; height: 20px; flex: none; }
+.botao:focus-visible, a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+.horas { width: 100%; border-collapse: collapse; } .horas td { padding: 5px 0; } .horas td:last-child { text-align: right; }
+footer { padding: 28px 0 100px; font-size: 14px; } footer p + p { margin-top: 8px; }
+.flutuante { position: fixed; right: 16px; bottom: 16px; z-index: 15; display: none; opacity: 0; visibility: hidden; transition: opacity .2s, visibility .2s; box-shadow: 0 10px 28px rgba(0, 0, 0, .28); } .flutuante.visivel { opacity: 1; visibility: visible; }
+@media (max-width: 860px) { .flutuante { display: inline-flex; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+body { background: var(--papel); color: var(--tinta); font: 400 17px/1.6 "Schibsted Grotesk", system-ui, sans-serif; }
+h1, h2, h3, .marca { font-weight: 600; letter-spacing: -.04em; line-height: 1.02; }
+.aviso { background: var(--mata); color: #FFFFFF; }
+.capa { position: relative; min-height: min(100vh - 37px, 820px); display: flex; flex-direction: column; background: var(--parede); overflow: hidden; }
+.capa figure { position: absolute; inset: 0 0 0 auto; width: 58%; } .capa figure img { object-position: 60% 100%; } .capa figure::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--parede), rgba(237, 237, 234, 0) 26%), linear-gradient(180deg, rgba(237, 237, 234, .82), rgba(237, 237, 234, 0) 18%); }
+.topo { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 26px 0; } .marcas { display: flex; flex-wrap: wrap; gap: 6px 18px; } .marca { font-size: 20px; letter-spacing: -.03em; text-decoration: none; } .par { padding-left: 18px; border-left: 2px solid var(--mata); }
+.topo nav { display: flex; gap: 26px; } .topo nav a { text-decoration: none; font-size: 15px; font-weight: 600; } .topo nav a:hover { text-decoration: underline; text-underline-offset: 6px; }
+.capa-in { position: relative; z-index: 1; margin-block: auto clamp(44px, 7vw, 96px); } .capa h1 { font-size: clamp(46px, 6.1vw, 88px); max-width: 9.4ch; } .capa .lead { max-width: 25em; margin: 26px 0 32px; font-size: 19px; color: #3C4B46; }
+.botao { background: var(--mata); color: #FFFFFF; border-radius: 4px; } .botao:hover { background: #1E5145; }
+section { padding: clamp(64px, 9vw, 120px) 0; } h2 { font-size: clamp(38px, 5vw, 66px); }
+.meta { background: var(--mata); color: #FFFFFF; } .meta .largura { display: grid; grid-template-columns: .9fr 1.1fr; gap: 40px clamp(32px, 7vw, 104px); align-items: end; }
+.meta h2 + p { max-width: 27em; margin: 20px 0 40px; color: #C4D6CE; }
+.meta label { display: block; margin-bottom: 26px; } .meta label span { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; font-weight: 600; } .meta output { font-size: 25px; font-weight: 600; letter-spacing: -.02em; }
+.meta input { width: 100%; height: 44px; margin: 0; accent-color: var(--folha); cursor: pointer; }
+.valor { font-size: clamp(60px, 9.2vw, 132px); font-weight: 600; letter-spacing: -.06em; line-height: .92; color: var(--folha); } .valor + p { margin: 12px 0 26px; color: #C4D6CE; }
+.meta .botao { background: #FFFFFF; color: var(--mata); } .meta .botao:hover { background: var(--folha); }
+.degraus { grid-column: 1 / -1; margin-top: clamp(8px, 2vw, 28px); } .degraus div { display: flex; align-items: flex-end; height: clamp(120px, 17vw, 220px); } .degraus i { flex: 1; height: calc(var(--n) * 10%); background: #1F5144; transition: background-color .2s; } .degraus i.ate { background: #3B8068; } .degraus i.este { background: var(--folha); } .degraus p { margin-top: 16px; min-height: 1.6em; font-size: 18px; }
+.dois { display: grid; grid-template-columns: .8fr 1.2fr; gap: 32px clamp(32px, 7vw, 104px); }
+details { border-top: 1px solid var(--linha); } details:last-child { border-bottom: 1px solid var(--linha); } summary { list-style: none; cursor: pointer; padding: 22px 0; font-size: 24px; font-weight: 600; letter-spacing: -.025em; display: flex; justify-content: space-between; gap: 16px; } summary::-webkit-details-marker { display: none; } summary::after { content: "+"; font-weight: 400; } details[open] summary::after { content: "–"; } details p { padding: 0 0 24px; color: var(--apoio); max-width: 36em; }
+.sala { height: clamp(260px, 44vw, 620px); }
+.reuniao ol { list-style: none; padding: 0; counter-reset: r; } .reuniao li { counter-increment: r; display: grid; grid-template-columns: 56px 1fr; padding: 22px 0; border-top: 1px solid var(--linha); } .reuniao li::before { content: counter(r); font-size: 26px; font-weight: 600; line-height: 1.2; } .reuniao b { display: block; font-size: 23px; font-weight: 600; letter-spacing: -.025em; } .reuniao span { color: var(--apoio); }
+.fim { background: var(--parede); } .fim .largura { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 40px; } .fim h3 { font-size: 18px; margin-bottom: 8px; letter-spacing: -.01em; } .fim p, .fim address { color: #3C4B46; font-style: normal; }
+footer { color: var(--apoio); }
+@media (max-width: 860px) {
+  .topo nav { display: none; } .marcas { display: grid; } .par { padding-left: 0; border: 0; } .meta .largura, .dois, .fim .largura { grid-template-columns: 1fr; }
+  .capa { min-height: 0; } .capa figure { position: relative; width: 100%; height: 74vw; order: 3; } .capa figure::after { background: linear-gradient(180deg, var(--parede), rgba(237, 237, 234, 0) 24%); } .capa-in { margin: 26px auto 8px; } .capa .lead { margin: 18px 0 24px; }
+}
+</style>
+</head>
+<body>
+<div class="aviso">Simulação: site de exemplo. Nome, endereço e telefone não são reais.</div>
+<main id="inicio">
+<div class="capa">
+  <figure><img src="fotos/escada.jpg" alt="Escada clara de concreto entre paredes brancas, com um vaso no alto"></figure>
+  <header class="largura topo"><p class="marcas"><a class="marca" href="#inicio">Exemplo Assessor de Investimento</a><span class="marca par">Corretora Exemplo</span></p><nav aria-label="Seções"><a href="#meta">Sua meta</a><a href="#momento">Seu momento</a><a href="#reuniao">Primeira reunião</a><a href="#contato">Contato</a></nav></header>
+  <div class="largura capa-in">
+    <h1>Um plano, degrau por degrau.</h1>
+    <p class="lead">A conversa começa pelo que você quer fazer com o dinheiro e em quanto tempo. O investimento vem depois.</p>
+    <a class="botao" data-zap href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Vi%20o%20site%20e%20gostaria%20de%20marcar%20uma%20primeira%20reuni%C3%A3o."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.700-5.100A8.500 8.500 0 1 1 21 11.500Z"/></svg> Marcar uma conversa</a>
+  </div>
+</div>
+<section id="meta" class="meta"><div class="largura">
+  <div><h2>Qual é o tamanho do degrau?</h2><p>Escolha um valor e um prazo. A conta é só divisão, sem contar rendimento.</p>
+    <label><span>Quero juntar <output id="ov">R$ 60.000</output></span><input id="v" type="range" min="5000" max="500000" step="5000" value="60000"></label>
+    <label><span>Em <output id="op">5 anos</output></span><input id="p" type="range" min="6" max="240" step="6" value="60"></label></div>
+  <div><p class="valor" id="mes" aria-live="polite">R$ 1.000</p><p>por mês, sem contar rendimento</p><a class="botao" id="envia" data-zap href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Quero%20juntar%20R%24%2060.000%20em%205%20anos%20e%20gostaria%20de%20marcar%20uma%20primeira%20reuni%C3%A3o."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.700-5.100A8.500 8.500 0 1 1 21 11.500Z"/></svg> Conversar sobre esta meta</a></div>
+  <div class="degraus" aria-hidden="true"><div><i style="--n:1"></i><i style="--n:2"></i><i style="--n:3"></i><i style="--n:4"></i><i style="--n:5"></i><i style="--n:6"></i><i style="--n:7"></i><i style="--n:8"></i><i style="--n:9"></i><i style="--n:10"></i></div><p id="passo"></p></div>
+</div></section>
+<section id="momento" class="largura dois"><h2>Qual é o seu momento?</h2><div>
+  <details open><summary>Vou começar agora</summary><p>Primeiro vem a reserva para imprevistos e a organização das contas. Investimento entra depois disso.</p></details>
+  <details><summary>Já invisto, mas sem um plano</summary><p>A conversa parte do que você já tem: para que serve cada parte, em que prazo e com que risco.</p></details>
+  <details><summary>Penso na aposentadoria</summary><p>Quanto tempo falta, quanto dá para guardar e o que você espera gastar por mês lá na frente.</p></details>
+  <details><summary>Cuido do caixa de uma empresa</summary><p>Separar o dinheiro do dia a dia do que pode esperar, respeitando as datas de pagamento.</p></details>
+</div></section>
+<figure class="sala"><img src="fotos/sala.jpg" alt="Sala de reunião vazia com mesa comprida e janelas grandes" loading="lazy"></figure>
+<section id="reuniao" class="largura dois reuniao"><h2>A primeira reunião</h2><ol>
+  <li><div><b>Você conta</b><span>Seus planos, sua renda, suas dívidas e o que já tentou.</span></div></li>
+  <li><div><b>O perfil</b><span>Um questionário mostra quanto risco combina com você.</span></div></li>
+  <li><div><b>As opções</b><span>Você vê caminhos, custos e riscos por escrito, e decide sem pressa.</span></div></li>
+</ol></section>
+<section id="contato" class="fim"><div class="largura"><h2>Marque uma conversa</h2>
+  <div><h3>Endereço</h3><address>Avenida de Exemplo, 1000, sala 91<br>Centro · Cidade Exemplo</address></div>
+  <div><h3>Horário</h3><p>Segunda a sexta, das 9h às 18h.<br>No escritório ou por vídeo.</p></div>
+</div></section>
+</main>
+<footer><div class="largura">
+<p>Exemplo Assessor de Investimento (contratada) atua em nome da Corretora Exemplo (instituição contratante). Ouvidoria da Corretora Exemplo: telefone e e-mail da corretora entram aqui. A lista dos assessores do escritório também fica nesta página.</p><p>Todo investimento tem risco. Este site não promete rendimento nem indica produtos.</p>
+<p><strong>Simulação.</strong> Site de exemplo feito por Gabriel Beitum. O escritório, os registros, o endereço e o número de WhatsApp não existem.</p><p>Fotos: Alesia Kazantceva e Benjamin Child.</p></div></footer>
+<a class="botao flutuante" data-zap href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Vi%20o%20site%20e%20gostaria%20de%20marcar%20uma%20primeira%20reuni%C3%A3o."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.700-5.100A8.500 8.500 0 1 1 21 11.500Z"/></svg> Conversar</a>
+<script>
+// Meta dividida pelo prazo, sem rendimento.
+(function () {
+  var $ = function (i) { return document.getElementById(i); };
+  var degraus = [].slice.call(document.querySelectorAll('.degraus i')), qual = 9;
+  function conta() {
+    var v = +$('v').value, m = +$('p').value, a = Math.floor(m / 12), r = m % 12, reais = function (x) { return 'R$ ' + Math.ceil(x).toLocaleString('pt-BR'); };
+    var tempo = function (m) { var a = Math.floor(m / 12), r = Math.round(m % 12); return [a ? a + (a > 1 ? ' anos' : ' ano') : '', r ? r + (r > 1 ? ' meses' : ' mês') : ''].filter(Boolean).join(' e '); };
+    degraus.forEach(function (d, i) { d.className = i === qual ? 'este' : i < qual ? 'ate' : ''; });
+    var parte = Math.max(1, Math.round(m * (qual + 1) / 10)); $('passo').textContent = (qual === 9 ? 'No fim, em ' : 'Depois de ') + tempo(parte) + ': ' + (qual === 9 ? reais(v) : reais(v / m * parte)) + ' guardados.';
+    var prazo = [a ? a + (a > 1 ? ' anos' : ' ano') : '', r ? r + ' meses' : ''].filter(Boolean).join(' e ');
+    $('ov').textContent = reais(v); $('op').textContent = prazo; $('mes').textContent = reais(v / m); $('p').setAttribute('aria-valuetext', prazo); $('v').setAttribute('aria-valuetext', reais(v));
+    $('envia').href = 'https://wa.me/5500000000000?text=' + encodeURIComponent('Olá! Quero juntar ' + reais(v) + ' em ' + prazo + ' e gostaria de marcar uma primeira reunião.');
+  }
+  $('v').addEventListener('input', conta); $('p').addEventListener('input', conta); conta();
+  degraus.forEach(function (d, i) { d.addEventListener('pointerenter', function () { qual = i; conta(); }); d.addEventListener('click', function () { qual = i; conta(); }); });
+})();
+// O botão flutuante só aparece depois que o botão da capa sai da tela.
+(function () {
+  var capa = document.querySelector('.capa .botao'), f = document.querySelector('.flutuante');
+  if (!('IntersectionObserver' in window)) { f.classList.add('visivel'); return; }
+  new IntersectionObserver(function (e) { f.classList.toggle('visivel', !e[0].isIntersecting && e[0].boundingClientRect.top < 0); }).observe(capa);
+})();
+</script>
+</body>
+</html>

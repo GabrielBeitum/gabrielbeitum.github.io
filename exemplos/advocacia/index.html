@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Advocacia Exemplo · Simulação</title>
+<meta name="description" content="Site de exemplo (simulação) de um escritório de advocacia: áreas de atuação, documentos para a primeira conversa, endereço e contato.">
+<style>
+@font-face { font-family: "Newsreader"; font-weight: 400; src: url("fontes/newsreader-latin-400-normal.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Newsreader"; font-weight: 500; src: url("fontes/newsreader-latin-500-normal.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Public Sans"; font-weight: 400; src: url("fontes/public-sans-latin-400-normal.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Public Sans"; font-weight: 600; src: url("fontes/public-sans-latin-600-normal.woff2") format("woff2"); font-display: swap; }
+:root { --noite: #0D0A06; --madeira: #1C130B; --luz: #F0B541; --papel: #FFFFFF; --tinta: #1D1711; --apoio: #5F564C; --linha: #DAD5CE; }
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 60px; }
+img { display: block; width: 100%; height: 100%; object-fit: cover; }
+figure { overflow: hidden; }
+a { color: inherit; }
+.largura { width: min(1120px, 100% - 40px); margin-inline: auto; }
+.aviso { position: sticky; top: 0; z-index: 20; padding: 8px 16px; font-weight: 600; font-size: 14px; line-height: 1.5; text-align: center; }
+.botao { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 13px 26px; font-weight: 600; line-height: 1.25; text-decoration: none; transition: background-color .15s; }
+.botao svg { width: 20px; height: 20px; flex: none; }
+.botao:focus-visible, a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+.horas { width: 100%; border-collapse: collapse; } .horas td { padding: 5px 0; } .horas td:last-child { text-align: right; }
+footer { padding: 28px 0 100px; font-size: 14px; } footer p + p { margin-top: 8px; }
+.flutuante { position: fixed; right: 16px; bottom: 16px; z-index: 15; display: none; opacity: 0; visibility: hidden; transition: opacity .2s, visibility .2s; box-shadow: 0 10px 28px rgba(0, 0, 0, .28); } .flutuante.visivel { opacity: 1; visibility: visible; }
+@media (max-width: 860px) { .flutuante { display: inline-flex; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+body { background: var(--papel); color: var(--tinta); font: 400 17px/1.65 "Public Sans", system-ui, sans-serif; }
+h1, h2, h3, .marca { font-family: "Newsreader", Georgia, serif; font-weight: 400; letter-spacing: -.025em; line-height: 1.04; }
+.aviso { background: var(--noite); color: #E8DCC8; }
+.capa { position: relative; min-height: min(100vh - 37px, 820px); display: flex; flex-direction: column; background: var(--noite); color: #FFFFFF; }
+.capa figure { position: absolute; inset: 0; } .capa figure img { object-position: 30% 50%; } .capa figure::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(13, 10, 6, 0) 40%, rgba(13, 10, 6, .55) 66%), linear-gradient(180deg, rgba(13, 10, 6, .6), rgba(13, 10, 6, 0) 24%); }
+.topo { position: relative; z-index: 1; display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; padding: 28px 0; }
+.marca { font-size: 30px; text-decoration: none; } .oab { margin-top: 8px; color: #CFC3B0; font-size: 15px; line-height: 1.5; }
+.topo nav { display: flex; gap: 28px; padding-top: 8px; } .topo nav a { text-decoration: none; color: #EFE6D8; font-size: 15px; } .topo nav a:hover { text-decoration: underline; text-underline-offset: 6px; text-decoration-color: var(--luz); }
+.capa-in { position: relative; z-index: 1; margin-block: auto clamp(44px, 7vw, 92px); } .capa-txt { width: min(560px, 48%); margin-left: auto; }
+.capa h1 { font-size: clamp(48px, 6.1vw, 86px); } .capa-txt p { max-width: 31em; margin: 26px 0 32px; font-size: 18px; color: #E6DCCB; }
+.botao { background: #FFFFFF; color: var(--noite); border-radius: 2px; } .botao:hover { background: var(--luz); }
+section { padding: clamp(64px, 9vw, 120px) 0; }
+h2 { font-size: clamp(38px, 4.8vw, 64px); }
+.dupla { display: grid; grid-template-columns: .82fr 1.18fr; gap: 36px clamp(32px, 7vw, 104px); }
+details { border-top: 1px solid var(--linha); } details:last-of-type { border-bottom: 1px solid var(--linha); }
+summary { list-style: none; cursor: pointer; display: flex; align-items: baseline; justify-content: space-between; gap: 20px; padding: 22px 0; font: 400 30px/1.2 "Newsreader", Georgia, serif; letter-spacing: -.02em; } summary::-webkit-details-marker { display: none; }
+summary::after { content: "abrir"; font: 400 15px/1 "Public Sans", sans-serif; letter-spacing: 0; color: var(--apoio); } details[open] summary::after { content: "fechar"; }
+details p { max-width: 36em; padding: 0 0 26px; color: var(--apoio); }
+.docs-sec { position: relative; padding: 0; background: var(--madeira); color: #FFFFFF; } .docs-g { display: grid; grid-template-columns: 44fr 56fr; } .docs-g figure { min-height: 620px; } .docs-txt { padding: clamp(56px, 7vw, 104px) max(20px, (100vw - 1120px) / 2) clamp(56px, 7vw, 104px) clamp(20px, 5vw, 72px); }
+.docs-abas { display: flex; flex-wrap: wrap; gap: 4px 28px; margin: 34px 0 10px; border-bottom: 1px solid #4B3B2B; }
+.docs-abas button { min-height: 50px; padding: 0; margin-bottom: -1px; border: 0; border-bottom: 2px solid transparent; background: none; color: #C9BBA7; font: inherit; cursor: pointer; } .docs-abas button[aria-selected="true"] { border-color: var(--luz); color: #FFFFFF; font-weight: 600; }
+.docs-txt ul { list-style: none; padding: 0; min-height: 236px; } .docs-txt li { position: relative; padding: 15px 0 15px 34px; border-bottom: 1px solid #3A2D20; font-size: 18px; line-height: 1.5; } .docs-txt li::before { content: ""; position: absolute; left: 0; top: 22px; width: 14px; height: 14px; border: 1.5px solid var(--luz); }
+.docs-txt [hidden] { display: none; }
+.passos { list-style: none; padding: 0; } .passos li { padding: 22px 0; border-top: 1px solid var(--linha); display: grid; grid-template-columns: .7fr 1.3fr; gap: 6px 28px; align-items: baseline; } .passos b { font: 400 28px/1.2 "Newsreader", Georgia, serif; letter-spacing: -.02em; } .passos li span { color: var(--apoio); }
+.escr { background: #F3F1EE; } .quem { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 40px; } .quem h3 { font-size: 24px; font-weight: 500; margin-bottom: 8px; } address { font-style: normal; }
+.nota { margin-top: 44px; padding-top: 22px; border-top: 1px solid #CFC9C1; color: var(--apoio); font-size: 15px; }
+footer { color: var(--apoio); }
+.docs-g figure { position: relative; overflow: hidden; } .docs-g figure img { position: absolute; inset: 0; }
+@media (max-width: 900px) {
+  .topo nav { display: none; } .capa { min-height: 780px; } .capa figure { height: 470px; bottom: auto; } .capa figure img { object-position: 43% 50%; } .capa figure::after { background: linear-gradient(0deg, var(--noite), rgba(13, 10, 6, 0) 34%), linear-gradient(180deg, rgba(13, 10, 6, .7), rgba(13, 10, 6, 0) 26%); } .capa-in { margin-bottom: 40px; } .capa-txt { width: auto; }
+  .dupla, .docs-g, .quem { grid-template-columns: 1fr; } .docs-g figure { min-height: 0; height: 64vw; } .passos li { grid-template-columns: 1fr; } .docs-txt ul { min-height: 0; }
+}
+</style>
+</head>
+<body>
+<div class="aviso">Simulação: site de exemplo. Nome, endereço e telefone não são reais.</div>
+<main id="inicio">
+<div class="capa">
+  <figure><img src="fotos/estante.jpg" alt="Luz do sol entrando por uma fresta e iluminando uma estante de madeira escura com livros"></figure>
+  <header class="largura topo"><div><a class="marca" href="#inicio">Advocacia Exemplo</a><p class="oab">Nome da Advogada<br>OAB/UF 000.000 (exemplo)</p></div><nav aria-label="Seções"><a href="#areas">Áreas de atuação</a><a href="#documentos">O que levar</a><a href="#atendimento">O atendimento</a><a href="#escritorio">O escritório</a></nav></header>
+  <div class="largura capa-in"><div class="capa-txt">
+    <h1>Primeiro, entender o que aconteceu.</h1>
+    <p>Orientação e acompanhamento em direito do trabalho, família, contratos e previdência. O atendimento começa por uma conversa com a advogada.</p>
+    <a class="botao" data-zap href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Vi%20o%20site%20do%20escrit%C3%B3rio%20e%20gostaria%20de%20falar%20sobre%20um%20atendimento."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.700-5.100A8.500 8.500 0 1 1 21 11.500Z"/></svg> Falar com o escritório</a>
+  </div></div>
+</div>
+<section id="areas" class="largura dupla">
+  <h2>Áreas de atuação</h2>
+  <div>
+    <details open><summary>Trabalho</summary><p>Rescisão, horas extras, registro em carteira e acordos. Para quem trabalha e para quem contrata.</p></details>
+    <details><summary>Família</summary><p>Divórcio, guarda, pensão e inventário, com atenção ao que pode ser resolvido por acordo.</p></details>
+    <details><summary>Contratos</summary><p>Leitura e redação de contratos de aluguel, compra e venda, prestação de serviço e sociedade.</p></details>
+    <details><summary>Previdência</summary><p>Aposentadoria, auxílio e revisão de benefício: análise do tempo de contribuição e dos documentos.</p></details>
+  </div>
+</section>
+
+<section id="documentos" class="docs-sec"><div class="docs-g">
+  <figure><img src="fotos/mesa.jpg" alt="Mesa de madeira antiga com luminária de metal e telefone de disco, em luz baixa" loading="lazy"></figure>
+  <div class="docs-txt">
+    <h2>O que levar na primeira conversa</h2>
+      <div class="docs-abas" role="tablist" aria-label="Assunto">
+        <button type="button" role="tab" aria-selected="true" aria-controls="d0" id="a0">Trabalho</button><button type="button" role="tab" aria-selected="false" aria-controls="d1" id="a1">Família</button><button type="button" role="tab" aria-selected="false" aria-controls="d2" id="a2">Contratos</button><button type="button" role="tab" aria-selected="false" aria-controls="d3" id="a3">Previdência</button>
+      </div>
+        <ul id="d0" role="tabpanel" aria-labelledby="a0"><li>Documento com foto e CPF</li><li>Carteira de trabalho, física ou digital</li><li>Holerites e termo de rescisão, se houver</li><li>Mensagens ou e-mails sobre o assunto</li></ul>
+        <ul id="d1" role="tabpanel" aria-labelledby="a1" hidden><li>Documento com foto e CPF</li><li>Certidão de casamento ou de nascimento dos filhos</li><li>Lista dos bens e das dívidas</li><li>Comprovantes de renda e de gastos</li></ul>
+        <ul id="d2" role="tabpanel" aria-labelledby="a2" hidden><li>O contrato, assinado ou em rascunho</li><li>Comprovantes de pagamento</li><li>Mensagens trocadas entre as partes</li><li>Dados de quem assina</li></ul>
+        <ul id="d3" role="tabpanel" aria-labelledby="a3" hidden><li>Documento com foto e CPF</li><li>Extrato do INSS (CNIS)</li><li>Carteiras de trabalho e carnês</li><li>Laudos e exames, se for auxílio</li></ul>
+  </div>
+</div></section>
+
+<section id="atendimento" class="largura dupla">
+    <h2>Como é o atendimento</h2>
+    <ol class="passos">
+      <li><b>Conversa</b><span>Você conta o caso, no escritório ou por vídeo.</span></li>
+      <li><b>Documentos</b><span>A advogada lê o que existe e aponta o que falta.</span></li>
+      <li><b>Orientação</b><span>Você recebe os caminhos possíveis e os riscos de cada um.</span></li>
+      <li><b>Acompanhamento</b><span>Se decidir seguir, é avisado a cada andamento.</span></li>
+    </ol>
+</section>
+
+<section id="escritorio" class="escr"><div class="largura">
+    <div class="quem">
+      <h2>O escritório</h2>
+      <div><h3>Endereço</h3><address>Rua de Exemplo, 500, sala 12<br>Centro · Cidade Exemplo</address></div>
+      <div><h3>Horário</h3><p>Segunda a sexta, das 9h às 18h.<br>Com hora marcada.</p></div>
+    </div>
+    <p class="nota">Esta página traz informações gerais. Cada caso depende da análise dos documentos e não há garantia de resultado.</p>
+</div></section>
+</main>
+<footer><div class="largura"><p><strong>Simulação.</strong> Site de exemplo feito por Gabriel Beitum. O escritório, a advogada, a inscrição na OAB, o endereço e o número de WhatsApp não existem.</p><p>Fotos: Karwin Luo e Fumiaki Hayashi.</p></div></footer>
+<script>
+// Abas: clique ou setas do teclado.
+(function () {
+  var abas = [].slice.call(document.querySelectorAll('.docs-abas [role="tab"]'));
+  function abre(k, foco) {
+    abas.forEach(function (a, i) { a.setAttribute('aria-selected', i === k); a.tabIndex = i === k ? 0 : -1; document.getElementById(a.getAttribute('aria-controls')).hidden = i !== k; });
+    if (foco) abas[k].focus();
+  }
+  abas.forEach(function (a, i) {
+    a.addEventListener('click', function () { abre(i); });
+    a.addEventListener('keydown', function (e) { var d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (d) { e.preventDefault(); abre((i + d + abas.length) % abas.length, true); } });
+  });
+  abre(0);
+})();
+</script>
+</body>
+</html>

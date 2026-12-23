@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Loja Exemplo · Simulação</title>
+<meta name="description" content="Site de exemplo (simulação) de uma loja de roupas: peças, tamanhos, endereço, horário e pergunta pelo WhatsApp.">
+<style>
+@font-face { font-family: "Bricolage Grotesque"; font-weight: 600; src: url("fontes/bricolage-grotesque-latin-600-normal.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Bricolage Grotesque"; font-weight: 800; src: url("fontes/bricolage-grotesque-latin-800-normal.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Instrument Sans"; font-weight: 400; src: url("fontes/instrument-sans-latin-400-normal.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Instrument Sans"; font-weight: 600; src: url("fontes/instrument-sans-latin-600-normal.woff2") format("woff2"); font-display: swap; }
+:root { --ferrugem: #8F2E12; --ferrugem-2: #6F210B; --breu: #14100E; --papel: #FFFFFF; --tinta: #1B1512; --apoio: #62554D; --linha: #DBD3CD; --linho: #ECE9E6; }
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 60px; }
+img { display: block; width: 100%; height: 100%; object-fit: cover; }
+figure { overflow: hidden; }
+a { color: inherit; }
+.largura { width: min(1120px, 100% - 40px); margin-inline: auto; }
+.aviso { position: sticky; top: 0; z-index: 20; padding: 8px 16px; font-weight: 600; font-size: 14px; line-height: 1.5; text-align: center; }
+.botao { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 13px 26px; font-weight: 600; line-height: 1.25; text-decoration: none; transition: background-color .15s; }
+.botao svg { width: 20px; height: 20px; flex: none; }
+.botao:focus-visible, a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+.horas { width: 100%; border-collapse: collapse; } .horas td { padding: 5px 0; } .horas td:last-child { text-align: right; }
+footer { padding: 28px 0 100px; font-size: 14px; } footer p + p { margin-top: 8px; }
+.flutuante { position: fixed; right: 16px; bottom: 16px; z-index: 15; display: none; opacity: 0; visibility: hidden; transition: opacity .2s, visibility .2s; box-shadow: 0 10px 28px rgba(0, 0, 0, .28); } .flutuante.visivel { opacity: 1; visibility: visible; }
+@media (max-width: 860px) { .flutuante { display: inline-flex; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+body { background: var(--papel); color: var(--tinta); font: 400 17px/1.55 "Instrument Sans", system-ui, sans-serif; }
+h1, h2, h3, .marca { font-family: "Bricolage Grotesque", system-ui, sans-serif; font-weight: 800; letter-spacing: -.045em; line-height: .92; }
+.aviso { background: var(--breu); color: #FFFFFF; }
+.capa { position: relative; min-height: min(100vh - 37px, 880px); display: flex; flex-direction: column; background: var(--breu); color: #FFFFFF; overflow: hidden; }
+.capa figure { position: absolute; inset: 0; } .capa figure img { object-position: 50% 30%; } .capa figure::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(20, 12, 8, .5), rgba(20, 12, 8, 0) 70%), linear-gradient(0deg, rgba(20, 12, 8, .74), rgba(20, 12, 8, 0) 40%); }
+.topo { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 26px 0; }
+.marca { font-size: 28px; text-decoration: none; }
+.topo nav { display: flex; gap: 26px; } .topo nav a { text-decoration: none; font-weight: 600; font-size: 15px; } .topo nav a:hover { text-decoration: underline; text-underline-offset: 6px; }
+.capa-in { position: relative; z-index: 1; margin-block: auto clamp(34px, 4vw, 56px); }
+.capa h1 { font-size: clamp(70px, 13.4vw, 208px); letter-spacing: -.06em; line-height: .84; } .capa h1 span { display: block; } .capa h1 span:nth-child(2) { padding-left: .62em; } 
+.capa-pe { display: flex; align-items: flex-end; justify-content: space-between; gap: 22px 48px; margin-top: clamp(28px, 4vw, 52px); } .capa-pe p { max-width: 31em; font-size: 18px; }
+.botao { background: var(--ferrugem); color: #FFFFFF; border-radius: 999px; } .botao:hover { background: var(--ferrugem-2); } .capa .botao { background: #FFFFFF; color: var(--tinta); } .capa .botao:hover { background: #F3D9C8; }
+section { padding: clamp(64px, 9vw, 120px) 0; }
+h2 { font-size: clamp(46px, 7vw, 96px); }
+.pecas { display: grid; grid-template-columns: repeat(12, 1fr); gap: 56px 24px; margin-top: 48px; }
+.peca { grid-column: span 5; } .peca:nth-child(1), .peca:nth-child(4), .peca:nth-child(5) { grid-column: span 7; }
+.peca figure { height: clamp(320px, 42vw, 580px); overflow: hidden; background: var(--linho); } .peca figure img { transition: transform .6s cubic-bezier(.22, .8, .24, 1); } .peca:hover figure img { transform: scale(1.035); }
+.peca h3 { font-size: 30px; font-weight: 600; letter-spacing: -.035em; margin: 18px 0 14px; }
+.tams { display: flex; flex-wrap: wrap; gap: 8px; border: 0; padding: 0; margin: 0 0 14px; }
+.tams legend { font-size: 14px; color: var(--apoio); margin-bottom: 8px; padding: 0; }
+.tams label { position: relative; cursor: pointer; } .tams input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.tams span { display: grid; place-items: center; min-width: 46px; height: 44px; padding: 0 12px; border: 1.5px solid var(--tinta); font-weight: 600; }
+.tams input:checked + span { background: var(--tinta); color: #FFFFFF; } .tams input:focus-visible + span { outline: 3px solid var(--ferrugem); outline-offset: 2px; }
+.pede { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; color: var(--ferrugem); text-underline-offset: 4px; }
+.compra { padding: 0; background: var(--ferrugem); color: #FFFFFF; } .compra-g { display: grid; grid-template-columns: .9fr 1.1fr; } .compra figure { min-height: 700px; } .compra-txt { padding: clamp(56px, 7vw, 104px) max(20px, (100vw - 1120px) / 2) clamp(56px, 7vw, 104px) clamp(20px, 5vw, 72px); align-self: center; }
+.compra ol { list-style: none; padding: 0; margin-top: 40px; } .compra li { padding: 22px 0; border-top: 1px solid rgba(255,255,255,.35); font-size: 18px; } .compra li b { display: block; margin-bottom: 4px; font: 600 28px/1.15 "Bricolage Grotesque", sans-serif; letter-spacing: -.03em; }
+.onde { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 40px; align-items: start; } .onde h2 { font-size: clamp(42px, 5.4vw, 72px); }
+.onde h3 { font-size: 20px; font-weight: 600; letter-spacing: -.01em; margin-bottom: 10px; } address { font-style: normal; }
+footer { border-top: 1px solid var(--linha); color: var(--apoio); }
+.compra figure { position: relative; overflow: hidden; } .compra figure img { position: absolute; inset: 0; }
+@media (max-width: 800px) {
+  .topo nav { display: none; } .capa { min-height: 680px; } .capa h1 { font-size: 17.6vw; white-space: nowrap; } .capa h1 span:nth-child(2) { padding-left: 0; } .capa-pe { display: grid; justify-items: start; }
+  .pecas { grid-template-columns: 1fr 1fr; gap: 34px 14px; margin-top: 28px; } .peca, .peca:nth-child(n) { grid-column: auto; } .peca figure { height: 58vw; } .peca h3 { font-size: 21px; margin: 12px 0 8px; } .tams span { min-width: 44px; padding: 0 8px; } .tams { gap: 6px; }
+  .compra-g, .onde { grid-template-columns: 1fr; } .onde { gap: 28px; } .compra figure { min-height: 0; height: 100vw; } .compra-txt { padding-inline: 20px; }
+}
+</style>
+</head>
+<body>
+<div class="aviso">Simulação: site de exemplo. Nome, endereço e telefone não são reais.</div>
+<main id="inicio">
+<div class="capa">
+  <figure><img src="fotos/tecidos.jpg" alt="Tecidos de lã dobrados e empilhados, em tons de marrom, ferrugem e bege"></figure>
+  <header class="largura topo"><a class="marca" href="#inicio">Loja Exemplo</a><nav aria-label="Seções"><a href="#pecas">Peças</a><a href="#comprar">Como comprar</a><a href="#onde">Endereço e horário</a></nav></header>
+  <div class="largura capa-in">
+    <h1><span>Gostou?</span> <span>Pergunta</span> <span>o tamanho.</span></h1>
+    <div class="capa-pe"><p>Escolha a peça, marque o tamanho e toque no botão. A mensagem já sai pronta no WhatsApp, e a loja responde se tem.</p><a class="botao" data-zap href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Vi%20o%20site%20da%20loja.%20O%20que%20chegou%20de%20novo%3F"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.700-5.100A8.500 8.500 0 1 1 21 11.500Z"/></svg> Ver o que chegou</a></div>
+  </div>
+</div>
+
+<section id="pecas" class="largura">
+  <h2>Na loja agora</h2>
+  <div class="pecas">
+    <article class="peca">
+      <figure><img src="fotos/camisetas.jpg" alt="Camisetas lisas de várias cores em cabides" loading="lazy"></figure>
+      <h3>Camiseta lisa</h3>
+      <fieldset class="tams"><legend>Tamanho</legend><label><input type="radio" name="camisetas" value="P"><span>P</span></label><label><input type="radio" name="camisetas" value="M"><span>M</span></label><label><input type="radio" name="camisetas" value="G"><span>G</span></label><label><input type="radio" name="camisetas" value="GG"><span>GG</span></label></fieldset>
+      <a class="pede" data-zap data-peca="camiseta lisa" href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Vi%20no%20site%3A%20camiseta%20lisa.%20Ainda%20tem%3F">Ainda tem?</a>
+    </article>
+    <article class="peca">
+      <figure><img src="fotos/jaqueta.jpg" alt="Jaqueta jeans escura com gola de veludo no cabide" loading="lazy"></figure>
+      <h3>Jaqueta jeans</h3>
+      <fieldset class="tams"><legend>Tamanho</legend><label><input type="radio" name="jaqueta" value="P"><span>P</span></label><label><input type="radio" name="jaqueta" value="M"><span>M</span></label><label><input type="radio" name="jaqueta" value="G"><span>G</span></label></fieldset>
+      <a class="pede" data-zap data-peca="jaqueta jeans" href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Vi%20no%20site%3A%20jaqueta%20jeans.%20Ainda%20tem%3F">Ainda tem?</a>
+    </article>
+    <article class="peca">
+      <figure><img src="fotos/camisa.jpg" alt="Camisas brancas em cabides de madeira" loading="lazy"></figure>
+      <h3>Camisa branca</h3>
+      <fieldset class="tams"><legend>Tamanho</legend><label><input type="radio" name="camisa" value="P"><span>P</span></label><label><input type="radio" name="camisa" value="M"><span>M</span></label><label><input type="radio" name="camisa" value="G"><span>G</span></label><label><input type="radio" name="camisa" value="GG"><span>GG</span></label></fieldset>
+      <a class="pede" data-zap data-peca="camisa branca" href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Vi%20no%20site%3A%20camisa%20branca.%20Ainda%20tem%3F">Ainda tem?</a>
+    </article>
+    <article class="peca">
+      <figure><img src="fotos/sapato.jpg" alt="Par de sapatos de couro marrom com cadarço" loading="lazy"></figure>
+      <h3>Sapato de couro</h3>
+      <fieldset class="tams"><legend>Tamanho</legend><label><input type="radio" name="sapato" value="38"><span>38</span></label><label><input type="radio" name="sapato" value="39"><span>39</span></label><label><input type="radio" name="sapato" value="40"><span>40</span></label><label><input type="radio" name="sapato" value="41"><span>41</span></label><label><input type="radio" name="sapato" value="42"><span>42</span></label></fieldset>
+      <a class="pede" data-zap data-peca="sapato de couro" href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Vi%20no%20site%3A%20sapato%20de%20couro.%20Ainda%20tem%3F">Ainda tem?</a>
+    </article>
+    <article class="peca">
+      <figure><img src="fotos/jeans.jpg" alt="Quatro calças jeans dobradas em uma pilha" loading="lazy"></figure>
+      <h3>Calça jeans</h3>
+      <fieldset class="tams"><legend>Tamanho</legend><label><input type="radio" name="jeans" value="36"><span>36</span></label><label><input type="radio" name="jeans" value="38"><span>38</span></label><label><input type="radio" name="jeans" value="40"><span>40</span></label><label><input type="radio" name="jeans" value="42"><span>42</span></label><label><input type="radio" name="jeans" value="44"><span>44</span></label></fieldset>
+      <a class="pede" data-zap data-peca="calça jeans" href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Vi%20no%20site%3A%20cal%C3%A7a%20jeans.%20Ainda%20tem%3F">Ainda tem?</a>
+    </article>
+    <article class="peca">
+      <figure><img src="fotos/bolsa.jpg" alt="Bolsa de couro marrom sobre um banco de madeira" loading="lazy"></figure>
+      <h3>Bolsa de couro</h3>
+      <a class="pede" data-zap data-peca="bolsa de couro" href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Vi%20no%20site%3A%20bolsa%20de%20couro.%20Ainda%20tem%3F">Ainda tem?</a>
+    </article>
+  </div>
+</section>
+
+<section id="comprar" class="compra"><div class="compra-g">
+  <figure><img src="fotos/arara.jpg" alt="Jaqueta e bermuda claras penduradas em uma arara, com um pufe redondo de lã no chão" loading="lazy"></figure>
+  <div class="compra-txt">
+    <h2>Três jeitos de levar</h2>
+    <ol>
+      <li><b>Separar e buscar</b>A loja guarda a peça até o fim do dia.</li>
+      <li><b>Provar em casa</b>Leva, prova com calma e devolve o que não servir.</li>
+      <li><b>Receber</b>Entrega na cidade. O valor é combinado na conversa.</li>
+    </ol>
+  </div>
+</div></section>
+
+<section id="onde" class="largura onde">
+  <h2>Vem ver de perto</h2>
+  <div><h3>Endereço</h3><address>Rua de Exemplo, 300<br>Centro · Cidade Exemplo</address></div>
+  <div><h3>Horário</h3><table class="horas"><tr><td>Segunda a sexta</td><td>9h às 18h</td></tr><tr><td>Sábado</td><td>9h às 13h</td></tr><tr><td>Domingo</td><td>Fechada</td></tr></table></div>
+</section>
+</main>
+<footer><div class="largura"><p><strong>Simulação.</strong> Site de exemplo feito por Gabriel Beitum. A loja, as peças, o endereço e o número de WhatsApp não existem.</p><p>Fotos: Katya Azimova, Caroline Badran, Parker Burchfield, Caio Coelho, Pew Nguyen, Monaal Garg, Claire Abdo e Alexandr Sadkov.</p></div></footer>
+<a class="botao flutuante" data-zap href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Vi%20o%20site%20da%20loja.%20O%20que%20chegou%20de%20novo%3F"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.700-5.100A8.500 8.500 0 1 1 21 11.500Z"/></svg> Perguntar</a>
+<script>
+// O tamanho escolhido entra na mensagem do WhatsApp.
+document.querySelectorAll('.peca').forEach(function (p) {
+  var link = p.querySelector('.pede'), nome = link.dataset.peca;
+  p.addEventListener('change', function (e) {
+    link.href = 'https://wa.me/5500000000000?text=' + encodeURIComponent('Olá! Vi no site: ' + nome + ', tamanho ' + e.target.value + '. Ainda tem?');
+    link.textContent = 'Tem no ' + e.target.value + '?';
+  });
+});
+// O botão flutuante só aparece depois que o botão da capa sai da tela.
+(function () {
+  var capa = document.querySelector('.capa .botao'), f = document.querySelector('.flutuante');
+  if (!('IntersectionObserver' in window)) { f.classList.add('visivel'); return; }
+  new IntersectionObserver(function (e) { f.classList.toggle('visivel', !e[0].isIntersecting && e[0].boundingClientRect.top < 0); }).observe(capa);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Conveniência Exemplo · Simulação</title>
+<meta name="description" content="Site de exemplo (simulação) de uma conveniência: horário, lista de compras e pedido pelo WhatsApp.">
+<style>
+@font-face { font-family: "Archivo"; font-weight: 400; src: url("fontes/archivo-latin-400-normal.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Archivo"; font-weight: 600; src: url("fontes/archivo-latin-600-normal.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Archivo"; font-weight: 900; src: url("fontes/archivo-latin-900-normal.woff2") format("woff2"); font-display: swap; }
+:root { --noite: #10141C; --brasa: #FF6A2B; --brasa-2: #B93A08; --gelo: #DDE6FF; --papel: #FFFFFF; --tinta: #10141C; --apoio: #515A6B; --linha: #D5DAE4; }
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 60px; }
+img { display: block; width: 100%; height: 100%; object-fit: cover; }
+figure { overflow: hidden; }
+a { color: inherit; }
+.largura { width: min(1120px, 100% - 40px); margin-inline: auto; }
+.aviso { position: sticky; top: 0; z-index: 20; padding: 8px 16px; font-weight: 600; font-size: 14px; line-height: 1.5; text-align: center; }
+.botao { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 13px 26px; font-weight: 600; line-height: 1.25; text-decoration: none; transition: background-color .15s; }
+.botao svg { width: 20px; height: 20px; flex: none; }
+.botao:focus-visible, a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+.horas { width: 100%; border-collapse: collapse; } .horas td { padding: 5px 0; } .horas td:last-child { text-align: right; }
+footer { padding: 28px 0 100px; font-size: 14px; } footer p + p { margin-top: 8px; }
+.flutuante { position: fixed; right: 16px; bottom: 16px; z-index: 15; display: none; opacity: 0; visibility: hidden; transition: opacity .2s, visibility .2s; box-shadow: 0 10px 28px rgba(0, 0, 0, .28); } .flutuante.visivel { opacity: 1; visibility: visible; }
+@media (max-width: 860px) { .flutuante { display: inline-flex; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+body { background: var(--papel); color: var(--tinta); font: 400 17px/1.5 "Archivo", system-ui, sans-serif; }
+h1, h2, .marca, .fala { font-weight: 900; letter-spacing: -.045em; word-spacing: .06em; line-height: .9; }
+.aviso { background: var(--noite); color: #FFFFFF; }
+.frente { position: relative; background: var(--noite); color: #FFFFFF; }
+.topo { position: absolute; inset: 0 0 auto; z-index: 3; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 24px clamp(20px, 3.4vw, 48px); }
+.marca { font-size: 25px; text-decoration: none; }
+.situacao { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; color: var(--noite); } .situacao::before { content: ""; width: 11px; height: 11px; border-radius: 50%; background: #12914A; } .situacao.fechada::before { background: transparent; box-shadow: inset 0 0 0 2px var(--noite); }
+.capa { display: grid; grid-template-columns: 1fr 1fr; height: min(72vh, 640px); min-height: 440px; transition: grid-template-columns .5s cubic-bezier(.22, .8, .24, 1); }
+.capa:has(.brasa:hover) { grid-template-columns: 1.14fr 1fr; } .capa:has(.gelo:hover) { grid-template-columns: 1fr 1.14fr; }
+.lado { position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; gap: 26px; padding: 0 clamp(20px, 3.4vw, 48px) clamp(26px, 3.6vw, 48px); }
+.lado figure { position: absolute; inset: 0; } .lado figure::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(10, 6, 4, .78), rgba(10, 6, 4, .1) 62%, rgba(10, 6, 4, .55)); }
+.gelo { color: var(--noite); background: var(--gelo); } .gelo figure::after { background: linear-gradient(0deg, rgba(228, 234, 255, .97) 8%, rgba(228, 234, 255, .42) 52%, rgba(228, 234, 255, .05) 76%, rgba(228, 234, 255, .5)); } .gelo img { object-position: 50% 20%; }
+.fala { position: relative; font-size: clamp(58px, 9.7vw, 176px); }
+.poe { position: relative; min-height: 52px; padding: 12px 24px; border: 0; border-radius: 8px; background: var(--brasa); color: var(--noite); font: 600 17px/1.2 "Archivo", sans-serif; cursor: pointer; transition: background-color .15s; } .poe:hover { background: #FF8350; } .gelo .poe { background: var(--noite); color: #FFFFFF; } .gelo .poe:hover { background: #2B3344; }
+.tem { padding: clamp(30px, 4vw, 54px) 0; } .tem .largura { display: grid; grid-template-columns: auto 1fr auto; gap: 20px clamp(28px, 4vw, 64px); align-items: center; }
+.tem h1 { font-size: clamp(50px, 6.6vw, 96px); } .tem p { max-width: 27em; font-size: 18px; color: #D3D9E6; }
+.botao { background: #FFFFFF; color: var(--noite); border-radius: 8px; } .botao:hover { background: var(--gelo); }
+.regua { position: relative; height: 64px; background: #232A38; }
+.regua-abre { position: absolute; top: 0; bottom: 0; left: 29.1667%; right: 0; background: linear-gradient(90deg, #BFD0FF, #FFB08C 72%, var(--brasa)); color: var(--noite); display: flex; align-items: center; justify-content: space-between; padding: 0 clamp(14px, 3vw, 40px); font: 900 clamp(22px, 2.6vw, 32px)/1 "Archivo", sans-serif; letter-spacing: -.04em; }
+.regua-agora { position: absolute; bottom: 0; height: 14px; width: 6px; background: var(--noite); } .regua-agora.escuro { background: #FFFFFF; } .regua-agora[hidden] { display: none; }
+section { padding: clamp(56px, 8vw, 104px) 0; }
+h2 { font-size: clamp(46px, 7vw, 96px); }
+.sub { max-width: 32em; margin-top: 18px; color: var(--apoio); font-size: 18px; }
+.corredores { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0 28px; margin-top: 46px; }
+.corredor h3 { font-size: 22px; font-weight: 900; letter-spacing: -.02em; padding-bottom: 12px; border-bottom: 5px solid var(--noite); }
+.corredor ul { list-style: none; padding: 0; }
+.corredor li { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 60px; border-bottom: 1px solid var(--linha); font-weight: 600; transition: background-color .2s; }
+.qtd { display: inline-flex; align-items: center; gap: 2px; } .qtd output { min-width: 22px; text-align: center; font-weight: 900; }
+.qtd button { width: 44px; height: 44px; border: 0; background: none; color: var(--brasa-2); font: 600 26px/1 "Archivo", sans-serif; cursor: pointer; border-radius: 8px; } .qtd button:hover { background: #FFEBE1; } .qtd button:focus-visible { outline: 3px solid var(--brasa-2); }
+.qtd .menos, .qtd output { visibility: hidden; } li.tem-item .menos, li.tem-item output { visibility: visible; } li.tem-item { color: var(--brasa-2); }
+.lista.cheia { position: sticky; bottom: 14px; z-index: 5; } .lista { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 32px; margin-top: 40px; padding: 26px clamp(18px, 3vw, 34px); background: var(--noite); color: #FFFFFF; border-radius: 10px; }
+.lista p { flex: 1 1 20em; font-size: 19px; } .lista b { font-weight: 900; } .lista .botao { background: var(--brasa); } .lista .botao:hover { background: #FF8350; }
+.dados { position: relative; padding: 0; background: #0B1D20; color: #FFFFFF; } .dados figure { height: clamp(420px, 50vw, 640px); } .dados figure::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(6, 16, 18, .9), rgba(6, 16, 18, .45) 46%, rgba(6, 16, 18, 0) 72%); }
+.dados-in { position: absolute; inset: 0; z-index: 1; display: flex; flex-direction: column; justify-content: center; gap: 28px; } .dados h2 { font-size: clamp(44px, 5.6vw, 78px); max-width: 8ch; } .dados h3 { font-size: 18px; font-weight: 900; margin-bottom: 4px; } address { font-style: normal; } .dados-par { margin-top: 34px; display: flex; flex-wrap: wrap; gap: 22px 48px; }
+footer { color: var(--apoio); }
+@media (max-width: 960px) { .corredores { grid-template-columns: 1fr 1fr; gap: 40px 28px; } .tem .largura { grid-template-columns: 1fr; } .tem .botao { justify-self: start; } }
+@media (max-width: 700px) {
+  .capa, .capa:has(.lado:hover) { grid-template-columns: 1fr; grid-template-rows: 1.12fr 1fr; height: 620px; } .fala { font-size: 17.5vw; } .lado { gap: 16px; padding-bottom: 22px; } .lado .poe { min-height: 48px; } .gelo img { object-position: 50% 8%; }
+  .topo { flex-wrap: wrap; gap: 4px 20px; padding-top: 18px; } .situacao { color: #FFFFFF; font-size: 15px; } .situacao::before { background: #42D584; } .situacao.fechada::before { box-shadow: inset 0 0 0 2px #FFFFFF; }
+  .corredores { grid-template-columns: 1fr; } .regua { height: 56px; } .lista { gap: 12px; padding: 16px 18px; } .lista p { flex-basis: 100%; font-size: 16px; }
+  .dados figure { height: 560px; } .dados figure img { object-position: 62% 50%; } .dados figure::after { background: linear-gradient(0deg, rgba(6, 16, 18, .94) 26%, rgba(6, 16, 18, .1) 74%); } .dados-in { justify-content: flex-end; padding-bottom: 32px; }
+}
+</style>
+</head>
+<body>
+<div class="aviso">Simulação: site de exemplo. Nome, endereço e telefone não são reais.</div>
+<main id="inicio">
+<div class="frente">
+  <header class="topo"><a class="marca" href="#inicio">Conveniência Exemplo</a><span class="situacao" id="situacao">Todo dia, das 7h à meia-noite</span></header>
+  <div class="capa">
+    <div class="lado brasa"><figure><img src="fotos/brasa.jpg" alt="Carvão em brasa em uma churrasqueira"></figure><p class="fala">Faltou<br>carvão?</p><button type="button" class="poe" data-poe="carvão">Pôr carvão na lista</button></div>
+    <div class="lado gelo"><figure><img src="fotos/gelo.jpg" alt="Cubos de gelo transparentes empilhados"></figure><p class="fala">Faltou<br>gelo?</p><button type="button" class="poe" data-poe="gelo">Pôr gelo na lista</button></div>
+  </div>
+  <div class="tem"><div class="largura"><h1>Tem aqui.</h1><p>E lanche, pilha, fralda. Monte a lista, mande pelo WhatsApp e passe só para buscar.</p><a class="botao" href="#lista">Montar minha lista</a></div></div>
+  <div class="regua" role="img" aria-label="Aberta das 7 horas à meia-noite"><div class="regua-abre"><span>7h</span><span>meia-noite</span></div><i class="regua-agora" id="agora" hidden></i></div>
+</div>
+
+<section id="lista" class="largura">
+  <h2>Monte a lista</h2>
+  <p class="sub">Toque no + do que precisa. No fim, a lista inteira vai escrita na mensagem.</p>
+  <div class="corredores">
+    <div class="corredor"><h3>Geladeira</h3><ul><li data-n="água">Água<span class="qtd"><button type="button" class="menos" aria-label="Tirar água">−</button><output>0</output><button type="button" class="mais" aria-label="Pôr água">+</button></span></li><li data-n="refrigerante">Refrigerante<span class="qtd"><button type="button" class="menos" aria-label="Tirar refrigerante">−</button><output>0</output><button type="button" class="mais" aria-label="Pôr refrigerante">+</button></span></li><li data-n="suco">Suco<span class="qtd"><button type="button" class="menos" aria-label="Tirar suco">−</button><output>0</output><button type="button" class="mais" aria-label="Pôr suco">+</button></span></li><li data-n="isotônico">Isotônico<span class="qtd"><button type="button" class="menos" aria-label="Tirar isotônico">−</button><output>0</output><button type="button" class="mais" aria-label="Pôr isotônico">+</button></span></li><li data-n="iogurte">Iogurte<span class="qtd"><button type="button" class="menos" aria-label="Tirar iogurte">−</button><output>0</output><button type="button" class="mais" aria-label="Pôr iogurte">+</button></span></li></ul></div>
+    <div class="corredor"><h3>Lanche</h3><ul><li data-n="pão de queijo">Pão de queijo<span class="qtd"><button type="button" class="menos" aria-label="Tirar pão de queijo">−</button><output>0</output><button type="button" class="mais" aria-label="Pôr pão de queijo">+</button></span></li><li data-n="salgado assado">Salgado assado<span class="qtd"><button type="button" class="menos" aria-label="Tirar salgado assado">−</button><output>0</output><button type="button" class="mais" aria-label="Pôr salgado assado">+</button></span></li><li data-n="sanduíche natural">Sanduíche natural<span class="qtd"><button type="button" class="menos" aria-label="Tirar sanduíche natural">−</button><output>0</output><button type="button" class="mais" aria-label="Pôr sanduíche natural">+</button></span></li><li data-n="sorvete">Sorvete<span class="qtd"><button type="button" class="menos" aria-label="Tirar sorvete">−</button><output>0</output><button type="button" class="mais" aria-label="Pôr sorvete">+</button></span></li><li data-n="café">Café<span class="qtd"><button type="button" class="menos" aria-label="Tirar café">−</button><output>0</output><button type="button" class="mais" aria-label="Pôr café">+</button></span></li></ul></div>
+    <div class="corredor"><h3>Churrasco</h3><ul><li data-n="carvão">Carvão<span class="qtd"><button type="button" class="menos" aria-label="Tirar carvão">−</button><output>0</output><button type="button" class="mais" aria-label="Pôr carvão">+</button></span></li><li data-n="gelo">Gelo<span class="qtd"><button type="button" class="menos" aria-label="Tirar gelo">−</button><output>0</output><button type="button" class="mais" aria-label="Pôr gelo">+</button></span></li><li data-n="pão de alho">Pão de alho<span class="qtd"><button type="button" class="menos" aria-label="Tirar pão de alho">−</button><output>0</output><button type="button" class="mais" aria-label="Pôr pão de alho">+</button></span></li><li data-n="farofa">Farofa<span class="qtd"><button type="button" class="menos" aria-label="Tirar farofa">−</button><output>0</output><button type="button" class="mais" aria-label="Pôr farofa">+</button></span></li><li data-n="sal grosso">Sal grosso<span class="qtd"><button type="button" class="menos" aria-label="Tirar sal grosso">−</button><output>0</output><button type="button" class="mais" aria-label="Pôr sal grosso">+</button></span></li></ul></div>
+    <div class="corredor"><h3>Emergência</h3><ul><li data-n="pilha">Pilha<span class="qtd"><button type="button" class="menos" aria-label="Tirar pilha">−</button><output>0</output><button type="button" class="mais" aria-label="Pôr pilha">+</button></span></li><li data-n="fralda">Fralda<span class="qtd"><button type="button" class="menos" aria-label="Tirar fralda">−</button><output>0</output><button type="button" class="mais" aria-label="Pôr fralda">+</button></span></li><li data-n="papel higiênico">Papel higiênico<span class="qtd"><button type="button" class="menos" aria-label="Tirar papel higiênico">−</button><output>0</output><button type="button" class="mais" aria-label="Pôr papel higiênico">+</button></span></li><li data-n="ração">Ração<span class="qtd"><button type="button" class="menos" aria-label="Tirar ração">−</button><output>0</output><button type="button" class="mais" aria-label="Pôr ração">+</button></span></li><li data-n="vela">Vela<span class="qtd"><button type="button" class="menos" aria-label="Tirar vela">−</button><output>0</output><button type="button" class="mais" aria-label="Pôr vela">+</button></span></li></ul></div>
+  </div>
+  <div class="lista" aria-live="polite"><p id="resumo">Sua lista está vazia. Escolha o primeiro item.</p><a class="botao" id="envia" data-zap href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Vi%20o%20site%20e%20quero%20fazer%20um%20pedido."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.700-5.100A8.500 8.500 0 1 1 21 11.500Z"/></svg> Pedir pelo WhatsApp</a></div>
+</section>
+
+<section class="dados">
+  <figure><img src="fotos/noite.jpg" alt="Porta de vidro de uma loja iluminada à noite, com prateleiras cheias" loading="lazy"></figure>
+  <div class="dados-in"><div class="largura">
+    <h2>Na esquina, até tarde</h2>
+    <div class="dados-par"><div><h3>Endereço</h3><address>Avenida de Exemplo, 400<br>Esquina com a Rua Modelo<br>Cidade Exemplo</address></div>
+    <div><h3>Horário</h3><p>Todo dia, das 7h à meia-noite.<br>Feriado também.</p></div></div>
+  </div></div>
+</section>
+</main>
+<footer><div class="largura"><p><strong>Simulação.</strong> Site de exemplo feito por Gabriel Beitum. A conveniência, o endereço e o número de WhatsApp não existem.</p><p>Fotos: Faizan Nadeem, Maria Kovalets e Chiu Fitch.</p></div></footer>
+<script>
+// Lista de compras: vira o texto da mensagem.
+(function () {
+  var itens = [].slice.call(document.querySelectorAll('.corredor li')), resumo = document.getElementById('resumo'), envia = document.getElementById('envia'), poe = [].slice.call(document.querySelectorAll('.poe'));
+  function soma() {
+    var l = itens.filter(function (i) { return +i.dataset.q; }).map(function (i) { return i.dataset.q + ' ' + i.dataset.n; });
+    resumo.parentNode.classList.toggle('cheia', l.length > 0);
+    poe.forEach(function (b) { var q = +itens.find(function (i) { return i.dataset.n === b.dataset.poe; }).dataset.q; b.textContent = q ? 'Na lista: ' + q + ' ' + b.dataset.poe + '. Pôr mais 1' : 'Pôr ' + b.dataset.poe + ' na lista'; });
+    if (!l.length) { resumo.textContent = 'Sua lista está vazia. Escolha o primeiro item.'; envia.href = 'https://wa.me/5500000000000?text=' + encodeURIComponent('Olá! Vi o site e quero fazer um pedido.'); return; }
+    resumo.innerHTML = '<b>Sua lista:</b> '; resumo.appendChild(document.createTextNode(l.join(', ') + '.'));
+    envia.href = 'https://wa.me/5500000000000?text=' + encodeURIComponent('Olá! Quero separar: ' + l.join(', ') + '. Passo para buscar.');
+  }
+  function muda(i, d) { var q = Math.max(0, +i.dataset.q + d); i.dataset.q = q; i.classList.toggle('tem-item', q > 0); i.querySelector('output').textContent = q; soma(); }
+  itens.forEach(function (i) {
+    i.dataset.q = 0;
+    i.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) muda(i, b.className === 'mais' ? 1 : -1); });
+  });
+  poe.forEach(function (b) { b.addEventListener('click', function () { muda(itens.find(function (i) { return i.dataset.n === b.dataset.poe; }), 1); }); });
+  // Aberta ou fechada, pela hora do aparelho
+  var d = new Date(), h = d.getHours() + d.getMinutes() / 60, aberta = h >= 7, s = document.getElementById('situacao'), m = document.getElementById('agora');
+  s.textContent = aberta ? 'Aberta agora, até meia-noite' : 'Fechada agora, abre às 7h'; s.classList.toggle('fechada', !aberta);
+  m.hidden = false; m.style.left = (h / 24 * 100) + '%'; m.classList.toggle('escuro', !aberta);
+})();
+</script>
+</body>
+</html>

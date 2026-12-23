@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Materiais Exemplo · Simulação</title>
+<meta name="description" content="Site de exemplo (simulação) de uma loja de material de construção: cálculo de piso, tinta e bloco, com pedido de orçamento pelo WhatsApp.">
+<style>
+@font-face { font-family: "Saira"; font-weight: 400; src: url("fontes/saira-latin-400-normal.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Saira"; font-weight: 600; src: url("fontes/saira-latin-600-normal.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Saira"; font-weight: 800; src: url("fontes/saira-latin-800-normal.woff2") format("woff2"); font-display: swap; }
+:root { --sol: #FF9A3D; --muro: #2A2A20; --preto: #1A1A14; --papel: #FFFFFF; --apoio: #5B5B51; --linha: #D8D8CF; }
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 60px; }
+img { display: block; width: 100%; height: 100%; object-fit: cover; }
+figure { overflow: hidden; }
+a { color: inherit; }
+.largura { width: min(1120px, 100% - 40px); margin-inline: auto; }
+.aviso { position: sticky; top: 0; z-index: 20; padding: 8px 16px; font-weight: 600; font-size: 14px; line-height: 1.5; text-align: center; }
+.botao { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 13px 26px; font-weight: 600; line-height: 1.25; text-decoration: none; transition: background-color .15s; }
+.botao svg { width: 20px; height: 20px; flex: none; }
+.botao:focus-visible, a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+.horas { width: 100%; border-collapse: collapse; } .horas td { padding: 5px 0; } .horas td:last-child { text-align: right; }
+footer { padding: 28px 0 100px; font-size: 14px; } footer p + p { margin-top: 8px; }
+.flutuante { position: fixed; right: 16px; bottom: 16px; z-index: 15; display: none; opacity: 0; visibility: hidden; transition: opacity .2s, visibility .2s; box-shadow: 0 10px 28px rgba(0, 0, 0, .28); } .flutuante.visivel { opacity: 1; visibility: visible; }
+@media (max-width: 860px) { .flutuante { display: inline-flex; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+body { background: var(--papel); color: var(--preto); font: 400 17px/1.55 "Saira", system-ui, sans-serif; }
+h1, h2, h3, .marca { font-weight: 800; letter-spacing: -.035em; line-height: .98; }
+.aviso { background: var(--preto); color: #FFFFFF; }
+.capa { position: relative; min-height: min(100vh - 37px, 840px); display: flex; flex-direction: column; background: var(--muro); color: #FFFFFF; overflow: hidden; }
+.capa figure { position: absolute; inset: 0 0 0 auto; width: 78%; } .capa figure img { object-position: 50% 78%; } .capa figure::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--muro), rgba(42, 42, 32, 0) 22%), linear-gradient(0deg, rgba(42, 42, 32, .75), rgba(42, 42, 32, 0) 26%), linear-gradient(180deg, rgba(42, 42, 32, .8), rgba(42, 42, 32, 0) 20%); }
+.topo { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 26px 0; }
+.marca { font-size: 26px; text-decoration: none; } .topo nav { display: flex; gap: 26px; } .topo nav a { font-weight: 600; font-size: 16px; text-decoration: none; } .topo nav a:hover { text-decoration: underline; text-underline-offset: 5px; }
+.capa-in { position: relative; z-index: 1; margin-block: auto clamp(40px, 6vw, 80px); } .capa h1 { font-size: clamp(58px, 8vw, 122px); max-width: 6.4ch; } .capa p { max-width: 23em; margin: 26px 0 32px; font-size: 20px; }
+.botao { background: var(--sol); color: var(--preto); } .botao:hover { background: #FFB570; }
+section { padding: clamp(60px, 8vw, 108px) 0; } h2 { font-size: clamp(42px, 5.8vw, 78px); }
+.calc { background: var(--sol); } .calc .largura { display: grid; grid-template-columns: .85fr 1.15fr; gap: 36px clamp(32px, 6vw, 88px); align-items: center; } .calc .txt p { max-width: 24em; margin-top: 22px; font-size: 20px; }
+.conta { background: var(--papel); padding: clamp(18px, 2.8vw, 36px); } .conta .botao { background: var(--preto); color: #FFFFFF; } .conta .botao:hover { background: #45453A; }
+.conta-abas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; background: var(--preto); border: 2px solid var(--preto); }
+.conta-abas button { min-height: 50px; border: 0; background: var(--papel); color: var(--preto); font: 600 18px/1 "Saira", sans-serif; cursor: pointer; } .conta-abas button[aria-pressed="true"] { background: var(--preto); color: #FFFFFF; }
+.planta { display: block; width: 100%; height: auto; margin: 16px 0 8px; } .planta text { font: 600 15px "Saira", sans-serif; fill: var(--preto); }
+.medidas { display: grid; grid-template-columns: repeat(auto-fit, minmax(84px, 1fr)); gap: 14px; align-items: end; } .medidas label[hidden] { display: none; } .medidas label:not([hidden]) { display: block; font-size: 15px; color: var(--apoio); } .medidas input, .medidas select { display: block; width: 100%; min-height: 48px; margin-top: 4px; padding: 0 10px; border: 2px solid var(--preto); border-radius: 0; background: var(--papel); color: var(--preto); font: 600 19px "Saira", sans-serif; } .medidas input:focus-visible, .medidas select:focus-visible { outline: 3px solid var(--sol); outline-offset: 1px; }
+.saida { margin: 18px 0 4px; font-size: 32px; font-weight: 800; letter-spacing: -.02em; line-height: 1.15; } .conta small { display: block; margin-bottom: 16px; font-size: 14.5px; color: var(--apoio); } .conta .botao { width: 100%; }
+.setor-sec { padding: 0; } .setor-g { display: grid; grid-template-columns: 1.1fr .9fr; } .setor-txt { padding: clamp(60px, 8vw, 108px) clamp(20px, 5vw, 72px) clamp(60px, 8vw, 108px) max(20px, (100vw - 1120px) / 2); } .setor-g figure { min-height: 100%; background: #0F0D0B; }
+.setores { margin-top: 36px; list-style: none; padding: 0; } .setores a { display: flex; align-items: baseline; justify-content: space-between; gap: 18px; padding: 17px 0; border-top: 1px solid var(--linha); text-decoration: none; } .setores b { font-size: 25px; font-weight: 600; } .setores span { color: var(--apoio); text-align: right; font-size: 16px; } .setores a:hover b { text-decoration: underline; text-underline-offset: 6px; text-decoration-color: var(--sol); text-decoration-thickness: 4px; }
+.entrega { background: var(--muro); color: #FFFFFF; } .entrega .largura { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 40px; } .entrega h2 { grid-column: 1 / -1; } .entrega h3 { font-size: 20px; font-weight: 600; margin-bottom: 8px; color: var(--sol); } .entrega p, .entrega address, .entrega td { color: #DEDED3; font-style: normal; }
+footer { color: var(--apoio); }
+.setor-g figure { position: relative; overflow: hidden; } .setor-g figure img { position: absolute; inset: 0; }
+@media (max-width: 860px) {
+  .topo nav { display: none; } .capa { min-height: 760px; } .capa figure { width: 100%; height: 500px; bottom: auto; } .capa figure img { object-position: 46% 100%; } .capa figure::after { background: linear-gradient(0deg, var(--muro), rgba(42, 42, 32, 0) 26%), linear-gradient(180deg, rgba(42, 42, 32, .6), rgba(42, 42, 32, 0) 20%); } .capa-in { margin-bottom: 36px; } .capa h1 { font-size: 15.6vw; } .capa p { margin: 16px 0 22px; font-size: 18px; }
+  .calc .largura, .setor-g, .entrega .largura { grid-template-columns: 1fr; } .conta { margin-inline: -20px; } .setor-g figure { min-height: 0; height: 96vw; } .setor-txt { padding-inline: 20px; }
+}
+</style>
+</head>
+<body>
+<div class="aviso">Simulação: site de exemplo. Nome, endereço e telefone não são reais.</div>
+<main id="inicio">
+<div class="capa">
+  <figure><img src="fotos/obra.jpg" alt="Guindaste e estrutura de um prédio em obra contra o pôr do sol"></figure>
+  <header class="largura topo"><a class="marca" href="#inicio">Materiais Exemplo</a><nav aria-label="Seções"><a href="#conta">Fazer a conta</a><a href="#setores">O que tem na loja</a><a href="#entrega">Entrega e horário</a></nav></header>
+  <div class="largura capa-in"><h1>Obra não espera.</h1><p>Do cimento ao acabamento. Faça a conta do material aqui e peça o orçamento com a quantidade certa.</p><a class="botao" href="#conta">Fazer a conta do material</a></div>
+</div>
+<section id="conta" class="calc"><div class="largura">
+  <div class="txt"><h2>Quanto material a obra pede?</h2><p>Ponha as medidas e veja a quantidade. A conta já vai pronta no pedido de orçamento.</p></div>
+    <div class="conta">
+      <div class="conta-abas" role="group" aria-label="Material"><button type="button" data-m="piso" aria-pressed="true">Piso</button><button type="button" data-m="tinta" aria-pressed="false">Tinta</button><button type="button" data-m="bloco" aria-pressed="false">Bloco</button></div>
+      <svg class="planta" viewBox="0 0 420 236" role="img" aria-label="Desenho da área com as medidas">
+        <defs><pattern id="p-piso" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M22 0H0V22" fill="none" stroke="#16171A" stroke-opacity=".35"/></pattern><pattern id="p-bloco" width="36" height="28" patternUnits="userSpaceOnUse"><path d="M0 0H36M0 14H36M0 0V14M18 14V28" fill="none" stroke="#16171A" stroke-opacity=".45"/></pattern><pattern id="p-tinta" width="14" height="14" patternUnits="userSpaceOnUse"><path d="M0 14 14 0" stroke="#16171A" stroke-opacity=".16" stroke-width="5"/></pattern></defs>
+        <rect id="fundo" x="80" y="16" width="240" height="180" fill="#F0F1F3" stroke="#16171A" stroke-width="2.5"/><rect id="trama" x="80" y="16" width="240" height="180" fill="url(#p-piso)"/>
+        <path id="cotas" d="" fill="none" stroke="#16171A" stroke-width="1.5"/><text id="cl" x="200" y="228" text-anchor="middle">4 m</text><text id="ca" x="350" y="110">3 m</text>
+      </svg>
+      <div class="medidas"><label>Largura (m)<input id="l" type="number" inputmode="decimal" min="0.5" max="100" step="0.1" value="4"></label><label><span id="rot">Fundo (m)</span><input id="a" type="number" inputmode="decimal" min="0.5" max="100" step="0.1" value="3"></label><label id="ld" hidden>Demãos<select id="d"><option>1</option><option selected>2</option><option>3</option></select></label></div>
+      <p class="saida" id="saida" aria-live="polite">13,2 m² de piso</p><small id="nota">12 m² de área, mais 10% para recortes.</small>
+      <a class="botao" id="envia" data-zap href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Quero%20um%20or%C3%A7amento%20de%20piso%3A%20%C3%A1rea%20de%204%20m%20por%203%20m%2C%20cerca%20de%2013%2C2%20m%C2%B2%20com%20sobra."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.700-5.100A8.500 8.500 0 1 1 21 11.500Z"/></svg> Enviar esta conta</a>
+    </div>
+</div></section>
+<section id="setores" class="setor-sec"><div class="setor-g"><div class="setor-txt"><h2>Da fundação ao acabamento</h2><ul class="setores">
+<li><a data-zap href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Preciso%20de%20material%20b%C3%A1sico.%20Posso%20mandar%20a%20lista%3F"><b>Básico</b><span>cimento, areia, pedra, bloco</span></a></li>
+<li><a data-zap href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Preciso%20de%20material%20de%20piso%20e%20revestimento.%20Posso%20mandar%20a%20lista%3F"><b>Piso e revestimento</b><span>cerâmica, porcelanato, rejunte</span></a></li>
+<li><a data-zap href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Preciso%20de%20material%20de%20el%C3%A9trica.%20Posso%20mandar%20a%20lista%3F"><b>Elétrica</b><span>fio, tomada, disjuntor, lâmpada</span></a></li>
+<li><a data-zap href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Preciso%20de%20tinta.%20Posso%20mandar%20a%20lista%3F"><b>Tintas</b><span>parede, madeira, massa, rolo</span></a></li>
+<li><a data-zap href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Preciso%20de%20material%20de%20hidr%C3%A1ulica.%20Posso%20mandar%20a%20lista%3F"><b>Hidráulica</b><span>tubo, conexão, caixa-d'água</span></a></li>
+<li><a data-zap href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Preciso%20de%20ferramentas.%20Posso%20mandar%20a%20lista%3F"><b>Ferramentas</b><span>manuais, elétricas e aluguel</span></a></li>
+</ul></div><figure><img src="fotos/martelos.jpg" alt="Martelos e marretas antigos sobre um fundo escuro" loading="lazy"></figure></div></section>
+<section id="entrega" class="entrega"><div class="largura">
+  <h2>A gente leva na obra</h2>
+  <div><h3>Entrega</h3><p>Mande o endereço pelo WhatsApp. A loja responde com o dia e o valor do frete.</p></div>
+  <div><h3>Endereço</h3><address>Rodovia de Exemplo, 900<br>Bairro Modelo · Cidade Exemplo</address></div>
+  <div><h3>Horário</h3><table class="horas"><tr><td>Segunda a sexta</td><td>7h às 18h</td></tr><tr><td>Sábado</td><td>7h às 13h</td></tr></table></div>
+</div></section>
+</main>
+<footer><div class="largura"><p>A conta é uma estimativa. Confira a quantidade com quem vai fazer a obra e com a embalagem do produto.</p><p><strong>Simulação.</strong> Site de exemplo feito por Gabriel Beitum. A loja, o endereço e o número de WhatsApp não existem.</p><p>Fotos: Alexander Rodionov e Fer Troulik.</p></div></footer>
+<a class="botao flutuante" data-zap href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Vi%20o%20site%20da%20loja%20e%20quero%20um%20or%C3%A7amento."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.700-5.100A8.500 8.500 0 1 1 21 11.500Z"/></svg> Orçamento</a>
+<script>
+// Conta de material. Piso: +10% de sobra. Tinta: 10 m² por litro, por demão. Bloco de 19 x 39 cm com 1 cm de massa: 12,5 por m², +5%.
+(function () {
+  var $ = function (i) { return document.getElementById(i); }, tipo = 'piso', n = function (v) { return v.toLocaleString('pt-BR', { maximumFractionDigits: 1 }); };
+  function conta() {
+    var l = Math.min(100, Math.max(0, parseFloat($('l').value) || 0)), a = Math.min(100, Math.max(0, parseFloat($('a').value) || 0)), m = l * a, s, nota;
+    $('ld').hidden = tipo !== 'tinta'; $('rot').textContent = tipo === 'piso' ? 'Fundo (m)' : 'Altura (m)';
+    if (!m) { $('saida').textContent = 'Ponha as duas medidas'; $('nota').textContent = 'A conta aparece aqui.'; $('envia').href = 'https://wa.me/5500000000000?text=' + encodeURIComponent('Olá! Vi o site da loja e quero um orçamento.'); return; }
+    if (tipo === 'piso') { s = n(m * 1.1) + ' m² de piso'; nota = n(m) + ' m² de área, mais 10% para recortes.'; }
+    if (tipo === 'tinta') { var d = +$('d').value; s = n(Math.ceil(m * d / 10 * 10) / 10) + (m * d / 10 > 1.95 ? ' litros de tinta' : ' litro de tinta'); nota = n(m) + ' m² com ' + d + (d > 1 ? ' demãos' : ' demão') + ', contando 10 m² por litro. O rendimento certo está na lata.'; }
+    if (tipo === 'bloco') { s = Math.ceil(m * 12.5 * 1.05).toLocaleString('pt-BR') + ' blocos'; nota = n(m) + ' m² de parede com bloco de 19 × 39 cm, mais 5% para quebras.'; }
+    $('saida').textContent = s; $('nota').textContent = nota;
+    var k = Math.min(270 / l, 180 / a), w = Math.max(24, l * k), h = Math.max(24, a * k), x = 190 - w / 2, y = 16 + (180 - h) / 2;
+    ['fundo', 'trama'].forEach(function (i) { var r = $(i); r.setAttribute('x', x); r.setAttribute('y', y); r.setAttribute('width', w); r.setAttribute('height', h); });
+    $('trama').setAttribute('fill', 'url(#p-' + tipo + ')');
+    $('cotas').setAttribute('d', 'M' + x + ' ' + (y + h + 12) + 'H' + (x + w) + 'm0 -5v10M' + x + ' ' + (y + h + 7) + 'v10M' + (x + w + 12) + ' ' + y + 'V' + (y + h) + 'm-5 0h10M' + (x + w + 7) + ' ' + y + 'h10');
+    $('cl').setAttribute('x', x + w / 2); $('cl').setAttribute('y', y + h + 32); $('cl').textContent = n(l) + ' m'; $('ca').setAttribute('x', x + w + 22); $('ca').setAttribute('y', y + h / 2 + 5); $('ca').textContent = n(a) + ' m';
+    $('envia').href = 'https://wa.me/5500000000000?text=' + encodeURIComponent('Olá! Quero um orçamento de ' + tipo + ': ' + (tipo === 'piso' ? 'área' : 'parede') + ' de ' + n(l) + ' m por ' + n(a) + ' m, cerca de ' + s.replace(' de piso', ' com sobra').replace(' de tinta', '') + '.');
+  }
+  document.querySelectorAll('.conta-abas button').forEach(function (b) { b.addEventListener('click', function () { tipo = b.dataset.m; document.querySelectorAll('.conta-abas button').forEach(function (o) { o.setAttribute('aria-pressed', o === b); }); conta(); }); });
+  ['l', 'a', 'd'].forEach(function (i) { $(i).addEventListener('input', conta); }); conta();
+})();
+// O botão flutuante só aparece depois que o botão da capa sai da tela.
+(function () {
+  var capa = document.querySelector('.capa .botao'), f = document.querySelector('.flutuante');
+  if (!('IntersectionObserver' in window)) { f.classList.add('visivel'); return; }
+  new IntersectionObserver(function (e) { f.classList.toggle('visivel', !e[0].isIntersecting && e[0].boundingClientRect.top < 0); }).observe(capa);
+})();
+</script>
+</body>
+</html>
