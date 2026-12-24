@@ -1439,6 +1439,7 @@ html:not(.js) .crm-passa { display: none; }
   .obra-txt p { margin-top: .7rem; } .obra-txt .acoes { margin-top: 1.1rem; } .obra-abre .acoes { gap: .35rem; }
   .obra-fim .obra-txt { justify-content: flex-start; align-items: flex-start; text-align: left; padding-top: 66vh; padding-top: 66svh; } .obra-fim .acoes { justify-content: flex-start; flex-wrap: wrap; }
   .obra-fim .obra-txt::before { content: none; }
+  .obra.anda .obra-passo:not(.obra-fim) .obra-txt { position: fixed; left: 0; right: 0; } /* o texto fica parado embaixo e troca no lugar, sem passar por cima do site */
   .mundo:has(~ main .obra)::before, .obra-fotos::after { opacity: 1; background: linear-gradient(rgba(11, 11, 12, 0) 48%, rgba(11, 11, 12, .82) 66%, rgba(11, 11, 12, .94)); }
 }
 /* Tela baixa e deitada (celular de lado) */

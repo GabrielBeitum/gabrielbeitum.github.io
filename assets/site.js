@@ -229,7 +229,8 @@
   // e, sem 3D, a foto de cada passo troca. A cena lê o mesmo andamento em `montagem.andamento()`.
   var mundo = document.querySelector('.mundo'), montagem = document.querySelector('.obra');
   if (montagem) (function () {
-    var passos = [].slice.call(montagem.querySelectorAll('.obra-passo')), textos = passos.map(function (e) { return e.firstElementChild; }), caixa = montagem.querySelector('.obra-fotos'), fotos = [].slice.call(caixa.children), meio = [], fim = 0, alto = 1, ultimo = '';
+    var passos = [].slice.call(montagem.querySelectorAll('.obra-passo')), textos = passos.map(function (e) { return e.firstElementChild; }), caixa = montagem.querySelector('.obra-fotos'), fotos = [].slice.call(caixa.children), meio = [], fim = 0, alto = 1, ultimo = '', emPe = window.matchMedia('(max-aspect-ratio: 19/20)');
+    montagem.classList.add('anda');
     function mede() {
       alto = window.innerHeight; var y = window.scrollY;
       meio = passos.map(function (e, k) { var r = e.getBoundingClientRect(); fim = r.bottom + y - alto; return k ? r.top + y + (r.height - alto) / 2 : 0; });
@@ -242,7 +243,7 @@
     function traz(k) { var f = fotos[k]; if (!f) return; var i = f.lastElementChild, s = f.firstElementChild; if (i.dataset.src) { s.srcset = s.dataset.srcset; i.src = i.dataset.src; i.removeAttribute('data-src'); } }
     function pinta() {
       var a = montagem.andamento(), p = a[0], s = a[1], agora = p.toFixed(3) + ' ' + s.toFixed(3); if (agora === ultimo) return; ultimo = agora;
-      textos.forEach(function (e, k) { var d = Math.abs(p - k), o = Math.max(0, Math.min(1, (.56 - d) / .22)); if (k === passos.length - 1 && p >= k) o = 1; e.style.opacity = o.toFixed(3); e.style.visibility = o ? '' : 'hidden'; });
+      textos.forEach(function (e, k) { var d = Math.abs(p - k), o = Math.max(0, Math.min(1, emPe.matches ? (.46 - d) / .14 : (.56 - d) / .22)); if (k === passos.length - 1 && p >= k) o = 1; e.style.opacity = o.toFixed(3); e.style.visibility = o ? '' : 'hidden'; });
       [mundo, caixa].forEach(function (e) { if (e) e.style.setProperty('--lado', Math.max(0, Math.min(1, (passos.length - 1 - p) * 1.4)).toFixed(3)); });
       if (mundo && mundo.classList.contains('viva')) return;
       var k = Math.round(p); traz(k); traz(k + 1); fotos.forEach(function (f, n) { f.classList.toggle('on', n === k); }); caixa.style.transform = s ? 'translateY(' + (-s * 100).toFixed(2) + '%)' : ''; caixa.style.visibility = s > 1 ? 'hidden' : '';
