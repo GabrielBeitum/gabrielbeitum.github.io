@@ -17,6 +17,15 @@
     window.addEventListener('scroll', marca, { passive: true });
   }
 
+  // "Pular a montagem" vai direto: a rolagem suave passaria por mais de 9.000 pontos e mostraria a tela preta no caminho
+  document.querySelectorAll('a[href="#depois-da-montagem"]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      var alvo = document.getElementById('depois-da-montagem'); if (!alvo) return;
+      e.preventDefault(); history.pushState(null, '', a.getAttribute('href')); alvo.scrollIntoView({ behavior: 'instant', block: 'start' });
+      alvo.setAttribute('tabindex', '-1'); alvo.focus({ preventScroll: true });
+    });
+  });
+
   // Entrada dos blocos quando aparecem na tela
   var alvos = document.querySelectorAll('.reveal, .fluxo, .celular, .relat, .cena');
   if ('IntersectionObserver' in window) {

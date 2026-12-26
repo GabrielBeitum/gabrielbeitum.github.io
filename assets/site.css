@@ -52,6 +52,7 @@ h3 { font-size: 1.2rem; line-height: 1.25; letter-spacing: -.012em; font-weight:
 .pagina { max-width: var(--largura); margin: 0 auto; padding-inline: var(--borda); }
 .pular { position: absolute; left: -999px; top: .5rem; background: var(--amarelo); color: var(--tinta); padding: .5rem .9rem; border-radius: 8px; z-index: 100; font-weight: 600; }
 .pular:focus { left: .5rem; }
+#depois-da-montagem:focus { outline: none; }
 
 .eyebrow {
   margin: 0 0 1.1rem; font: 700 .78rem/1.2 var(--mono); letter-spacing: .09em; text-transform: uppercase; color: var(--amarelo);
