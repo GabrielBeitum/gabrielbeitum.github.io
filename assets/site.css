@@ -1415,6 +1415,11 @@ html:not(.js) .crm-passa { display: none; }
 .obra-txt p { margin-top: 1.1rem; font-size: clamp(1.08rem, 1.3vw, 1.3rem); line-height: 1.55; color: #D2D2D3; text-wrap: balance; }
 .obra-txt .acoes { margin-top: 1.9rem; }
 .obra-abre .acoes { flex-direction: column; align-items: flex-start; gap: .9rem; }
+.obra-escolhe { margin-top: 1.7rem; } .obra-escolhe label { display: block; margin-bottom: .5rem; font-size: 1rem; color: #D2D2D3; } .obra-escolhe + .acoes { margin-top: 1.3rem; }
+.obra-sel { position: relative; display: block; width: 16.7rem; max-width: 100%; }
+.obra-sel select { -webkit-appearance: none; appearance: none; width: 100%; min-height: 3.1rem; margin: 0; padding: 0 2.8rem 0 1.05rem; border: 1px solid #6A6A6B; border-radius: var(--raio-botao); background: rgba(14, 14, 15, .78); color: #fff; color-scheme: dark; font: 600 1rem/1.2 var(--texto, Inter, sans-serif); cursor: pointer; text-overflow: ellipsis; transition: border-color .2s ease; }
+.obra-sel select:hover { border-color: #fff; } .obra-sel option { background: #161617; color: #fff; }
+.obra-sel::after { content: ""; position: absolute; right: 1.15rem; top: 50%; width: .5rem; height: .5rem; margin-top: -.42rem; border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg); pointer-events: none; }
 .obra-abre .link-seta { min-height: 2.75rem; color: #C9C9CA; text-decoration: underline; text-decoration-color: #6A6A6B; text-underline-offset: .35em; }
 .obra-fim .obra-txt { justify-content: flex-end; align-items: center; text-align: center; padding-bottom: clamp(2rem, 6vh, 4.5rem); }
 .obra-fim .obra-txt > * { max-width: 34rem; } .obra-fim .acoes { justify-content: center; margin-top: 1.4rem; } .obra-fim p { margin-top: .6rem; }
@@ -1425,6 +1430,7 @@ html:not(.js) .crm-passa { display: none; }
 .js .obra-fotos { position: fixed; }
 .obra-fotos img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .55s ease; }
 .obra-fotos picture:first-child img, .obra-fotos .on img { opacity: 1; } .js .obra-fotos picture:first-child:not(.on) img { opacity: 0; }
+.obra-filme { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .3s ease; } .obra-filme.on { opacity: 1; } /* a montagem em quadros prontos, quando o 3D ao vivo não roda */
 .mundo:has(~ main .obra) canvas { transition: none; } /* aqui a foto fica por cima do 3D: ele já entra inteiro, e só ela se apaga, sem passar pelo preto */
 .mundo.viva ~ main .obra-fotos { opacity: 0; visibility: hidden !important; transition: opacity .9s ease .25s, visibility 0s 1.15s; }
 .mundo:has(~ main .obra)::before, .obra-fotos::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(11, 11, 12, .82), rgba(11, 11, 12, .58) 27%, rgba(11, 11, 12, 0) 43%); }
@@ -1434,7 +1440,7 @@ html:not(.js) .crm-passa { display: none; }
 /* Tela em pé: a cena em cima, o texto embaixo */
 @media (max-aspect-ratio: 19/20) {
   .obra-txt { justify-content: flex-start; padding: 63vh 1.35rem 1rem; padding-top: 63svh; }
-  .obra-abre .obra-txt { padding-top: 60vh; padding-top: 60svh; }
+  .obra-abre .obra-txt { justify-content: flex-end; padding-top: 5rem; padding-bottom: 1.6rem; } .obra-escolhe { margin-top: 1rem; } .obra-escolhe label { margin-bottom: .35rem; } .obra-escolhe + .acoes { margin-top: .8rem; }
   .obra-txt > *, .obra-txt h1, .obra-txt h2 { max-width: 34rem; } .obra-txt h1 { font-size: clamp(1.9rem, 8.3vw, 3.4rem); } .obra-txt h2 { font-size: clamp(1.85rem, 7.8vw, 3.2rem); }
   .obra-txt p { margin-top: .7rem; } .obra-txt .acoes { margin-top: 1.1rem; } .obra-abre .acoes { gap: .35rem; }
   .obra-fim .obra-txt { justify-content: flex-start; align-items: flex-start; text-align: left; padding-top: 66vh; padding-top: 66svh; } .obra-fim .acoes { justify-content: flex-start; flex-wrap: wrap; }
@@ -1443,7 +1449,8 @@ html:not(.js) .crm-passa { display: none; }
   .mundo:has(~ main .obra)::before, .obra-fotos::after { opacity: 1; background: linear-gradient(rgba(11, 11, 12, 0) 48%, rgba(11, 11, 12, .82) 66%, rgba(11, 11, 12, .94)); }
 }
 /* Tela baixa e deitada (celular de lado) */
-@media (max-height: 30rem) and (min-aspect-ratio: 19/20) { .obra-txt { padding-top: 4.6rem; } .obra-txt h1, .obra-txt h2 { font-size: clamp(1.4rem, 3.4vw, 2rem); } .obra-txt p { margin-top: .5rem; font-size: 1rem; } .obra-txt .acoes { margin-top: .8rem; } }
+@media (max-height: 30rem) and (min-aspect-ratio: 19/20) { .obra-txt { padding-top: 4.6rem; } .obra-txt h1, .obra-txt h2 { font-size: clamp(1.4rem, 3.4vw, 2rem); } .obra-txt p { margin-top: .5rem; font-size: 1rem; } .obra-txt .acoes { margin-top: .8rem; }
+  .obra-abre .obra-txt { justify-content: flex-start; padding-bottom: .5rem; } .obra-abre h1 { max-width: 26rem; } .obra-abre p { max-width: 26rem; margin-top: .4rem; } .obra-escolhe { display: flex; align-items: center; gap: .8rem; max-width: none; margin-top: .7rem; } .obra-escolhe[hidden] { display: none; } .obra-escolhe label { margin: 0; white-space: nowrap; } .obra-sel { width: 14rem; } .obra-escolhe + .acoes { margin-top: .7rem; } .obra-abre .acoes { flex-direction: row; align-items: center; gap: 1.2rem; max-width: none; } }
 @media (min-width: 54rem) and (max-width: 76.99rem) { .cabeca-in { grid-template-columns: auto 1fr; } .menu { justify-self: center; margin-right: 3.6rem; } }
 .montagem .janela:has(img[width="560"]) { max-width: 35.2rem; }
 

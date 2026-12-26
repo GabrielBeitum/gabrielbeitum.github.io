@@ -229,8 +229,30 @@
   // e, sem 3D, a foto de cada passo troca. A cena lê o mesmo andamento em `montagem.andamento()`.
   var mundo = document.querySelector('.mundo'), montagem = document.querySelector('.obra');
   if (montagem) (function () {
-    var passos = [].slice.call(montagem.querySelectorAll('.obra-passo')), textos = passos.map(function (e) { return e.firstElementChild; }), caixa = montagem.querySelector('.obra-fotos'), fotos = [].slice.call(caixa.children), meio = [], fim = 0, alto = 1, ultimo = '', emPe = window.matchMedia('(max-aspect-ratio: 19/20)');
+    var passos = [].slice.call(montagem.querySelectorAll('.obra-passo')), textos = passos.map(function (e) { return e.firstElementChild; }), caixa = montagem.querySelector('.obra-fotos'), fotos = [].slice.call(caixa.children), meio = [], fim = 0, alto = 1, ultimo = '', filme = null, emPe = window.matchMedia('(max-aspect-ratio: 19/20)');
     montagem.classList.add('anda');
+    // Qual site se monta: sorteado a cada visita entre os de exemplo, sem repetir na mesma aba até passar por todos. A pessoa pode escolher outro na abertura. Para ver um deles: sites.html?site=academia
+    var sites = {}; try { sites = JSON.parse(montagem.querySelector('.obra-sites').textContent); } catch (e) {}
+    var nomes = Object.keys(sites), pedido = (window.location.search.match(/[?&]site=([a-z]+)/) || [])[1], escolhe = montagem.querySelector('.obra-escolhe'), lista = escolhe && escolhe.querySelector('select');
+    var fimTxt = textos[passos.length - 1].querySelector('p'), fimLink = textos[passos.length - 1].querySelector('a[href*="exemplos/"]'), botao = [textos[6].querySelector('h2'), textos[6].querySelector('p')], padrao = [fimTxt.textContent, fimLink.getAttribute('href'), botao[0].textContent, botao[1].textContent];
+    var novo = nomes.length && window.createImageBitmap && window.fetch && Blob.prototype.arrayBuffer; // navegador antigo fica na estética, a única com uma foto por passo
+    function sorteia() {
+      var vistos = [], outro = function (n) { return n !== montagem.site; }; try { vistos = JSON.parse(sessionStorage.getItem('obra-vistos')) || []; } catch (e) {}
+      var faltam = nomes.filter(function (n) { return vistos.indexOf(n) < 0; }).filter(outro); if (!faltam.length) { vistos = vistos.slice(-1); faltam = nomes.filter(function (n) { return n !== vistos[0]; }).filter(outro); }
+      var n = faltam[Math.floor(Math.random() * faltam.length)]; try { sessionStorage.setItem('obra-vistos', JSON.stringify(vistos.concat(n))); } catch (e) {} return n;
+    }
+    function veste() { // os textos que mudam de um site para o outro
+      var este = sites[montagem.site]; if (!este) return; var b = este.botao || padrao.slice(2);
+      fimTxt.textContent = padrao[0].replace(sites.estetica.quem, este.quem); fimLink.setAttribute('href', padrao[1].replace('estetica', montagem.site)); botao[0].textContent = b[0]; botao[1].textContent = b[1];
+      if (montagem.site !== 'estetica') fotos.splice(1).forEach(function (f) { f.remove(); }); // as fotos dos passos são da estética: aqui fica a da abertura até o 3D ou os quadros chegarem
+    }
+    montagem.site = !novo ? 'estetica' : sites[pedido] ? pedido : sorteia(); veste();
+    montagem.troca = function (n) {
+      montagem.site = sites[n] ? n : sorteia(); montagem.outros = 0; veste(); ultimo = '';
+      if (filme) { filme.fim(); montagem.filme(pacotesDe); } pinta();
+      if (window.cenaMonta) { window.cenaMonta(); setTimeout(function () { if (mundo && !mundo.classList.contains('viva')) montagem.filme(5); }, 1200); } // o 3D se refaz com o outro site; se demorar, os quadros prontos entram antes
+    };
+    if (novo && lista) { lista.value = sites[pedido] ? pedido : ''; escolhe.hidden = false; lista.addEventListener('change', function () { montagem.troca(lista.value); }); }
     function mede() {
       alto = window.innerHeight; var y = window.scrollY;
       meio = passos.map(function (e, k) { var r = e.getBoundingClientRect(); fim = r.bottom + y - alto; return k ? r.top + y + (r.height - alto) / 2 : 0; });
@@ -246,11 +268,47 @@
       textos.forEach(function (e, k) { var d = Math.abs(p - k), o = Math.max(0, Math.min(1, emPe.matches ? (.46 - d) / .14 : (.56 - d) / .22)); if (k === passos.length - 1 && p >= k) o = 1; e.style.opacity = o.toFixed(3); e.style.visibility = o ? '' : 'hidden'; });
       [mundo, caixa].forEach(function (e) { if (e) e.style.setProperty('--lado', Math.max(0, Math.min(1, (passos.length - 1 - p) * 1.4)).toFixed(3)); });
       if (mundo && mundo.classList.contains('viva')) return;
-      var k = Math.round(p); traz(k); traz(k + 1); fotos.forEach(function (f, n) { f.classList.toggle('on', n === k); }); caixa.style.transform = s ? 'translateY(' + (-s * 100).toFixed(2) + '%)' : ''; caixa.style.visibility = s > 1 ? 'hidden' : '';
+      if (filme) filme.vai(p); var k = Math.min(Math.round(p), fotos.length - 1); traz(k); if (!filme) traz(k + 1); fotos.forEach(function (f, n) { f.classList.toggle('on', n === k); }); caixa.style.transform = s ? 'translateY(' + (-s * 100).toFixed(2) + '%)' : ''; caixa.style.visibility = s > 1 ? 'hidden' : '';
     }
     window.addEventListener('scroll', pinta, { passive: true }); window.addEventListener('resize', mede); window.addEventListener('load', mede);
     if (mundo) mundo.addEventListener('cena:parou', function () { ultimo = ''; pinta(); });
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(mede); montagem.mede = mede; mede();
+
+    // Sem o 3D ao vivo (aparelho sem placa de vídeo, lento, ou navegador que derrubou a cena), a mesma animação passa em quadros prontos, no ritmo da rolagem.
+    // Os quadros chegam em pacotes, do geral para o detalhe: com os primeiros já dá para ver a montagem inteira, e os outros vão deixando o movimento liso.
+    var POR_PASSO = 16, pacotesDe;
+    montagem.filme = function (quantos) {
+      pacotesDe = quantos; if (filme || !window.createImageBitmap || !window.fetch || !Blob.prototype.arrayBuffer) return;
+      var nome = emPe.matches ? 'cel' : 'pc', base = fotos[0].lastElementChild.getAttribute('src'), total = (passos.length - 1) * POR_PASSO, blobs = [], prontos = {}, usados = [], pacote = 0, pacotes = quantos || 5, abertos = {}, tela = document.createElement('canvas'), x = tela.getContext('2d'), p = montagem.andamento()[0], alvo = p, rodando = false, naTela = -1, vivo = true;
+      tela.className = 'obra-filme';
+      function perto(n) { for (var d = 0; d <= total; d++) { if (blobs[n - d]) return n - d; if (blobs[n + d]) return n + d; } return -1; }
+      function mostra(n, img) {
+        if (!vivo) return; if (tela.width !== img.width) { tela.width = img.width; tela.height = img.height; } x.drawImage(img, 0, 0); naTela = n;
+        if (!tela.parentNode) { caixa.appendChild(tela); tela.offsetWidth; tela.classList.add('on'); }
+      }
+      function desenha() {
+        var n = perto(Math.round(p * POR_PASSO)); if (n < 0 || n === naTela) return; if (prontos[n]) return mostra(n, prontos[n]); if (abertos[n]) return;
+        abertos[n] = 1; createImageBitmap(blobs[n]).then(function (img) {
+          delete abertos[n]; prontos[n] = img; usados.push(n); if (usados.length > 14) { var v = usados.shift(); if (prontos[v].close) prontos[v].close(); delete prontos[v]; }
+          var q = perto(Math.round(p * POR_PASSO)); if (q === n || Math.abs(n - q) < Math.abs(naTela - q)) mostra(n, img); if (q !== n) desenha();
+        }, function () { delete abertos[n]; delete blobs[n]; });
+      }
+      function passo() { p += (alvo - p) * (semMovimento ? 1 : .22); if (Math.abs(alvo - p) < .004) p = alvo; desenha(); if (p !== alvo && vivo) requestAnimationFrame(passo); else rodando = false; }
+      function busca() { // cinco pacotes (cena3d/junta-filme.py): o primeiro traz um quadro a cada 16, e os seguintes os do meio. Cada pacote é uma imagem WebP atrás da outra, e cada uma diz o próprio tamanho
+        if (!vivo || pacote >= pacotes) return;
+        var salto = POR_PASSO >> pacote, n = pacote ? salto : 0, anda = pacote ? salto * 2 : salto;
+        fetch(base.replace('monta-0.webp', 'monta-filme-' + montagem.site + '-' + nome + '-' + pacote++ + '.webp')).then(function (r) { if (!r.ok) throw r.status; return r.blob(); }).then(function (b) {
+          return b.arrayBuffer().then(function (c) {
+            for (var v = new DataView(c), de = 0; de + 8 < c.byteLength; n += anda) { var t = 8 + v.getUint32(de + 4, true); t += t & 1; blobs[n] = b.slice(de, de + t, 'image/webp'); de += t; }
+            if (!rodando) desenha();
+          });
+        }).catch(function () {}).then(busca);
+      }
+      filme = { vai: function (q) { alvo = q; if (!rodando) { rodando = true; requestAnimationFrame(passo); } }, fim: function () { vivo = false; tela.remove(); filme = null; } };
+      busca();
+    };
+    montagem.semFilme = function () { if (filme) { filme.fim(); ultimo = ''; } };
+    var virou = function () { if (filme) { filme.fim(); montagem.filme(pacotesDe); } }; emPe.addEventListener ? emPe.addEventListener('change', virou) : emPe.addListener(virou);
   })();
 
   // Cenário do fundo: escurece ao descer a página
@@ -260,12 +318,16 @@
   }
 
   // 3D ao vivo: só depois que a página abriu, e só quando o aparelho aguenta. Ele se monta e se mexe em fios separados (assets/cena.js), um para o fundo e um para os objetos;
-  // aqui ficam só os recados: tamanho, rolagem, ponteiro. Sem placa de vídeo, o fundo vira um vídeo do mesmo cenário e os objetos ficam na imagem parada.
+  // aqui ficam só os recados: tamanho, rolagem, ponteiro. Sem placa de vídeo, o fundo vira um vídeo do mesmo cenário, a montagem do site passa em quadros prontos e os objetos ficam na imagem parada.
   (function () {
     var rede = navigator.connection || {}, eu = document.querySelector('script[src*="assets/site.js"]');
-    if (!document.querySelector('[data-cena]') || semMovimento || rede.saveData || /2g/.test(rede.effectiveType || '') || !eu) return;
+    // A montagem da aba Sites é o conteúdo da página e só anda com a rolagem da pessoa: ela aparece sempre. Onde o 3D não entra, vão os quadros prontos (menos quadros se a internet pede economia)
+    var poupa = rede.saveData || /2g/.test(rede.effectiveType || ''), aObra = document.querySelector('.obra');
+    if (aObra && aObra.filme && (semMovimento || poupa)) { var comeca = function () { aObra.filme(poupa ? 3 : 5); }; document.readyState === 'complete' ? comeca() : window.addEventListener('load', comeca); }
+    if (!document.querySelector('[data-cena]') || semMovimento || poupa || !eu) return;
     var filme = function () {
-      if (!mundo || mundo.querySelector('video') || document.querySelector('.obra')) return;
+      var obra = document.querySelector('.obra'); if (obra) return obra.filme && obra.filme(5);
+      if (!mundo || mundo.querySelector('video')) return;
       var v = document.createElement('video'), cel = window.matchMedia('(max-aspect-ratio: 4/5)').matches;
       v.muted = v.loop = v.autoplay = v.playsInline = true; v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.tabIndex = -1;
       v.addEventListener('playing', function () { mundo.classList.add('filme'); });
@@ -283,7 +345,8 @@
     var busca = function (nomes, onde) { var o = {}; return Promise.all(nomes.map(function (n) { return fetch(pasta(onde.replace('*', n))).then(function (r) { if (!r.ok) throw r.status; return r.blob(); }).then(function (b) { o[n] = b; }); })).then(function () { return o; }); };
     function fundoDaMontagem(el, mt) {
       el.cena = { espera: 1 };
-      busca(['pecas', 'foto', 'cel'], '3d/monta-*.webp').then(function (o) { el.cena = null; if (!acabou && mt.isConnected) monta(el, mt, o); }, function () { el.cena = null; el.dataset.parou = '1'; el.dispatchEvent(new CustomEvent('cena:parou')); });
+      var site = mt.site, onde = '3d/monta-' + site;
+      Promise.all([busca(['pecas', 'foto', 'cel'], onde + '-*.webp'), fetch(pasta(onde + '.json')).then(function (r) { if (!r.ok) throw r.status; return r.json(); })]).then(function (o) { el.cena = null; if (!acabou && mt.isConnected && mt.site !== site) return fundoDaMontagem(el, mt); o[0].dados = mt.dados = o[1]; if (!acabou && mt.isConnected) monta(el, mt, o[0]); }, function () { el.cena = null; el.dataset.parou = '1'; el.dispatchEvent(new CustomEvent('cena:parou')); });
     }
     function monta(el, mt, pecas) {
       if (!mt && el.dataset.cena === 'mundo' && (mt = document.querySelector('.obra')) && mt.andamento) return fundoDaMontagem(el, mt);
@@ -300,7 +363,7 @@
         tomada: tomada(), monta: mt ? mt.andamento() : null, pecas: pecas, objeto: el.dataset.objeto, zoom: +el.dataset.zoom || 1, todos: tipo === 'objeto' && !!el.closest('.escolha')
       } }, [fora]);
       var c = cenas[id] = {
-        el: el, fundo: fundo, monta: mt || null,
+        el: el, fundo: fundo, monta: mt || null, site: mt && mt.site,
         fim: function (avisa) { limpa.forEach(function (f) { f(); }); delete cenas[id]; el.classList.remove('viva'); el.cena = null; tela.remove(); if (avisa) { el.dataset.parou = '1'; el.dispatchEvent(new CustomEvent('cena:parou')); } },
         tomada: function () { if (fundo) manda('tomada', tomada()); }
       };
@@ -317,7 +380,7 @@
         var alt = document.documentElement.scrollHeight, rola = function () {
           manda('rola', [window.scrollY, alt]); if (!mt || !mt.isConnected) return;
           var a = mt.andamento(); manda('andamento', a);
-          if (!mt.outros && a[0] > 3) { mt.outros = 1; busca(['barbearia', 'academia', 'advocacia', 'construcao'], 'projetos/site-*-960.webp').then(function (o) { manda('outros', o); }, function () {}); }
+          if (!mt.outros && a[0] > 3) { mt.outros = 1; busca(mt.dados.outros, 'projetos/site-*-960.webp').then(function (o) { manda('outros', o); }, function () {}); }
         };
         var rp = new ResizeObserver(function () { alt = document.documentElement.scrollHeight; rola(); }); rp.observe(document.body); limpa.push(function () { rp.disconnect(); });
         ouve(window, 'pointerdown', ponto); ouve(window, 'scroll', rola);
@@ -330,7 +393,7 @@
       var f = new Worker(eu.getAttribute('src').replace('site.js', 'cena.js')); f.onerror = semCena;
       f.onmessage = function (e) {
         var d = e.data, c = cenas[d.id]; if (d.sem) return semCena(); if (!c) return;
-        if (d.pronto) requestAnimationFrame(function () { requestAnimationFrame(function () { if (cenas[d.id]) c.el.classList.add('viva'); }); });
+        if (d.pronto) requestAnimationFrame(function () { requestAnimationFrame(function () { if (!cenas[d.id]) return; c.el.classList.add('viva'); if (c.monta) setTimeout(function () { if (c.el.classList.contains('viva')) c.monta.semFilme(); }, 1400); }); });
         if (d.parou) c.fim(true);
         if ((d.pronto || d.parou) && c.fundo) objetos();
         if (d.n && pedidos[d.n]) { pedidos[d.n](d.estado); delete pedidos[d.n]; }
@@ -342,11 +405,12 @@
     // Um de cada vez: os objetos só começam quando o fundo já está na tela. Chamar de novo (a prévia troca de página sem recarregar) solta as cenas que saíram e monta as novas.
     var abre = function () {
       if (acabou || !window.Worker || !window.ResizeObserver || !HTMLCanvasElement.prototype.transferControlToOffscreen) return semCena();
-      Object.keys(cenas).forEach(function (k) { var c = cenas[k]; c.el.isConnected && (!c.fundo || c.monta === document.querySelector('.obra')) ? c.tomada() : c.solta(); });
+      Object.keys(cenas).forEach(function (k) { var c = cenas[k]; c.el.isConnected && (!c.fundo || c.monta === document.querySelector('.obra') && (!c.monta || c.monta.site === c.site)) ? c.tomada() : c.solta(); });
       try { novos('[data-cena="mundo"]'); if (!mundo || mundo.classList.contains('viva') || mundo.dataset.parou) objetos(); } catch (e) { semCena(); }
     };
     // Espera a entrada da página terminar: o fundo já está na tela como imagem, e ninguém percebe a troca.
-    var carrega = function () { if (window.cenaMonta) return window.cenaMonta(); window.cenaMonta = abre; abre(); };
+    // Na aba Sites, se o 3D não aparecer logo, a montagem já começa nos quadros prontos, e o 3D assume quando chegar.
+    var carrega = function () { if (aObra && aObra.filme) setTimeout(function () { if (!mundo.classList.contains('viva')) aObra.filme(5); }, 1200); if (window.cenaMonta) return window.cenaMonta(); window.cenaMonta = abre; abre(); };
     var espera = function () { setTimeout(function () { window.requestIdleCallback ? requestIdleCallback(carrega, { timeout: 800 }) : carrega(); }, 700); };
     document.readyState === 'complete' ? espera() : window.addEventListener('load', espera);
   })();
