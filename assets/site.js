@@ -225,6 +225,60 @@
     fichas[0].classList.add('chega'); agenda();
   });
 
+  // Página inicial: a automação que se conecta nó por nó. A rolagem vira andamento (0 na abertura, 1 a 7 nos passos); a câmera vai de um nó ao outro, o fio se desenha e o conteúdo do nó aparece.
+  var auto = document.querySelector('.auto');
+  if (auto) (function () {
+    var palco = auto.querySelector('.auto-palco'), mesa = auto.querySelector('.auto-mesa'), svg = auto.querySelector('.auto-fios'), nos = [].slice.call(auto.querySelectorAll('.an')), itens = nos.map(function (n) { return [].slice.call(n.querySelectorAll('[data-p]')); });
+    var passos = [].slice.call(auto.querySelectorAll('.auto-passo')), textos = passos.map(function (e) { return e.firstElementChild; }), emPe = window.matchMedia('(max-aspect-ratio: 19/20)');
+    // onde cada nó fica na mesa: deitado (computador) e em pé (celular). Os fios: de, para, lado de saída, lado de chegada
+    var LUGAR = { pc: [[0, 250], [372, 250], [744, 250], [744, 540], [372, 540], [0, 540], [744, 0]], cel: [[0, 0], [340, 0], [340, 275], [340, 540], [0, 540], [0, 845], [0, 275]] };
+    var FIOS = { pc: [[0, 1, 'd', 'e'], [1, 2, 'd', 'e'], [2, 3, 'b', 'c'], [3, 4, 'e', 'd'], [4, 5, 'e', 'd'], [2, 6, 'c', 'b']], cel: [[0, 1, 'd', 'e'], [1, 2, 'b', 'c'], [2, 3, 'b', 'c'], [3, 4, 'e', 'd'], [4, 5, 'b', 'c'], [2, 6, 'e', 'd']] };
+    var L = 272, topoTxt = 0, caixas = [], fios = [], meio = [], larg = 1, alto = 1, tudo = [0, 0, 1, 1], alvo = 0, p = -1, rodando = false, NS = 'http://www.w3.org/2000/svg', FIM = passos.length - 1;
+    auto.classList.add('anda');
+    function lim(x) { return x < 0 ? 0 : x > 1 ? 1 : x; } function suave(x) { x = lim(x); return x * x * (3 - 2 * x); }
+    function novo(tipo, classe) { var e = document.createElementNS(NS, tipo); e.setAttribute('class', classe); svg.appendChild(e); return e; }
+    function mede() {
+      var modo = emPe.matches ? 'cel' : 'pc', y = window.scrollY; larg = palco.clientWidth; alto = palco.clientHeight; svg.textContent = '';
+      caixas = nos.map(function (n, k) { var q = LUGAR[modo][k]; n.style.left = q[0] + 'px'; n.style.top = q[1] + 'px'; return [q[0], q[1], L, n.offsetHeight]; });
+      tudo = [0, 0, Math.max.apply(0, caixas.map(function (c) { return c[0] + c[2]; })), Math.max.apply(0, caixas.map(function (c) { return c[1] + c[3]; }))];
+      function ponto(c, lado) { return lado === 'd' ? [c[0] + c[2], c[1] + 38] : lado === 'e' ? [c[0], c[1] + 38] : lado === 'b' ? [c[0] + c[2] / 2, c[1] + c[3]] : [c[0] + c[2] / 2, c[1]]; }
+      fios = FIOS[modo].map(function (f) {
+        var a = ponto(caixas[f[0]], f[2]), b = ponto(caixas[f[1]], f[3]), d = 'M' + a + 'C' + (f[2] === 'b' || f[2] === 'c' ? [a[0], (a[1] + b[1]) / 2] + ' ' + [b[0], (a[1] + b[1]) / 2] : [(a[0] + b[0]) / 2, a[1]] + ' ' + [(a[0] + b[0]) / 2, b[1]]) + ' ' + b;
+        var fundo = novo('path', 'f0'), linha = novo('path', 'f1'), corre = novo('path', 'corre'), brilho = novo('circle', 'brilho'), luz = novo('circle', 'luz'); [fundo, linha, corre].forEach(function (e) { e.setAttribute('d', d); }); brilho.setAttribute('r', 13); luz.setAttribute('r', 6);
+        var t = linha.getTotalLength(); linha.style.strokeDasharray = t + ' ' + (t + 20); return { linha: linha, luz: luz, brilho: brilho, t: t };
+      });
+      meio = passos.map(function (e, k) { var r = e.getBoundingClientRect(); return k ? r.top + y + (r.height - alto) / 2 : 0; }); topoTxt = textos[0].firstElementChild.getBoundingClientRect().top + (getComputedStyle(textos[0]).position === 'fixed' ? 0 : y); p = -1; vai();
+    }
+    function camera(k) { // [centro x, centro y, escala] de cada parada
+      var pe = emPe.matches, areaL = pe ? larg - 40 : larg * .53, areaA = pe ? alto * .47 : alto * .8, c = caixas[k - 1];
+      if (pe && !k) { var teto = 76, chao = Math.max(teto + 120, topoTxt - 18), e = Math.min(areaL / tudo[2], (chao - teto) / tudo[3]); return [tudo[2] / 2, tudo[3] / 2, e, (teto + chao) / 2]; } // no celular, a abertura cabe acima do título
+      if (k === 0 || k === FIM) return [tudo[2] / 2, tudo[3] / 2, Math.min(areaL / tudo[2], areaA / tudo[3])];
+      if (k === 3) { var o = caixas[6], x0 = Math.min(c[0], o[0]), x1 = Math.max(c[0], o[0]) + L, y0 = Math.min(c[1], o[1]), h = Math.max(c[1] + c[3], o[1] + o[3]) - y0; return [(x0 + x1) / 2, y0 + h / 2, Math.min(areaL / (x1 - x0), areaA / h, 1.5)]; }
+      return [c[0] + L / 2, c[1] + c[3] / 2, Math.min(areaL * (pe ? .86 : .62) / L, areaA / c[3], pe ? 1.35 : 1.75)];
+    }
+    function pinta() {
+      var abre = 1 - suave(p / .45), k = Math.min(FIM - 1, Math.floor(p)), a = camera(k), b = camera(k + 1), m = suave(p - k), pe = emPe.matches, s = Math.exp(Math.log(a[2]) + (Math.log(b[2]) - Math.log(a[2])) * m) * (1 - (k && k < FIM - 1 ? .16 * Math.sin(Math.PI * m) : 0)), x = a[0] + (b[0] - a[0]) * m, y = a[1] + (b[1] - a[1]) * m;
+      var t0 = a[3] || alto * (pe ? .355 : .54), t1 = b[3] || alto * (pe ? .355 : .54), ty = t0 + (t1 - t0) * m; mesa.style.transform = 'translate(' + ((pe ? larg / 2 : larg * .7) - x * s).toFixed(1) + 'px,' + (ty - y * s).toFixed(1) + 'px) scale(' + s.toFixed(4) + ')';
+      nos.forEach(function (n, i) {
+        var q = i === 6 ? 2.35 : i, v = Math.max(abre, suave((p - q - .4) / .4)); n.style.setProperty('--v', v.toFixed(3));
+        itens[i].forEach(function (e, j) { var o = Math.max(abre, suave((p - q - .55 - j * .13) / .14)); e.style.opacity = o.toFixed(3); e.style.transform = o < 1 ? 'translateY(' + ((1 - o) * 10).toFixed(1) + 'px)' : ''; });
+      });
+      fios.forEach(function (f, i) {
+        var q = i === 5 ? 3.02 : i + 1.22, o = Math.max(abre, lim((p - q) / .4)), z = f.linha.getPointAtLength(f.t * o); f.linha.style.strokeDashoffset = (f.t * (1 - o)).toFixed(1); f.linha.style.opacity = o ? 1 : 0;
+        [f.luz, f.brilho].forEach(function (e) { e.setAttribute('cx', z.x); e.setAttribute('cy', z.y); e.style.opacity = o > 0 && o < 1 ? 1 : 0; });
+      });
+      textos.forEach(function (e, i) { var d = Math.abs(p - i), o = lim(pe ? (.46 - d) / .14 : (.56 - d) / .22); if (i === FIM && p >= i) o = 1; e.style.opacity = o.toFixed(3); e.style.visibility = o ? '' : 'hidden'; });
+      auto.classList.toggle('ligada', p > FIM - .12 || p < .1);
+    }
+    function passo() { p += (alvo - p) * (semMovimento ? 1 : .16); if (Math.abs(alvo - p) < .002) p = alvo; pinta(); if (p !== alvo) requestAnimationFrame(passo); else rodando = false; }
+    function vai() {
+      var y = window.scrollY, k = 0; while (k < FIM && y >= meio[k + 1]) k++;
+      alvo = k === FIM ? FIM : k + Math.max(0, (y - meio[k]) / (meio[k + 1] - meio[k])); if (p < 0) { p = alvo; return pinta(); }
+      if (p !== alvo && !rodando) { rodando = true; requestAnimationFrame(passo); }
+    }
+    window.addEventListener('scroll', vai, { passive: true }); window.addEventListener('resize', mede); window.addEventListener('load', mede); if (document.fonts && document.fonts.ready) document.fonts.ready.then(mede); mede();
+  })();
+
   // Aba Sites: o site se monta conforme a página desce. Aqui a rolagem vira andamento (0 na abertura, 1 a 8 nos passos), os textos aparecem e somem
   // e, sem 3D, a foto de cada passo troca. A cena lê o mesmo andamento em `montagem.andamento()`.
   var mundo = document.querySelector('.mundo'), montagem = document.querySelector('.obra');
@@ -255,7 +309,7 @@
     if (novo && lista) { lista.value = sites[pedido] ? pedido : ''; escolhe.hidden = false; lista.addEventListener('change', function () { montagem.troca(lista.value); }); }
     function mede() {
       alto = window.innerHeight; var y = window.scrollY;
-      meio = passos.map(function (e, k) { var r = e.getBoundingClientRect(); fim = r.bottom + y - alto; return k ? r.top + y + (r.height - alto) / 2 : 0; });
+      meio = passos.map(function (e, k) { var r = e.getBoundingClientRect(); fim = r.bottom + y - alto; return k ? r.top + y + (r.height - alto) / 2 : r.top + y; }); if (!montagem.classList.contains('obra-ini')) meio[0] = 0;
       ultimo = ''; pinta();
     }
     montagem.andamento = function () {
@@ -264,8 +318,8 @@
     };
     function traz(k) { var f = fotos[k]; if (!f) return; var i = f.lastElementChild, s = f.firstElementChild; if (i.dataset.src) { s.srcset = s.dataset.srcset; i.src = i.dataset.src; i.removeAttribute('data-src'); } }
     function pinta() {
-      var a = montagem.andamento(), p = a[0], s = a[1], agora = p.toFixed(3) + ' ' + s.toFixed(3); if (agora === ultimo) return; ultimo = agora;
-      textos.forEach(function (e, k) { var d = Math.abs(p - k), o = Math.max(0, Math.min(1, emPe.matches ? (.46 - d) / .14 : (.56 - d) / .22)); if (k === passos.length - 1 && p >= k) o = 1; e.style.opacity = o.toFixed(3); e.style.visibility = o ? '' : 'hidden'; });
+      var a = montagem.andamento(), p = a[0], s = a[1], agora = p.toFixed(3) + ' ' + s.toFixed(3) + (p ? '' : ' ' + window.scrollY); if (agora === ultimo) return; ultimo = agora;
+      textos.forEach(function (e, k) { var d = Math.abs(p - k), o = Math.max(0, Math.min(1, emPe.matches ? (.46 - d) / .14 : (.56 - d) / .22)); if (k === passos.length - 1 && p >= k) o = 1; if (!k && meio[0]) o *= Math.max(0, Math.min(1, (window.scrollY - meio[0] + alto * .3) / (alto * .25))); e.style.opacity = o.toFixed(3); e.style.visibility = o ? '' : 'hidden'; });
       [mundo, caixa].forEach(function (e) { if (e) e.style.setProperty('--lado', Math.max(0, Math.min(1, (passos.length - 1 - p) * 1.4)).toFixed(3)); });
       if (mundo && mundo.classList.contains('viva')) return;
       if (filme) filme.vai(p); var k = Math.min(Math.round(p), fotos.length - 1); traz(k); if (!filme) traz(k + 1); fotos.forEach(function (f, n) { f.classList.toggle('on', n === k); }); caixa.style.transform = s ? 'translateY(' + (-s * 100).toFixed(2) + '%)' : ''; caixa.style.visibility = s > 1 ? 'hidden' : '';
@@ -323,7 +377,11 @@
     var rede = navigator.connection || {}, eu = document.querySelector('script[src*="assets/site.js"]');
     // A montagem da aba Sites é o conteúdo da página e só anda com a rolagem da pessoa: ela aparece sempre. Onde o 3D não entra, vão os quadros prontos (menos quadros se a internet pede economia)
     var poupa = rede.saveData || /2g/.test(rede.effectiveType || ''), aObra = document.querySelector('.obra');
-    if (aObra && aObra.filme && (semMovimento || poupa)) { var comeca = function () { aObra.filme(poupa ? 3 : 5); }; document.readyState === 'complete' ? comeca() : window.addEventListener('load', comeca); }
+    var perto = function (faz) { // na inicial, a montagem do site vem depois da automação: só carrega quando a pessoa se aproxima
+      if (!aObra || !aObra.classList.contains('obra-ini') || !window.IntersectionObserver) return faz();
+      var olho = new IntersectionObserver(function (v) { if (v[0].isIntersecting) { olho.disconnect(); faz(); } }, { rootMargin: '250% 0px' }); olho.observe(aObra);
+    };
+    if (aObra && aObra.filme && (semMovimento || poupa)) { var comeca = function () { aObra.filme(poupa ? 3 : 5); }; var quando = function () { perto(comeca); }; document.readyState === 'complete' ? quando() : window.addEventListener('load', quando); }
     if (!document.querySelector('[data-cena]') || semMovimento || poupa || !eu) return;
     var filme = function () {
       var obra = document.querySelector('.obra'); if (obra) return obra.filme && obra.filme(5);
@@ -411,8 +469,8 @@
     // Espera a entrada da página terminar: o fundo já está na tela como imagem, e ninguém percebe a troca.
     // Na aba Sites, se o 3D não aparecer logo, a montagem já começa nos quadros prontos, e o 3D assume quando chegar.
     var carrega = function () { if (aObra && aObra.filme) setTimeout(function () { if (!mundo.classList.contains('viva')) aObra.filme(5); }, 1200); if (window.cenaMonta) return window.cenaMonta(); window.cenaMonta = abre; abre(); };
-    var espera = function () { setTimeout(function () { window.requestIdleCallback ? requestIdleCallback(carrega, { timeout: 800 }) : carrega(); }, 700); };
-    document.readyState === 'complete' ? espera() : window.addEventListener('load', espera);
+    var espera = function () { setTimeout(function () { window.requestIdleCallback ? requestIdleCallback(carrega, { timeout: 800 }) : carrega(); }, 700); }, comecaCena = function () { perto(espera); };
+    document.readyState === 'complete' ? comecaCena() : window.addEventListener('load', comecaCena);
   })();
 
   // Página Exemplos: filtro por área
