@@ -235,6 +235,7 @@
     var FIOS = { pc: [[0, 1, 'd', 'e'], [1, 2, 'd', 'e'], [2, 3, 'b', 'c'], [3, 4, 'e', 'd'], [4, 5, 'e', 'd'], [2, 6, 'c', 'b']], cel: [[0, 1, 'd', 'e'], [1, 2, 'b', 'c'], [2, 3, 'b', 'c'], [3, 4, 'e', 'd'], [4, 5, 'b', 'c'], [2, 6, 'e', 'd']] };
     var L = 272, topoTxt = 0, caixas = [], fios = [], meio = [], larg = 1, alto = 1, tudo = [0, 0, 1, 1], alvo = 0, p = -1, rodando = false, NS = 'http://www.w3.org/2000/svg', FIM = passos.length - 1;
     auto.classList.add('anda');
+    function poe(e, n, v) { var g = e.guarda || (e.guarda = {}); if (g[n] === v) return; g[n] = v; if (n.charAt(0) === '-') e.style.setProperty(n, v); else e.style[n] = v; } // só escreve o que mudou
     function lim(x) { return x < 0 ? 0 : x > 1 ? 1 : x; } function suave(x) { x = lim(x); return x * x * (3 - 2 * x); }
     function novo(tipo, classe) { var e = document.createElementNS(NS, tipo); e.setAttribute('class', classe); svg.appendChild(e); return e; }
     function mede() {
@@ -260,19 +261,22 @@
       var abre = 1 - suave(p / .45), k = Math.min(FIM - 1, Math.floor(p)), a = camera(k), b = camera(k + 1), m = suave(p - k), pe = emPe.matches, s = Math.exp(Math.log(a[2]) + (Math.log(b[2]) - Math.log(a[2])) * m) * (1 - (k && k < FIM - 1 ? .16 * Math.sin(Math.PI * m) : 0)), x = a[0] + (b[0] - a[0]) * m, y = a[1] + (b[1] - a[1]) * m;
       var t0 = a[3] || alto * (pe ? .355 : .54), t1 = b[3] || alto * (pe ? .355 : .54), ty = t0 + (t1 - t0) * m; mesa.style.transform = 'translate(' + ((pe ? larg / 2 : larg * .7) - x * s).toFixed(1) + 'px,' + (ty - y * s).toFixed(1) + 'px) scale(' + s.toFixed(4) + ')';
       nos.forEach(function (n, i) {
-        var q = i === 6 ? 2.35 : i, v = Math.max(abre, suave((p - q - .4) / .4)); n.style.setProperty('--v', v.toFixed(3));
-        itens[i].forEach(function (e, j) { var o = Math.max(abre, suave((p - q - .55 - j * .13) / .14)); e.style.opacity = o.toFixed(3); e.style.transform = o < 1 ? 'translateY(' + ((1 - o) * 10).toFixed(1) + 'px)' : ''; });
+        var q = i === 6 ? 2.35 : i, v = Math.max(abre, suave((p - q - .4) / .4)); poe(n, '--v', v.toFixed(2));
+        itens[i].forEach(function (e, j) { var o = Math.max(abre, suave((p - q - .55 - j * .13) / .14)); poe(e, 'opacity', o.toFixed(2)); poe(e, 'transform', o < 1 ? 'translateY(' + ((1 - o) * 10).toFixed(1) + 'px)' : ''); });
       });
       fios.forEach(function (f, i) {
-        var q = i === 5 ? 3.02 : i + 1.22, o = Math.max(abre, lim((p - q) / .4)), z = f.linha.getPointAtLength(f.t * o); f.linha.style.strokeDashoffset = (f.t * (1 - o)).toFixed(1); f.linha.style.opacity = o ? 1 : 0;
+        var q = i === 5 ? 3.02 : i + 1.22, o = Math.max(abre, lim((p - q) / .4)); if (o === f.o) return; f.o = o; var z = f.linha.getPointAtLength(f.t * o); f.linha.style.strokeDashoffset = (f.t * (1 - o)).toFixed(1); f.linha.style.opacity = o ? 1 : 0;
         [f.luz, f.brilho].forEach(function (e) { e.setAttribute('cx', z.x); e.setAttribute('cy', z.y); e.style.opacity = o > 0 && o < 1 ? 1 : 0; });
       });
-      textos.forEach(function (e, i) { var d = Math.abs(p - i), o = lim(pe ? (.46 - d) / .14 : (.56 - d) / .22); if (i === FIM && p >= i) o = 1; e.style.opacity = o.toFixed(3); e.style.visibility = o ? '' : 'hidden'; });
-      auto.classList.toggle('ligada', p > FIM - .12 || p < .1);
+      textos.forEach(function (e, i) { var d = Math.abs(p - i), o = lim(pe ? (.46 - d) / .14 : (.56 - d) / .22); if (i === FIM && p >= i) o = 1; poe(e, 'opacity', o.toFixed(3)); poe(e, 'visibility', o ? '' : 'hidden'); });
+      liga();
     }
+    // a luz que corre nos fios redesenha a mesa inteira: só liga com a página parada e a mesa à vista
+    var quieto = 0; function liga() { auto.classList.remove('ligada'); clearTimeout(quieto); quieto = setTimeout(function () { if ((p > FIM - .12 || p < .1) && auto.getBoundingClientRect().bottom > alto * .6) auto.classList.add('ligada'); }, 260); }
     function passo() { p += (alvo - p) * (semMovimento ? 1 : .16); if (Math.abs(alvo - p) < .002) p = alvo; pinta(); if (p !== alvo) requestAnimationFrame(passo); else rodando = false; }
     function vai() {
       var y = window.scrollY, k = 0; while (k < FIM && y >= meio[k + 1]) k++;
+      if (auto.classList.contains('ligada')) liga();
       alvo = k === FIM ? FIM : k + Math.max(0, (y - meio[k]) / (meio[k + 1] - meio[k])); if (p < 0) { p = alvo; return pinta(); }
       if (p !== alvo && !rodando) { rodando = true; requestAnimationFrame(passo); }
     }
@@ -333,7 +337,7 @@
     var POR_PASSO = 16, pacotesDe;
     montagem.filme = function (quantos) {
       pacotesDe = quantos; if (filme || !window.createImageBitmap || !window.fetch || !Blob.prototype.arrayBuffer) return;
-      var nome = emPe.matches ? 'cel' : 'pc', base = fotos[0].lastElementChild.getAttribute('src'), total = (passos.length - 1) * POR_PASSO, blobs = [], prontos = {}, usados = [], pacote = 0, pacotes = quantos || 5, abertos = {}, tela = document.createElement('canvas'), x = tela.getContext('2d'), p = montagem.andamento()[0], alvo = p, rodando = false, naTela = -1, vivo = true;
+      var nome = emPe.matches ? 'cel' : 'pc', base = fotos[0].lastElementChild.getAttribute('src'), total = (passos.length - 1) * POR_PASSO, blobs = [], prontos = {}, usados = [], pacote = 0, pacotes = quantos || 5, abertos = {}, tela = document.createElement('canvas'), x = tela.getContext('2d', { alpha: false }), p = montagem.andamento()[0], alvo = p, rodando = false, naTela = -1, vivo = true;
       tela.className = 'obra-filme';
       function perto(n) { for (var d = 0; d <= total; d++) { if (blobs[n - d]) return n - d; if (blobs[n + d]) return n + d; } return -1; }
       function mostra(n, img) {
@@ -376,13 +380,14 @@
   (function () {
     var rede = navigator.connection || {}, eu = document.querySelector('script[src*="assets/site.js"]');
     // A montagem da aba Sites é o conteúdo da página e só anda com a rolagem da pessoa: ela aparece sempre. Onde o 3D não entra, vão os quadros prontos (menos quadros se a internet pede economia)
-    var poupa = rede.saveData || /2g/.test(rede.effectiveType || ''), aObra = document.querySelector('.obra');
+    // Na inicial é sempre assim (dono, 29/12/2026): preparar o 3D no meio da rolagem congelava a página na passagem da automação para o site.
+    var poupa = rede.saveData || /2g/.test(rede.effectiveType || ''), aObra = document.querySelector('.obra'), soQuadros = !!aObra && aObra.classList.contains('obra-ini');
     var perto = function (faz) { // na inicial, a montagem do site vem depois da automação: só carrega quando a pessoa se aproxima
       if (!aObra || !aObra.classList.contains('obra-ini') || !window.IntersectionObserver) return faz();
-      var olho = new IntersectionObserver(function (v) { if (v[0].isIntersecting) { olho.disconnect(); faz(); } }, { rootMargin: '250% 0px' }); olho.observe(aObra);
+      var olho = new IntersectionObserver(function (v) { if (v[0].isIntersecting) { olho.disconnect(); faz(); } }, { rootMargin: '450% 0px' }); olho.observe(aObra);
     };
-    if (aObra && aObra.filme && (semMovimento || poupa)) { var comeca = function () { aObra.filme(poupa ? 3 : 5); }; var quando = function () { perto(comeca); }; document.readyState === 'complete' ? quando() : window.addEventListener('load', quando); }
-    if (!document.querySelector('[data-cena]') || semMovimento || poupa || !eu) return;
+    if (aObra && aObra.filme && (semMovimento || poupa || soQuadros)) { var comeca = function () { aObra.filme(poupa ? 3 : 5); }; var quando = function () { perto(comeca); }; document.readyState === 'complete' ? quando() : window.addEventListener('load', quando); }
+    if (!document.querySelector('[data-cena]') || semMovimento || poupa || soQuadros || !eu) return;
     var filme = function () {
       var obra = document.querySelector('.obra'); if (obra) return obra.filme && obra.filme(5);
       if (!mundo || mundo.querySelector('video')) return;
