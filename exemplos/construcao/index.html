@@ -4,8 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Materiais Exemplo · Simulação</title>
-<meta name="description" content="Site de exemplo (simulação) de uma loja de material de construção: cálculo de piso, tinta e bloco, com pedido de orçamento pelo WhatsApp.">
+<title>Material de construção · Demonstração</title>
+<meta name="description" content="Demonstração de site de loja de material de construção: conta de piso, tinta e bloco, lista por etapa da obra e pedido de orçamento pelo WhatsApp.">
+<link rel="stylesheet" href="../comum/vida.css">
 <style>
 @font-face { font-family: "Saira"; font-weight: 400; src: url("fontes/saira-latin-400-normal.woff2") format("woff2"); font-display: swap; }
 @font-face { font-family: "Saira"; font-weight: 600; src: url("fontes/saira-latin-600-normal.woff2") format("woff2"); font-display: swap; }
@@ -43,27 +44,40 @@ section { padding: clamp(60px, 8vw, 108px) 0; } h2 { font-size: clamp(42px, 5.8v
 .planta { display: block; width: 100%; height: auto; margin: 16px 0 8px; } .planta text { font: 600 15px "Saira", sans-serif; fill: var(--preto); }
 .medidas { display: grid; grid-template-columns: repeat(auto-fit, minmax(84px, 1fr)); gap: 14px; align-items: end; } .medidas label[hidden] { display: none; } .medidas label:not([hidden]) { display: block; font-size: 15px; color: var(--apoio); } .medidas input, .medidas select { display: block; width: 100%; min-height: 48px; margin-top: 4px; padding: 0 10px; border: 2px solid var(--preto); border-radius: 0; background: var(--papel); color: var(--preto); font: 600 19px "Saira", sans-serif; } .medidas input:focus-visible, .medidas select:focus-visible { outline: 3px solid var(--sol); outline-offset: 1px; }
 .saida { margin: 18px 0 4px; font-size: 32px; font-weight: 800; letter-spacing: -.02em; line-height: 1.15; } .conta small { display: block; margin-bottom: 16px; font-size: 14.5px; color: var(--apoio); } .conta .botao { width: 100%; }
-.setor-sec { padding: 0; } .setor-g { display: grid; grid-template-columns: 1.1fr .9fr; } .setor-txt { padding: clamp(60px, 8vw, 108px) clamp(20px, 5vw, 72px) clamp(60px, 8vw, 108px) max(20px, (100vw - 1120px) / 2); } .setor-g figure { min-height: 100%; background: #0F0D0B; }
-.setores { margin-top: 36px; list-style: none; padding: 0; } .setores a { display: flex; align-items: baseline; justify-content: space-between; gap: 18px; padding: 17px 0; border-top: 1px solid var(--linha); text-decoration: none; } .setores b { font-size: 25px; font-weight: 600; } .setores span { color: var(--apoio); text-align: right; font-size: 16px; } .setores a:hover b { text-decoration: underline; text-underline-offset: 6px; text-decoration-color: var(--sol); text-decoration-thickness: 4px; }
-.entrega { background: var(--muro); color: #FFFFFF; } .entrega .largura { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 40px; } .entrega h2 { grid-column: 1 / -1; } .entrega h3 { font-size: 20px; font-weight: 600; margin-bottom: 8px; color: var(--sol); } .entrega p, .entrega address, .entrega td { color: #DEDED3; font-style: normal; }
+:root { --v-fundo: #2A2A20; --v-texto: #FFFFFF; --v-acao: #FF9A3D; --v-acao-texto: #1A1A14; } .v-barra .botao:hover, .v-menu .botao:hover { background: #FFB570; }
+[hidden] { display: none !important; }
+.etapas { padding-bottom: 0; } .etapas h2 { max-width: 12ch; } .etapas-g { display: grid; grid-template-columns: 250px minmax(0, 1.25fr) minmax(0, 1fr); gap: 32px clamp(28px, 4vw, 56px); align-items: start; margin-top: clamp(36px, 5vw, 64px); }
+.passos { display: grid; } .passos button { display: flex; align-items: center; min-height: 58px; padding: 8px 16px; border: 0; border-left: 6px solid var(--linha); background: none; color: var(--preto); font: 600 21px/1.15 "Saira", sans-serif; text-align: left; cursor: pointer; transition: background-color .15s, border-color .25s; } .passos button:hover { background: #F1F1EA; } .passos .feito { border-color: var(--preto); } .passos button[aria-pressed="true"] { background: var(--sol); border-color: var(--preto); font-weight: 800; } .passos button:focus-visible { outline: 3px solid var(--preto); outline-offset: -3px; }
+.casa { display: block; width: 100%; height: auto; } .casa * { transition: fill .3s, stroke .3s; } .casa g { fill: none; stroke: #BDBDB0; stroke-width: 2; stroke-dasharray: 5 5; stroke-linejoin: round; stroke-linecap: round; } .casa .l { fill: none; }
+.casa .feito { stroke: var(--preto); stroke-dasharray: none; } .casa .feito .c { fill: #E6E6DC; } .casa .agora { stroke: var(--preto); stroke-width: 2.6; stroke-dasharray: none; } .casa .agora .c { fill: var(--sol); } .casa .agora .f { stroke: var(--preto); stroke-width: 3.6; } .casa .t { stroke-width: 1.2; }
+.falta { border: 0; padding: 0; margin: 0; min-width: 0; } .falta + .falta { margin-top: 28px; } .js .falta + .falta { margin-top: 0; } .falta legend { padding: 0; margin-bottom: 12px; font-size: 21px; font-weight: 600; line-height: 1.25; }
+.falta label { display: flex; align-items: center; gap: 14px; min-height: 50px; border-top: 1px solid var(--linha); font-size: 18px; cursor: pointer; } .falta label:hover { background: #F6F6F0; } .falta input { appearance: none; flex: none; width: 26px; height: 26px; margin: 0; border: 2px solid var(--preto); background: var(--papel); cursor: pointer; } .falta input:checked { background: var(--sol) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22' fill='none' stroke='%231A1A14' stroke-width='3.400'%3E%3Cpath d='m4 11.500 5 5 9-11'/%3E%3C/svg%3E") center / 100%; } .falta input:focus-visible { outline: 3px solid var(--preto); outline-offset: 2px; }
+.pedido { margin-top: clamp(48px, 6vw, 84px); background: var(--preto); color: #FFFFFF; } .pedido .largura { display: grid; grid-template-columns: 1fr auto; gap: 22px 56px; align-items: center; padding: clamp(30px, 4vw, 50px) 0; } .pedido h3 { font-size: clamp(28px, 3vw, 38px); } .pedido p { max-width: 36em; margin-top: 8px; color: #DEDED3; font-size: 18px; }
+.linhas { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin-top: 18px; } .linhas:empty { display: none; } .linhas button { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 6px 14px; border: 0; background: #3A3A2E; color: #FFFFFF; font: 600 16px/1.2 "Saira", sans-serif; cursor: pointer; } .linhas button:hover { background: #4D4D3F; } .linhas button::after { content: "×"; font-size: 21px; line-height: 1; } .linhas .da-conta { background: var(--sol); color: var(--preto); } .linhas .da-conta:hover { background: #FFB570; } .linhas button:focus-visible { outline: 3px solid #FFFFFF; outline-offset: 2px; }
+.aluga { position: relative; padding: 0; background: #E9E8E2; } .aluga-g { display: grid; grid-template-columns: repeat(12, 1fr); } .aluga .f1 { grid-column: 6 / 13; grid-row: 1; height: clamp(660px, 70vw, 940px); } .aluga .f1 img { object-position: 50% 60%; } .aluga .f2 { grid-column: 1 / 5; grid-row: 1; align-self: end; height: clamp(200px, 24vw, 340px); }
+.aluga .txt { grid-column: 1 / 6; grid-row: 1; align-self: start; padding: clamp(60px, 8vw, 108px) 28px 0 max(20px, (100vw - 1120px) / 2); } .aluga h2 { font-size: clamp(42px, 5vw, 78px); } .aluga p { max-width: 24em; margin-top: 20px; font-size: 19px; }
+.entrega { position: relative; padding: clamp(80px, 11vw, 160px) 0; background: #57504A; } .entrega > figure { position: absolute; inset: 0; } .entrega .bloco { position: relative; width: min(1120px, 100% - 40px); margin-inline: auto; display: grid; grid-template-columns: 1.25fr 1fr; background: var(--sol); } .entrega h2 { font-size: clamp(50px, 7.4vw, 108px); letter-spacing: -.045em; line-height: .9; }
+.entrega .leva { display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; gap: 40px; padding: clamp(24px, 4vw, 56px); } .entrega .leva p { max-width: 24em; margin-top: 20px; font-size: 19px; } .entrega .botao { background: var(--preto); color: #FFFFFF; } .entrega .botao:hover { background: #45453A; }
+.entrega .onde { display: grid; align-content: end; gap: 30px; padding: clamp(24px, 4vw, 56px); background: var(--preto); color: #FFFFFF; } .entrega h3 { font-size: 20px; font-weight: 600; margin-bottom: 8px; color: var(--sol); } address { font-style: normal; }
 footer { color: var(--apoio); }
-.setor-g figure { position: relative; overflow: hidden; } .setor-g figure img { position: absolute; inset: 0; }
 @media (max-width: 860px) {
   .topo nav { display: none; } .capa { min-height: 760px; } .capa figure { width: 100%; height: 500px; bottom: auto; } .capa figure img { object-position: 46% 100%; } .capa figure::after { background: linear-gradient(0deg, var(--muro), rgba(42, 42, 32, 0) 26%), linear-gradient(180deg, rgba(42, 42, 32, .6), rgba(42, 42, 32, 0) 20%); } .capa-in { margin-bottom: 36px; } .capa h1 { font-size: 15.6vw; } .capa p { margin: 16px 0 22px; font-size: 18px; }
-  .calc .largura, .setor-g, .entrega .largura { grid-template-columns: 1fr; } .conta { margin-inline: -20px; } .setor-g figure { min-height: 0; height: 96vw; } .setor-txt { padding-inline: 20px; }
+  .topo .marca, .v-barra .marca { font-size: 23px; } .calc { padding-bottom: 0; } .calc .largura, .etapas-g, .pedido .largura, .entrega .bloco { grid-template-columns: minmax(0, 1fr); } .conta { margin-inline: -20px; }
+  .etapas-g { gap: 22px; } .passos { grid-template-columns: 1fr 1fr; gap: 6px; } .passos button { min-height: 52px; padding: 6px 12px; font-size: 18px; border-left-width: 5px; } .casa { max-width: 420px; margin-inline: auto; } .pedido .botao { width: 100%; }
+  .aluga-g { display: block; } .aluga .txt { padding: 64px 20px 36px; } .aluga .f1 { height: 118vw; } .aluga .f2 { width: 62%; height: 74vw; margin-top: -22vw; position: relative; } .entrega { padding: 120px 0 64px; }
 }
 </style>
 </head>
 <body>
-<div class="aviso">Simulação: site de exemplo. Nome, endereço e telefone não são reais.</div>
+<div class="aviso">Demonstração. Endereço e telefone são ilustrativos.</div>
 <main id="inicio">
 <div class="capa">
   <figure><img src="fotos/obra.jpg" alt="Guindaste e estrutura de um prédio em obra contra o pôr do sol"></figure>
-  <header class="largura topo"><a class="marca" href="#inicio">Materiais Exemplo</a><nav aria-label="Seções"><a href="#conta">Fazer a conta</a><a href="#setores">O que tem na loja</a><a href="#entrega">Entrega e horário</a></nav></header>
+  <header class="largura topo"><a class="marca" href="#inicio"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 4h9v7H2zM13 4h9v7h-9zM2 13h4v7H2zM8 13h8v7H8zM18 13h4v7h-4z"/></svg> Material de construção</a><nav aria-label="Seções"><a href="#conta">Fazer a conta</a><a href="#etapas">Etapa da obra</a><a href="#alugar">Aluguel</a><a href="#entrega">Entrega e horário</a></nav></header>
   <div class="largura capa-in"><h1>Obra não espera.</h1><p>Do cimento ao acabamento. Faça a conta do material aqui e peça o orçamento com a quantidade certa.</p><a class="botao" href="#conta">Fazer a conta do material</a></div>
 </div>
 <section id="conta" class="calc"><div class="largura">
-  <div class="txt"><h2>Quanto material a obra pede?</h2><p>Ponha as medidas e veja a quantidade. A conta já vai pronta no pedido de orçamento.</p></div>
+  <div class="txt"><h2>Quanto material a obra pede?</h2><p>Ponha as medidas e veja a quantidade. Junte as contas que quiser no mesmo orçamento.</p></div>
     <div class="conta">
       <div class="conta-abas" role="group" aria-label="Material"><button type="button" data-m="piso" aria-pressed="true">Piso</button><button type="button" data-m="tinta" aria-pressed="false">Tinta</button><button type="button" data-m="bloco" aria-pressed="false">Bloco</button></div>
       <svg class="planta" viewBox="0 0 420 236" role="img" aria-label="Desenho da área com as medidas">
@@ -76,23 +90,44 @@ footer { color: var(--apoio); }
       <a class="botao" id="envia" data-zap href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Quero%20um%20or%C3%A7amento%20de%20piso%3A%20%C3%A1rea%20de%204%20m%20por%203%20m%2C%20cerca%20de%2013%2C2%20m%C2%B2%20com%20sobra."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.700-5.100A8.500 8.500 0 1 1 21 11.500Z"/></svg> Enviar esta conta</a>
     </div>
 </div></section>
-<section id="setores" class="setor-sec"><div class="setor-g"><div class="setor-txt"><h2>Da fundação ao acabamento</h2><ul class="setores">
-<li><a data-zap href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Preciso%20de%20material%20b%C3%A1sico.%20Posso%20mandar%20a%20lista%3F"><b>Básico</b><span>cimento, areia, pedra, bloco</span></a></li>
-<li><a data-zap href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Preciso%20de%20material%20de%20piso%20e%20revestimento.%20Posso%20mandar%20a%20lista%3F"><b>Piso e revestimento</b><span>cerâmica, porcelanato, rejunte</span></a></li>
-<li><a data-zap href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Preciso%20de%20material%20de%20el%C3%A9trica.%20Posso%20mandar%20a%20lista%3F"><b>Elétrica</b><span>fio, tomada, disjuntor, lâmpada</span></a></li>
-<li><a data-zap href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Preciso%20de%20tinta.%20Posso%20mandar%20a%20lista%3F"><b>Tintas</b><span>parede, madeira, massa, rolo</span></a></li>
-<li><a data-zap href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Preciso%20de%20material%20de%20hidr%C3%A1ulica.%20Posso%20mandar%20a%20lista%3F"><b>Hidráulica</b><span>tubo, conexão, caixa-d'água</span></a></li>
-<li><a data-zap href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Preciso%20de%20ferramentas.%20Posso%20mandar%20a%20lista%3F"><b>Ferramentas</b><span>manuais, elétricas e aluguel</span></a></li>
-</ul></div><figure><img src="fotos/martelos.jpg" alt="Martelos e marretas antigos sobre um fundo escuro" loading="lazy"></figure></div></section>
-<section id="entrega" class="entrega"><div class="largura">
-  <h2>A gente leva na obra</h2>
-  <div><h3>Entrega</h3><p>Mande o endereço pelo WhatsApp. A loja responde com o dia e o valor do frete.</p></div>
-  <div><h3>Endereço</h3><address>Rodovia de Exemplo, 900<br>Bairro Modelo · Cidade Exemplo</address></div>
-  <div><h3>Horário</h3><table class="horas"><tr><td>Segunda a sexta</td><td>7h às 18h</td></tr><tr><td>Sábado</td><td>7h às 13h</td></tr></table></div>
+<section id="etapas" class="etapas"><div class="largura">
+  <h2>Em que etapa está a obra?</h2>
+  <div class="etapas-g">
+    <div class="passos" role="group" aria-label="Etapa da obra"><button type="button" data-e="fundacao" aria-pressed="false">Fundação</button><button type="button" data-e="paredes" aria-pressed="false">Paredes</button><button type="button" data-e="telhado" aria-pressed="false">Telhado</button><button type="button" data-e="instalacao" aria-pressed="false">Elétrica e água</button><button type="button" data-e="piso" aria-pressed="false">Piso e azulejo</button><button type="button" data-e="pintura" aria-pressed="false">Pintura</button></div>
+    <svg class="casa" viewBox="0 0 480 392" role="img" aria-label="Corte de uma casa. A parte da etapa escolhida fica pintada de laranja."><path d="M4 300H476" stroke="#1A1A14" stroke-width="2.6"/><path d="M14 312l-8 10M44 312l-8 10M440 312l-8 10M470 312l-8 10M24 340l-8 10M456 340l-8 10" stroke="#1A1A14" stroke-opacity=".4" stroke-width="2"/>
+<g class="feito" data-p="pintura"><path class="c" d="M98 152H246V296H98z"/></g>
+<g class="feito" data-p="piso"><path class="c" d="M254 224H382V296H254z"/><path class="c" d="M90 290H390V300H90z"/><path class="l t" d="M254 248H382M254 272H382M280 224V290M306 224V290M332 224V290M358 224V290M120 290V300M150 290V300M180 290V300M210 290V300M240 290V300M270 290V300M300 290V300M330 290V300M360 290V300"/></g>
+<g class="feito" data-p="fundacao"><path class="c" d="M84 300H396V318H84z"/><path class="c" d="M78 318H112V340H124V358H66V340H78zM223 318H257V340H269V358H211V340H223zM368 318H402V340H414V358H356V340H368z"/></g>
+<g class="feito" data-p="paredes"><path class="c" d="M84 148H98V300H84zM382 148H396V300H382zM245 148H255V300H245z"/><path class="c" d="M84 140H396V152H84z"/><path class="l t" d="M84 170H98M84 190H98M84 210H98M84 230H98M84 250H98M84 270H98M382 170H396M382 190H396M382 210H396M382 230H396M382 250H396M382 270H396"/><path class="l" d="M134 190H206V244H134zM170 190V244M134 217H206"/></g>
+<g class="feito" data-p="telhado"><path class="c" d="M54 142 240 44 426 142 418 154 240 60 62 154z"/><path class="l" d="M240 60V140M150 108V140M330 108V140M240 140 150 108M240 140 330 108"/><path class="l t" d="M100 118l6 10M130 102l6 10M160 86l6 10M190 70l6 10M380 118l-6 10M350 102l-6 10M320 86l-6 10M290 70l-6 10"/></g>
+<g class="feito" data-p="instalacao"><path class="c" d="M270 104H316V136H270zM104 232H122V256H104z"/><path class="c" d="M160 164a12 12 0 0 1 24 0z"/><path class="l f" d="M113 232V146H172V152M293 136V168H364V288M364 232H344V242M306 168V176"/></g></svg>
+    <div>
+      <fieldset class="falta" data-e="fundacao"><legend>Na fundação costuma faltar</legend><label><input type="checkbox" value="cimento">Cimento</label><label><input type="checkbox" value="areia">Areia</label><label><input type="checkbox" value="pedra">Pedra</label><label><input type="checkbox" value="vergalhão">Vergalhão</label><label><input type="checkbox" value="arame recozido">Arame recozido</label><label><input type="checkbox" value="prego">Prego</label></fieldset>
+      <fieldset class="falta" data-e="paredes"><legend>Nas paredes costuma faltar</legend><label><input type="checkbox" value="bloco">Bloco</label><label><input type="checkbox" value="cimento">Cimento</label><label><input type="checkbox" value="areia">Areia</label><label><input type="checkbox" value="cal">Cal</label><label><input type="checkbox" value="prumo e linha">Prumo e linha</label><label><input type="checkbox" value="verga pronta">Verga pronta</label></fieldset>
+      <fieldset class="falta" data-e="telhado"><legend>No telhado costuma faltar</legend><label><input type="checkbox" value="telha">Telha</label><label><input type="checkbox" value="madeira">Madeira</label><label><input type="checkbox" value="cumeeira">Cumeeira</label><label><input type="checkbox" value="parafuso de telha">Parafuso de telha</label><label><input type="checkbox" value="manta">Manta</label><label><input type="checkbox" value="calha">Calha</label></fieldset>
+      <fieldset class="falta" data-e="instalacao"><legend>Antes de fechar a parede, confira</legend><label><input type="checkbox" value="fio">Fio</label><label><input type="checkbox" value="eletroduto">Eletroduto</label><label><input type="checkbox" value="disjuntor">Disjuntor</label><label><input type="checkbox" value="tubo e conexão">Tubo e conexão</label><label><input type="checkbox" value="registro">Registro</label><label><input type="checkbox" value="caixa-d'água">Caixa-d'água</label></fieldset>
+      <fieldset class="falta" data-e="piso"><legend>No piso costuma faltar</legend><label><input type="checkbox" value="piso">Piso</label><label><input type="checkbox" value="argamassa">Argamassa</label><label><input type="checkbox" value="rejunte">Rejunte</label><label><input type="checkbox" value="espaçador">Espaçador</label><label><input type="checkbox" value="rodapé">Rodapé</label><label><input type="checkbox" value="desempenadeira">Desempenadeira</label></fieldset>
+      <fieldset class="falta" data-e="pintura"><legend>Na pintura costuma faltar</legend><label><input type="checkbox" value="tinta">Tinta</label><label><input type="checkbox" value="massa corrida">Massa corrida</label><label><input type="checkbox" value="lixa">Lixa</label><label><input type="checkbox" value="selador">Selador</label><label><input type="checkbox" value="rolo e pincel">Rolo e pincel</label><label><input type="checkbox" value="fita crepe">Fita crepe</label></fieldset>
+    </div>
+  </div></div>
+  <div class="pedido" id="orcamento"><div class="largura">
+    <div><h3>Seu orçamento</h3><p id="pedido-diz" aria-live="polite">Marque o que falta na obra. A conta de piso, tinta ou bloco também entra aqui.</p><ul class="linhas" id="linhas"></ul></div>
+    <a class="botao" id="manda" data-zap href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Vi%20o%20site%20da%20loja%20e%20quero%20um%20or%C3%A7amento.">Pedir orçamento</a>
+  </div></div>
+</section>
+<section id="alugar" class="aluga"><div class="aluga-g">
+  <figure class="v-foto f1"><img src="fotos/andaime.jpg" alt="Andaimes e escoras de metal segurando a laje de um prédio em obra" loading="lazy"></figure>
+  <figure class="v-foto f2"><img src="fotos/martelos.jpg" alt="Martelos e marretas antigos sobre um fundo escuro" loading="lazy"></figure>
+  <div class="txt"><h2>Martelo se compra. Andaime se aluga.</h2><p>Ferramenta de todo dia fica na prateleira. O que a obra usa por uma semana sai por aluguel.</p></div>
+</div></section>
+<section id="entrega" class="entrega"><figure><img src="fotos/chapa.jpg" alt="" loading="lazy"></figure><div class="bloco">
+  <div class="leva"><div><h2>A gente leva na obra</h2><p>Mande o endereço pelo WhatsApp. A loja responde com o dia e o valor do frete.</p></div><a class="botao" data-zap href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Quero%20saber%20o%20dia%20e%20o%20valor%20da%20entrega.%20O%20endere%C3%A7o%20da%20obra%20%C3%A9%3A%20">Mandar o endereço</a></div>
+  <div class="onde"><div><h3>Endereço da loja</h3><address>Rodovia do seu negócio, 900<br>Centro · Sua cidade</address></div>
+  <div><h3>Horário</h3><table class="horas"><tr><td>Segunda a sexta</td><td>7h às 18h</td></tr><tr><td>Sábado</td><td>7h às 13h</td></tr></table></div></div>
 </div></section>
 </main>
-<footer><div class="largura"><p>A conta é uma estimativa. Confira a quantidade com quem vai fazer a obra e com a embalagem do produto.</p><p><strong>Simulação.</strong> Site de exemplo feito por Gabriel Beitum. A loja, o endereço e o número de WhatsApp não existem.</p><p>Fotos: Alexander Rodionov e Fer Troulik.</p></div></footer>
-<a class="botao flutuante" data-zap href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Vi%20o%20site%20da%20loja%20e%20quero%20um%20or%C3%A7amento."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.700-5.100A8.500 8.500 0 1 1 21 11.500Z"/></svg> Orçamento</a>
+<footer><div class="largura"><p>A conta é uma estimativa. Confira a quantidade com quem vai fazer a obra e com a embalagem do produto.</p><p><strong>Demonstração.</strong> Site criado por Gabriel Beitum. A loja, o endereço e o número de WhatsApp não existem.</p><p>Fotos: Alexander Rodionov, Fer Troulik (Unsplash) e Burst.</p></div></footer>
+<a class="botao flutuante" href="#orcamento" id="vai">Ver orçamento</a>
 <script>
 // Conta de material. Piso: +10% de sobra. Tinta: 10 m² por litro, por demão. Bloco de 19 x 39 cm com 1 cm de massa: 12,5 por m², +5%.
 (function () {
@@ -100,7 +135,7 @@ footer { color: var(--apoio); }
   function conta() {
     var l = Math.min(100, Math.max(0, parseFloat($('l').value) || 0)), a = Math.min(100, Math.max(0, parseFloat($('a').value) || 0)), m = l * a, s, nota;
     $('ld').hidden = tipo !== 'tinta'; $('rot').textContent = tipo === 'piso' ? 'Fundo (m)' : 'Altura (m)';
-    if (!m) { $('saida').textContent = 'Ponha as duas medidas'; $('nota').textContent = 'A conta aparece aqui.'; $('envia').href = 'https://wa.me/5500000000000?text=' + encodeURIComponent('Olá! Vi o site da loja e quero um orçamento.'); return; }
+    if (!m) { atual = null; botao(); $('saida').textContent = 'Ponha as duas medidas'; $('nota').textContent = 'A conta aparece aqui.'; $('envia').href = 'https://wa.me/5500000000000?text=' + encodeURIComponent('Olá! Vi o site da loja e quero um orçamento.'); return; }
     if (tipo === 'piso') { s = n(m * 1.1) + ' m² de piso'; nota = n(m) + ' m² de área, mais 10% para recortes.'; }
     if (tipo === 'tinta') { var d = +$('d').value; s = n(Math.ceil(m * d / 10 * 10) / 10) + (m * d / 10 > 1.95 ? ' litros de tinta' : ' litro de tinta'); nota = n(m) + ' m² com ' + d + (d > 1 ? ' demãos' : ' demão') + ', contando 10 m² por litro. O rendimento certo está na lata.'; }
     if (tipo === 'bloco') { s = Math.ceil(m * 12.5 * 1.05).toLocaleString('pt-BR') + ' blocos'; nota = n(m) + ' m² de parede com bloco de 19 × 39 cm, mais 5% para quebras.'; }
@@ -110,17 +145,43 @@ footer { color: var(--apoio); }
     $('trama').setAttribute('fill', 'url(#p-' + tipo + ')');
     $('cotas').setAttribute('d', 'M' + x + ' ' + (y + h + 12) + 'H' + (x + w) + 'm0 -5v10M' + x + ' ' + (y + h + 7) + 'v10M' + (x + w + 12) + ' ' + y + 'V' + (y + h) + 'm-5 0h10M' + (x + w + 7) + ' ' + y + 'h10');
     $('cl').setAttribute('x', x + w / 2); $('cl').setAttribute('y', y + h + 32); $('cl').textContent = n(l) + ' m'; $('ca').setAttribute('x', x + w + 22); $('ca').setAttribute('y', y + h / 2 + 5); $('ca').textContent = n(a) + ' m';
+    atual = { tipo: tipo, rotulo: s, texto: s + ' (' + (tipo === 'piso' ? 'área' : 'parede') + ' de ' + n(l) + ' m por ' + n(a) + ' m)' }; botao();
     $('envia').href = 'https://wa.me/5500000000000?text=' + encodeURIComponent('Olá! Quero um orçamento de ' + tipo + ': ' + (tipo === 'piso' ? 'área' : 'parede') + ' de ' + n(l) + ' m por ' + n(a) + ' m, cerca de ' + s.replace(' de piso', ' com sobra').replace(' de tinta', '') + '.');
   }
   document.querySelectorAll('.conta-abas button').forEach(function (b) { b.addEventListener('click', function () { tipo = b.dataset.m; document.querySelectorAll('.conta-abas button').forEach(function (o) { o.setAttribute('aria-pressed', o === b); }); conta(); }); });
+  // Com JavaScript, a conta vai para o orçamento da página, junto com os itens da etapa.
+  var atual = null, contas = {}, ordem = [].slice.call(document.querySelectorAll('.passos button')), caixas = [].slice.call(document.querySelectorAll('.falta input')), ZAP = 'https://wa.me/5500000000000?text=', etapa = '', vazio = $('pedido-diz').textContent;
+  function botao() { var e = atual && contas[atual.tipo]; $('envia').textContent = !atual ? 'Ver o orçamento' : e && e.texto === atual.texto ? 'No orçamento. Ver o pedido' : e ? 'Atualizar no orçamento' : 'Pôr no orçamento'; }
+  $('envia').addEventListener('click', function (ev) { ev.preventDefault(); var ja = !atual || (contas[atual.tipo] && contas[atual.tipo].texto === atual.texto); if (ja) { $('orcamento').scrollIntoView(); return; } contas[atual.tipo] = atual; botao(); pedido(); });
+  function pedido() {
+    var nomes = []; caixas.forEach(function (c) { if (c.checked && nomes.indexOf(c.value) < 0) nomes.push(c.value); });
+    var cs = ['piso', 'tinta', 'bloco'].map(function (t) { return contas[t]; }).filter(Boolean), total = nomes.length + cs.length, ul = $('linhas'); ul.innerHTML = '';
+    var poe = function (txt, tira, cls) { var li = document.createElement('li'), b = document.createElement('button'); b.type = 'button'; b.textContent = txt; b.setAttribute('aria-label', 'Tirar ' + txt); if (cls) b.className = cls; b.onclick = function () { tira(); pedido(); botao(); (ul.querySelector('button') || $('manda')).focus(); }; li.appendChild(b); ul.appendChild(li); };
+    cs.forEach(function (c) { poe(c.rotulo, function () { delete contas[c.tipo]; }, 'da-conta'); });
+    nomes.forEach(function (x) { poe(x, function () { caixas.forEach(function (c) { if (c.value === x) c.checked = false; }); }); });
+    $('pedido-diz').textContent = total ? 'Confira e mande. A loja responde com preço e quantidade.' : vazio; $('vai').textContent = total ? 'Ver orçamento (' + total + ')' : 'Ver orçamento';
+    $('manda').href = ZAP + encodeURIComponent(total ? 'Olá! Quero um orçamento.\nEtapa da obra: ' + etapa + '.' + (cs.length ? '\nConta do site: ' + cs.map(function (c) { return c.texto; }).join('; ') + '.' : '') + (nomes.length ? '\nTambém preciso de: ' + nomes.join(', ') + '.' : '') : 'Olá! Vi o site da loja e quero um orçamento.');
+  }
+  function escolhe(k) {
+    etapa = ordem[k].textContent.toLowerCase();
+    ordem.forEach(function (b, i) { b.setAttribute('aria-pressed', i === k); b.classList.toggle('feito', i < k); document.querySelector('.casa [data-p="' + b.dataset.e + '"]').setAttribute('class', i === k ? 'agora' : i < k ? 'feito' : ''); document.querySelector('.falta[data-e="' + b.dataset.e + '"]').hidden = i !== k; });
+    pedido();
+  }
+  document.documentElement.classList.add('js');
+  ordem.forEach(function (b, i) { b.addEventListener('click', function () { escolhe(i); }); });
+  // O mesmo item aparece em mais de uma etapa: marcar em uma marca nas outras.
+  caixas.forEach(function (c) { c.addEventListener('change', function () { caixas.forEach(function (o) { if (o.value === c.value) o.checked = c.checked; }); pedido(); }); });
+  escolhe(1);
   ['l', 'a', 'd'].forEach(function (i) { $(i).addEventListener('input', conta); }); conta();
 })();
-// O botão flutuante só aparece depois que o botão da capa sai da tela.
+// O atalho do orçamento aparece entre a capa e o próprio orçamento.
 (function () {
-  var capa = document.querySelector('.capa .botao'), f = document.querySelector('.flutuante');
+  var f = document.getElementById('vai'), passou = false, perto = false, v = function () { f.classList.toggle('visivel', passou && !perto); };
   if (!('IntersectionObserver' in window)) { f.classList.add('visivel'); return; }
-  new IntersectionObserver(function (e) { f.classList.toggle('visivel', !e[0].isIntersecting && e[0].boundingClientRect.top < 0); }).observe(capa);
+  new IntersectionObserver(function (e) { passou = !e[0].isIntersecting && e[0].boundingClientRect.top < 0; v(); }).observe(document.querySelector('.capa .botao'));
+  new IntersectionObserver(function (e) { perto = e[0].isIntersecting || e[0].boundingClientRect.top < 0; v(); }).observe(document.getElementById('orcamento'));
 })();
 </script>
+<script src="../comum/vida.js" defer></script>
 </body>
 </html>

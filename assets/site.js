@@ -11,6 +11,17 @@
       burger.setAttribute('aria-label', aberto ? 'Fechar o menu' : 'Abrir o menu');
     });
   }
+  // Grupos do menu: no computador abrem ao passar o mouse, com clique ou teclado; no celular já aparecem abertos
+  var grupos = menu ? [].slice.call(menu.querySelectorAll('.mg')) : [];
+  function abre(g, sim) { grupos.forEach(function (o) { var v = o === g && sim; o.classList.toggle('abre', v); o.firstElementChild.setAttribute('aria-expanded', v ? 'true' : 'false'); }); }
+  grupos.forEach(function (g) {
+    var sai = 0; g.firstElementChild.addEventListener('click', function (e) { var mouse = e.detail && g.porMouse; abre(g, mouse || !g.classList.contains('abre')); });
+    g.addEventListener('pointerenter', function (e) { if (e.pointerType !== 'mouse') return; clearTimeout(sai); g.porMouse = true; abre(g, true); });
+    g.addEventListener('pointerleave', function (e) { if (e.pointerType !== 'mouse') return; g.porMouse = false; sai = setTimeout(function () { if (g.classList.contains('abre')) abre(g, false); }, 160); });
+    g.addEventListener('focusout', function (e) { if (e.relatedTarget && !g.contains(e.relatedTarget)) abre(g, false); });
+    g.addEventListener('keydown', function (e) { if (e.key === 'Escape') { abre(g, false); g.firstElementChild.focus(); } });
+  });
+  if (grupos.length) document.addEventListener('pointerdown', function (e) { if (!e.target.closest('.mg')) abre(null, false); });
   if (cabeca) {
     var marca = function () { cabeca.classList.toggle('rolou', window.scrollY > 8); };
     marca();
@@ -36,6 +47,32 @@
   }
 
   var semMovimento = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Como funciona: troca entre automação e site, e o resumo marca o passo que está na tela
+  var trilhas = [].slice.call(document.querySelectorAll('.trilha'));
+  if (trilhas.length) {
+    var escolhas = [].slice.call(document.querySelectorAll('.tr-troca button'));
+    var abreTrilha = function (qual) {
+      trilhas.forEach(function (t) { t.hidden = t.id !== qual; });
+      escolhas.forEach(function (x) { x.setAttribute('aria-pressed', String(x.dataset.trilha === qual)); });
+      marcaPasso();
+    };
+    var marcaPasso = function () {
+      var t = trilhas.filter(function (x) { return !x.hidden; })[0], passos = t.querySelectorAll('.pp'), aqui = 0;
+      passos.forEach(function (p, n) { if (p.getBoundingClientRect().top < window.innerHeight * .45) aqui = n; });
+      t.querySelectorAll('.tr-barra a').forEach(function (a, n) { if (n === aqui) a.setAttribute('aria-current', 'step'); else a.removeAttribute('aria-current'); });
+    };
+    escolhas.forEach(function (x) { x.addEventListener('click', function () { abreTrilha(x.dataset.trilha); }); });
+    var peloEndereco = function () { var site = /^#site(-\d)?$/.test(location.hash); abreTrilha(site ? 'site' : 'automacao'); if (/^#site-\d$/.test(location.hash)) document.querySelector(location.hash).scrollIntoView(); };
+    peloEndereco();
+    window.addEventListener('hashchange', function () { if (/^#(site|automacao|passo)/.test(location.hash)) peloEndereco(); });
+    var esperaPasso = false;
+    window.addEventListener('scroll', function () { if (esperaPasso) return; esperaPasso = true; requestAnimationFrame(function () { esperaPasso = false; marcaPasso(); }); }, { passive: true });
+  }
+  document.querySelectorAll('[data-ligado]').forEach(function (l) {
+    var bt = l.querySelector('button');
+    bt.addEventListener('click', function () { bt.textContent = l.classList.toggle('pausado') ? l.dataset.b2 : l.dataset.b; });
+  });
 
   // Fluxo em movimento: as etapas acendem e a conversa aparece junto. A ordem vem de data-seq (n = etapa, m = mensagem).
   document.querySelectorAll('.demo').forEach(function (demo) {
@@ -233,7 +270,7 @@
     // onde cada nó fica na mesa: deitado (computador) e em pé (celular). Os fios: de, para, lado de saída, lado de chegada
     var LUGAR = { pc: [[0, 250], [372, 250], [744, 250], [744, 540], [372, 540], [0, 540], [744, 0]], cel: [[0, 0], [340, 0], [340, 275], [340, 540], [0, 540], [0, 845], [0, 275]] };
     var FIOS = { pc: [[0, 1, 'd', 'e'], [1, 2, 'd', 'e'], [2, 3, 'b', 'c'], [3, 4, 'e', 'd'], [4, 5, 'e', 'd'], [2, 6, 'c', 'b']], cel: [[0, 1, 'd', 'e'], [1, 2, 'b', 'c'], [2, 3, 'b', 'c'], [3, 4, 'e', 'd'], [4, 5, 'b', 'c'], [2, 6, 'e', 'd']] };
-    var L = 272, topoTxt = 0, caixas = [], fios = [], meio = [], larg = 1, alto = 1, tudo = [0, 0, 1, 1], alvo = 0, p = -1, rodando = false, NS = 'http://www.w3.org/2000/svg', FIM = passos.length - 1;
+    var L = 272, topoTxt = 0, caixas = [], fios = [], meio = [], larg = 1, alto = 1, tudo = [0, 0, 1, 1], alvo = 0, p = -1, rodando = false, NS = 'http://www.w3.org/2000/svg', FIM = passos.length - 1, chega = semMovimento ? 1 : 0;
     auto.classList.add('anda');
     function poe(e, n, v) { var g = e.guarda || (e.guarda = {}); if (g[n] === v) return; g[n] = v; if (n.charAt(0) === '-') e.style.setProperty(n, v); else e.style[n] = v; } // só escreve o que mudou
     function lim(x) { return x < 0 ? 0 : x > 1 ? 1 : x; } function suave(x) { x = lim(x); return x * x * (3 - 2 * x); }
@@ -245,8 +282,8 @@
       function ponto(c, lado) { return lado === 'd' ? [c[0] + c[2], c[1] + 38] : lado === 'e' ? [c[0], c[1] + 38] : lado === 'b' ? [c[0] + c[2] / 2, c[1] + c[3]] : [c[0] + c[2] / 2, c[1]]; }
       fios = FIOS[modo].map(function (f) {
         var a = ponto(caixas[f[0]], f[2]), b = ponto(caixas[f[1]], f[3]), d = 'M' + a + 'C' + (f[2] === 'b' || f[2] === 'c' ? [a[0], (a[1] + b[1]) / 2] + ' ' + [b[0], (a[1] + b[1]) / 2] : [(a[0] + b[0]) / 2, a[1]] + ' ' + [(a[0] + b[0]) / 2, b[1]]) + ' ' + b;
-        var fundo = novo('path', 'f0'), linha = novo('path', 'f1'), corre = novo('path', 'corre'), brilho = novo('circle', 'brilho'), luz = novo('circle', 'luz'); [fundo, linha, corre].forEach(function (e) { e.setAttribute('d', d); }); brilho.setAttribute('r', 13); luz.setAttribute('r', 6);
-        var t = linha.getTotalLength(); linha.style.strokeDasharray = t + ' ' + (t + 20); return { linha: linha, luz: luz, brilho: brilho, t: t };
+        var fundo = novo('path', 'f0'), linha = novo('path', 'f1'), brilho = novo('circle', 'brilho'), luz = novo('circle', 'luz'); [fundo, linha].forEach(function (e) { e.setAttribute('d', d); }); brilho.setAttribute('r', 13); luz.setAttribute('r', 6);
+        var t = linha.getTotalLength(); linha.style.strokeDasharray = t + ' ' + (t + 20); return { linha: linha, luz: luz, brilho: brilho, t: t, para: f[1], anda: anda(linha, t) };
       });
       meio = passos.map(function (e, k) { var r = e.getBoundingClientRect(); return k ? r.top + y + (r.height - alto) / 2 : 0; }); topoTxt = textos[0].firstElementChild.getBoundingClientRect().top + (getComputedStyle(textos[0]).position === 'fixed' ? 0 : y); p = -1; vai();
     }
@@ -258,28 +295,45 @@
       return [c[0] + L / 2, c[1] + c[3] / 2, Math.min(areaL * (pe ? .86 : .62) / L, areaA / c[3], pe ? 1.35 : 1.75)];
     }
     function pinta() {
-      var abre = 1 - suave(p / .45), k = Math.min(FIM - 1, Math.floor(p)), a = camera(k), b = camera(k + 1), m = suave(p - k), pe = emPe.matches, s = Math.exp(Math.log(a[2]) + (Math.log(b[2]) - Math.log(a[2])) * m) * (1 - (k && k < FIM - 1 ? .16 * Math.sin(Math.PI * m) : 0)), x = a[0] + (b[0] - a[0]) * m, y = a[1] + (b[1] - a[1]) * m;
+      var abre = 1 - suave(p / .45), nasce = function (i) { return abre * suave((chega - i * .115) / .2); }, k = Math.min(FIM - 1, Math.floor(p)), a = camera(k), b = camera(k + 1), m = suave(p - k), pe = emPe.matches, s = Math.exp(Math.log(a[2]) + (Math.log(b[2]) - Math.log(a[2])) * m) * (1 - (k && k < FIM - 1 ? .16 * Math.sin(Math.PI * m) : 0)), x = a[0] + (b[0] - a[0]) * m, y = a[1] + (b[1] - a[1]) * m;
       var t0 = a[3] || alto * (pe ? .355 : .54), t1 = b[3] || alto * (pe ? .355 : .54), ty = t0 + (t1 - t0) * m; mesa.style.transform = 'translate(' + ((pe ? larg / 2 : larg * .7) - x * s).toFixed(1) + 'px,' + (ty - y * s).toFixed(1) + 'px) scale(' + s.toFixed(4) + ')';
       nos.forEach(function (n, i) {
-        var q = i === 6 ? 2.35 : i, v = Math.max(abre, suave((p - q - .4) / .4)); poe(n, '--v', v.toFixed(2));
-        itens[i].forEach(function (e, j) { var o = Math.max(abre, suave((p - q - .55 - j * .13) / .14)); poe(e, 'opacity', o.toFixed(2)); poe(e, 'transform', o < 1 ? 'translateY(' + ((1 - o) * 10).toFixed(1) + 'px)' : ''); });
+        var q = i === 6 ? 2.35 : i, v = Math.max(nasce(i), suave((p - q - .4) / .4)); poe(n, '--v', v.toFixed(2));
+        itens[i].forEach(function (e, j) { var o = Math.max(nasce(i + .4 + j * .3), suave((p - q - .55 - j * .13) / .14)); poe(e, 'opacity', o.toFixed(2)); poe(e, 'transform', o < 1 ? 'translateY(' + ((1 - o) * 10).toFixed(1) + 'px)' : ''); });
       });
       fios.forEach(function (f, i) {
-        var q = i === 5 ? 3.02 : i + 1.22, o = Math.max(abre, lim((p - q) / .4)); if (o === f.o) return; f.o = o; var z = f.linha.getPointAtLength(f.t * o); f.linha.style.strokeDashoffset = (f.t * (1 - o)).toFixed(1); f.linha.style.opacity = o ? 1 : 0;
+        var q = i === 5 ? 3.02 : i + 1.22, o = Math.max(nasce(i === 5 ? 5.3 : i + .6), lim((p - q) / .4)); if (o === f.o) return; f.o = o; var z = f.linha.getPointAtLength(f.t * o); f.linha.style.strokeDashoffset = (f.t * (1 - o)).toFixed(1); f.linha.style.opacity = o ? 1 : 0;
         [f.luz, f.brilho].forEach(function (e) { e.setAttribute('cx', z.x); e.setAttribute('cy', z.y); e.style.opacity = o > 0 && o < 1 ? 1 : 0; });
       });
       textos.forEach(function (e, i) { var d = Math.abs(p - i), o = lim(pe ? (.46 - d) / .14 : (.56 - d) / .22); if (i === FIM && p >= i) o = 1; poe(e, 'opacity', o.toFixed(3)); poe(e, 'visibility', o ? '' : 'hidden'); });
-      liga();
     }
-    // a luz que corre nos fios redesenha a mesa inteira: só liga com a página parada e a mesa à vista
-    var quieto = 0; function liga() { auto.classList.remove('ligada'); clearTimeout(quieto); quieto = setTimeout(function () { if ((p > FIM - .12 || p < .1) && auto.getBoundingClientRect().bottom > alto * .6) auto.classList.add('ligada'); }, 260); }
+    // A mesa vive sozinha, sem depender da rolagem (dono, 01/01/2027: "parecem travadas na area inicial"): ao abrir, a automação se monta; depois, uma luz leva a mensagem de nó em nó, sem parar.
+    // Só transform e opacity, para não redesenhar a mesa. Com movimento reduzido, a mesa já nasce pronta e os nós só se acendem, um por vez.
+    function anda(linha, t) { var q = []; for (var i = 0; i <= 14; i++) { var z = linha.getPointAtLength(t * i / 14); q.push({ transform: 'translate(' + z.x.toFixed(1) + 'px,' + z.y.toFixed(1) + 'px)', opacity: i && i < 14 ? 1 : 0 }); } return q; }
+    function acende(i) { if (nos[i].halo && nos[i].halo.animate) nos[i].halo.animate([{ opacity: 0 }, { opacity: 1, offset: .25 }, { opacity: 0 }], { duration: 1100, easing: 'ease-out' }); }
+    function vive() {
+      var bola = document.createElement('i'), vista = true, volta = 0, n = 0; bola.className = 'auto-bola'; mesa.appendChild(bola);
+      nos.forEach(function (e) { e.halo = document.createElement('i'); e.halo.className = 'an-halo'; e.appendChild(e.halo); });
+      if ('IntersectionObserver' in window) new IntersectionObserver(function (i) { vista = i[0].isIntersecting; }).observe(auto);
+      if (chega < 1) { var ini = 0; requestAnimationFrame(function monta(a) { ini = ini || a; chega = Math.min(1, (a - ini) / 2600); if (p < .5) pinta(); if (chega < 1) requestAnimationFrame(monta); }); }
+      function segue(ms) { setTimeout(passa, ms); }
+      function passa() {
+        if (!vista || document.hidden || chega < 1 || rodando && p > .1) return segue(300);
+        var k = Math.round(p), todos = k === 0 || k === FIM, rota = !todos ? [k - 2] : volta % 3 === 2 ? [0, 1, 5] : [0, 1, 2, 3, 4], f;
+        if (n >= rota.length) { n = 0; volta++; return segue(todos ? 900 : 1300); }
+        if (!n) acende(todos ? 0 : k - 1); f = fios[rota[n++]]; if (!f || f.o < 1 || !bola.animate) return segue(700);
+        if (semMovimento) { acende(f.para); return segue(900); }
+        bola.animate(f.anda, { duration: 620, easing: 'cubic-bezier(.45,.05,.4,1)' }).onfinish = function () { acende(f.para); segue(240); };
+      }
+      segue(400);
+    }
     function passo() { p += (alvo - p) * (semMovimento ? 1 : .16); if (Math.abs(alvo - p) < .002) p = alvo; pinta(); if (p !== alvo) requestAnimationFrame(passo); else rodando = false; }
     function vai() {
       var y = window.scrollY, k = 0; while (k < FIM && y >= meio[k + 1]) k++;
-      if (auto.classList.contains('ligada')) liga();
       alvo = k === FIM ? FIM : k + Math.max(0, (y - meio[k]) / (meio[k + 1] - meio[k])); if (p < 0) { p = alvo; return pinta(); }
       if (p !== alvo && !rodando) { rodando = true; requestAnimationFrame(passo); }
     }
+    vive();
     window.addEventListener('scroll', vai, { passive: true }); window.addEventListener('resize', mede); window.addEventListener('load', mede); if (document.fonts && document.fonts.ready) document.fonts.ready.then(mede); mede();
   })();
 
@@ -423,7 +477,7 @@
       var tomada = function () { var m = document.querySelector('[data-tomada]'); return m ? m.dataset.tomada : 'geral'; };
       fio.postMessage({ id: id, faz: 'monta', tela: fora, o: {
         tipo: tipo, forca: window.cenaForca, w: el.clientWidth, h: el.clientHeight, dpr: window.devicePixelRatio || 1, ver: !document.hidden, y: window.scrollY, alt: document.documentElement.scrollHeight,
-        tomada: tomada(), monta: mt ? mt.andamento() : null, pecas: pecas, objeto: el.dataset.objeto, zoom: +el.dataset.zoom || 1, todos: tipo === 'objeto' && !!el.closest('.escolha')
+        tomada: tomada(), tom: (function (e) { return ['--noite', '--fundo-2'].map(function (n) { return e.getPropertyValue(n).trim(); }); })(getComputedStyle(document.documentElement)), monta: mt ? mt.andamento() : null, pecas: pecas, objeto: el.dataset.objeto, zoom: +el.dataset.zoom || 1, todos: tipo === 'objeto' && !!el.closest('.escolha')
       } }, [fora]);
       var c = cenas[id] = {
         el: el, fundo: fundo, monta: mt || null, site: mt && mt.site,

@@ -4,8 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Academia Exemplo · Simulação</title>
-<meta name="description" content="Site de exemplo (simulação) de uma academia: grade de aulas por dia, primeira visita, endereço e horário.">
+<title>Academia · Demonstração</title>
+<meta name="description" content="Demonstração de site de academia: grade de aulas por dia, primeira visita, endereço e horário.">
+<link rel="stylesheet" href="../comum/vida.css">
 <style>
 @font-face { font-family: "Big Shoulders Display"; font-weight: 800; src: url("fontes/big-shoulders-display-latin-800-normal.woff2") format("woff2"); font-display: swap; }
 @font-face { font-family: "Big Shoulders Display"; font-weight: 900; src: url("fontes/big-shoulders-display-latin-900-normal.woff2") format("woff2"); font-display: swap; }
@@ -30,6 +31,7 @@ footer { padding: 28px 0 100px; font-size: 14px; } footer p + p { margin-top: 8p
 body { background: var(--breu); color: #FFFFFF; font: 400 18px/1.5 "Sofia Sans", system-ui, sans-serif; }
 h1, h2, .marca { font-family: "Big Shoulders Display", Impact, sans-serif; font-weight: 900; text-transform: uppercase; line-height: .82; letter-spacing: -.01em; }
 .aviso { background: var(--luz); color: var(--breu); }
+:root { --v-fundo: #05080B; --v-texto: #FFFFFF; --v-acao: #CDE9FF; --v-acao-texto: #05080B; }
 .capa { position: relative; min-height: min(100vh - 37px, 860px); display: flex; flex-direction: column; overflow: hidden; }
 .capa figure { position: absolute; inset: 0; } .capa figure img { object-position: 60% 30%; } .capa figure::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, var(--breu) 4%, rgba(5, 8, 11, .62) 34%, rgba(5, 8, 11, 0) 62%); }
 .topo { position: relative; z-index: 1; display: flex; align-items: center; gap: 56px; padding: 24px 0; }
@@ -51,7 +53,13 @@ h2 { font-size: clamp(62px, 9.6vw, 136px); }
 .onde { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 40px; } .onde h2 { font-size: clamp(56px, 7vw, 96px); } .onde h3 { font-size: 20px; margin-bottom: 8px; } .onde td, .onde address { color: #D8E1E8; } address { font-style: normal; }
 footer { border-top: 1px solid var(--fio); color: var(--apoio); }
 .visita figure { position: relative; overflow: hidden; } .visita figure img { position: absolute; inset: 0; }
+.agora { padding: 0; background: var(--luz); color: var(--breu); } .agora .largura { display: grid; grid-template-columns: auto auto 1fr auto; align-items: center; gap: 6px 32px; padding: 22px 0; } .agora p { font-weight: 700; } .agora strong { font: 900 clamp(40px, 5vw, 64px)/.9 "Big Shoulders Display", sans-serif; text-transform: uppercase; } .agora span { font-size: 22px; } .agora .botao { background: var(--breu); color: #FFFFFF; } .agora .botao:hover { background: #1B2A35; }
+.treinos { padding: 0; display: grid; grid-template-columns: 1.25fr 1fr; } .treinos h2 { font-size: clamp(110px, 19vw, 280px); } .treinos figure { aspect-ratio: 4 / 3; } .treinos p { max-width: 24em; margin-top: 20px; font-size: 20px; color: #D8E1E8; }
+.t1-txt { position: relative; z-index: 1; align-self: end; margin-left: -12vw; padding: 0 max(20px, (100vw - 1120px) / 2) 5vw 0; } .t1-txt p { margin-left: 12vw; padding-left: 32px; } .t2-txt { position: relative; z-index: 1; align-self: center; margin-right: -9vw; padding-left: max(20px, (100vw - 1120px) / 2); } .t2-txt { order: 3; } .t2 { order: 4; aspect-ratio: auto !important; } .treinos { grid-auto-flow: dense; } .t1-txt h2, .t2-txt h2 { text-shadow: 0 2px 40px rgba(5, 8, 11, .5); }
+.onde-s { padding-bottom: clamp(56px, 7vw, 96px); } .vem { position: relative; min-height: min(86vh, 760px); display: flex; align-items: flex-end; } .vem figure { position: absolute; inset: 0; } .vem figure::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(5, 8, 11, .9), rgba(5, 8, 11, .1) 70%); } .vem .largura { position: relative; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 28px; } .vem h2 { font-size: clamp(64px, 11vw, 168px); }
 @media (max-width: 860px) {
+  .agora .largura { grid-template-columns: 1fr auto; padding: 20px 0; } .agora p { grid-column: 1 / 3; } .agora span { grid-column: 1; grid-row: 3; } .agora .botao { grid-column: 2; grid-row: 2 / 4; }
+  .treinos { display: block; } .treinos h2 { font-size: 40vw; } .treinos .t1-txt, .treinos .t2-txt { margin: -17vw 0 0; padding: 0 20px 64px; } .treinos .t1-txt p { margin-left: 0; padding: 0; } .t2-txt { display: block; } .treinos { display: flex; flex-direction: column; } .t2 { order: 3; aspect-ratio: 4 / 3 !important; } .t2-txt { order: 4; }
   .topo nav { display: none; } .capa { min-height: 690px; } .capa figure img { object-position: 66% 30%; } .capa figure::after { background: linear-gradient(0deg, var(--breu) 12%, rgba(5, 8, 11, .74) 44%, rgba(5, 8, 11, 0) 70%); } .capa h1 { font-size: 29vw; white-space: normal; } .capa-linha { display: grid; justify-items: start; }
   .dia li { grid-template-columns: 82px minmax(0, 1fr) auto; column-gap: 14px; } .dia li span { grid-column: 2; grid-row: 2; } .dia li a { grid-column: 3; grid-row: 1 / 3; } .dia b { font-size: 36px; }
   .visita-g, .onde { grid-template-columns: 1fr; } .visita figure { min-height: 0; height: 86vw; }
@@ -59,16 +67,17 @@ footer { border-top: 1px solid var(--fio); color: var(--apoio); }
 </style>
 </head>
 <body>
-<div class="aviso">Simulação: site de exemplo. Nome, endereço e telefone não são reais.</div>
+<div class="aviso">Demonstração. Endereço e telefone são ilustrativos.</div>
 <main id="inicio">
 <div class="capa">
   <figure><img src="fotos/salao.jpg" alt="Salão de musculação escuro, com aparelhos dos dois lados e uma faixa de luz no teto"></figure>
-  <header class="largura topo"><a class="marca" href="#inicio">Academia Exemplo</a><nav aria-label="Seções"><a href="#aulas">Aulas</a><a href="#visita">Primeira visita</a><a href="#onde">Endereço</a></nav></header>
+  <header class="largura topo"><a class="marca" href="#inicio"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M1 9h3v6H1zM5 5h4v14H5zM15 5h4v14h-4zM20 9h3v6h-3zM9 10.500h6v3H9z"/></svg>Academia</a><nav aria-label="Seções"><a href="#aulas">Aulas</a><a href="#treinos">Treinos</a><a href="#visita">Primeira visita</a><a href="#onde">Endereço</a></nav></header>
   <div class="largura capa-in">
     <div class="capa-linha"><p>Musculação e aulas em grupo, da primeira semana ao treino pesado. Escolha a aula e marque uma visita.</p><a class="botao" data-zap href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Vi%20o%20site%20da%20academia%20e%20quero%20marcar%20uma%20visita."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.700-5.100A8.500 8.500 0 1 1 21 11.500Z"/></svg> Marcar visita</a></div>
     <h1>Começa hoje</h1>
   </div>
 </div>
+<section class="agora" aria-live="polite"><div class="largura"><p>Próxima aula</p><strong id="prox">Segunda, 6h</strong><span id="prox-n">Funcional</span><a class="botao" id="prox-l" data-zap href="#aulas">Quero ir nesta</a></div></section>
 <section id="aulas" class="largura">
   <h2>Que dia você vem?</h2>
   <div class="dias" role="tablist" aria-label="Dia da semana">
@@ -86,21 +95,28 @@ footer { border-top: 1px solid var(--fio); color: var(--apoio); }
   <div class="dia" id="g4" role="tabpanel" aria-labelledby="ga4" hidden><ul><li><b>6h</b><strong>Funcional</strong><span>45 min, todos os níveis</span><a data-zap href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Vi%20no%20site%20a%20aula%20de%20funcional%2C%20na%20sexta%2C%20%C3%A0s%206h.%20Quero%20participar.">Quero ir</a></li><li><b>18h</b><strong>Dança</strong><span>50 min, sem saber dançar</span><a data-zap href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Vi%20no%20site%20a%20aula%20de%20dan%C3%A7a%2C%20na%20sexta%2C%20%C3%A0s%2018h.%20Quero%20participar.">Quero ir</a></li><li><b>19h</b><strong>Luta</strong><span>60 min, com aparador</span><a data-zap href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Vi%20no%20site%20a%20aula%20de%20luta%2C%20na%20sexta%2C%20%C3%A0s%2019h.%20Quero%20participar.">Quero ir</a></li></ul></div>
   <div class="dia" id="g5" role="tabpanel" aria-labelledby="ga5" hidden><ul><li><b>9h</b><strong>Aulão</strong><span>60 min, traga alguém</span><a data-zap href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Vi%20no%20site%20o%20aul%C3%A3o%20de%20s%C3%A1bado%2C%20%C3%A0s%209h.%20Quero%20participar.">Quero ir</a></li><li><b>10h30</b><strong>Alongamento</strong><span>30 min, para soltar o corpo</span><a data-zap href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Vi%20no%20site%20a%20aula%20de%20alongamento%2C%20no%20s%C3%A1bado%2C%20%C3%A0s%2010h30.%20Quero%20participar.">Quero ir</a></li></ul></div>
 </section>
+<section id="treinos" class="treinos">
+  <figure class="v-foto t1"><img src="fotos/barra.jpg" alt="Homem fazendo rosca com barra em um salão escuro" loading="lazy"></figure>
+  <div class="t1-txt"><h2>Ferro</h2><p>Aparelhos, barras e pesos livres, com professor no salão o dia inteiro.</p></div>
+  <div class="t2-txt"><h2>Luva</h2><p>Aula de luta com aparador, do primeiro golpe ao treino puxado. Luvas da casa para quem está começando.</p></div>
+  <figure class="v-foto t2"><img src="fotos/luta.jpg" alt="Dois alunos treinando socos com luva e aparador" loading="lazy"></figure>
+</section>
 <section id="visita" class="visita"><div class="visita-g">
-  <figure><img src="fotos/pesos.jpg" alt="Fileira de halteres pretos em luz baixa" loading="lazy"></figure>
-  <div class="txt"><h2>Primeira visita</h2><ol>
+  <figure class="v-foto"><img src="fotos/pesos.jpg" alt="Fileira de halteres pretos em luz baixa" loading="lazy"></figure>
+  <div class="txt"><h2>Primeira visita</h2><ol class="v-vem">
     <li><b>Conversa</b><span>Seu objetivo, sua rotina e o que você já treinou.</span></li>
     <li><b>Avaliação</b><span>O professor vê como você se move e pergunta sobre dores e lesões.</span></li>
     <li><b>Primeiro treino</b><span>Você aprende cada exercício com alguém do lado.</span></li>
   </ol></div>
 </div></section>
-<section id="onde" class="largura onde">
+<section id="onde" class="onde-s"><div class="largura onde">
   <h2>Portas abertas</h2>
-  <div><h3>Endereço</h3><address>Avenida de Exemplo, 800<br>Centro · Cidade Exemplo</address></div>
+  <div><h3>Endereço</h3><address>Avenida do seu negócio, 800<br>Centro · Sua cidade</address></div>
   <div><h3>Horário</h3><table class="horas"><tr><td>Segunda a sexta</td><td>5h30 às 23h</td></tr><tr><td>Sábado</td><td>8h às 16h</td></tr><tr><td>Domingo</td><td>8h às 12h</td></tr></table></div>
-</section>
+</div></section>
+<section class="vem"><figure class="v-foto"><img src="fotos/banco.jpg" alt="Banco de treino em um salão vazio" loading="lazy"></figure><div class="largura"><h2>Tem um lugar<br>te esperando</h2><a class="botao" data-zap href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Vi%20o%20site%20da%20academia%20e%20quero%20marcar%20uma%20visita.">Marcar visita</a></div></section>
 </main>
-<footer><div class="largura"><p>Responsável técnico: Nome do Profissional, CREF 000000-G/UF (exemplo).</p><p><strong>Simulação.</strong> Site de exemplo feito por Gabriel Beitum. A academia, o profissional, o registro, o endereço e o número de WhatsApp não existem.</p><p>Fotos: Salman Sidheek e Eduardo Cano Photo Co..</p></div></footer>
+<footer><div class="largura"><p>Responsável técnico: Nome do Profissional, CREF 000000-G/UF.</p><p><strong>Demonstração.</strong> Site criado por Gabriel Beitum. A academia, o profissional, o registro, o endereço e o número de WhatsApp não existem.</p><p>Fotos: Salman Sidheek e Eduardo Cano Photo Co. (Unsplash) e Burst.</p></div></footer>
 <a class="botao flutuante" data-zap href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Vi%20o%20site%20da%20academia%20e%20quero%20marcar%20uma%20visita."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.700-5.100A8.500 8.500 0 1 1 21 11.500Z"/></svg> Marcar visita</a>
 <script>
 // Abas: clique ou setas do teclado.
@@ -114,7 +130,14 @@ footer { border-top: 1px solid var(--fio); color: var(--apoio); }
     a.addEventListener('click', function () { abre(i); });
     a.addEventListener('keydown', function (e) { var d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (d) { e.preventDefault(); abre((i + d + abas.length) % abas.length, true); } });
   });
-  abre(0);
+  // Abre no dia de hoje e mostra a próxima aula da grade (domingo não tem aula: vai para segunda).
+  var nomes = ['Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado'], agora = new Date(), hoje = (agora.getDay() + 6) % 7, min = agora.getHours() * 60 + agora.getMinutes();
+  abre(hoje === 6 ? 0 : hoje);
+  for (var n = 0; n < 8; n++) {
+    var dia = (hoje + n) % 7; if (dia === 6) continue;
+    var li = [].filter.call(document.querySelectorAll('#g' + dia + ' li'), function (l) { var h = l.querySelector('b').textContent.split('h'); return n > 0 || h[0] * 60 + (+h[1] || 0) > min; })[0];
+    if (li) { document.getElementById('prox').textContent = (n === 0 ? 'Hoje' : n === 1 ? 'Amanhã' : nomes[dia]) + ', ' + li.querySelector('b').textContent; document.getElementById('prox-n').textContent = li.querySelector('strong').textContent + ', ' + li.querySelector('span').textContent; document.getElementById('prox-l').href = li.querySelector('a').href; break; }
+  }
 })();
 // O botão flutuante só aparece depois que o botão da capa sai da tela.
 (function () {
@@ -123,5 +146,6 @@ footer { border-top: 1px solid var(--fio); color: var(--apoio); }
   new IntersectionObserver(function (e) { f.classList.toggle('visivel', !e[0].isIntersecting && e[0].boundingClientRect.top < 0); }).observe(capa);
 })();
 </script>
+<script src="../comum/vida.js" defer></script>
 </body>
 </html>

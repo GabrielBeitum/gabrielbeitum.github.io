@@ -4,15 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Assessor de Investimento Exemplo · Simulação</title>
-<meta name="description" content="Site de exemplo (simulação) de um escritório de assessoria de investimentos: plano de metas, como funciona a primeira reunião, avisos e contato.">
+<title>Assessor de Investimento · Demonstração</title>
+<meta name="description" content="Demonstração de site de assessor de investimento: a mesma meta em dois prazos, como funciona a primeira reunião, avisos e contato.">
+<link rel="stylesheet" href="../comum/vida.css">
 <style>
 @font-face { font-family: "Schibsted Grotesk"; font-weight: 400; src: url("fontes/schibsted-grotesk-latin-400-normal.woff2") format("woff2"); font-display: swap; }
 @font-face { font-family: "Schibsted Grotesk"; font-weight: 600; src: url("fontes/schibsted-grotesk-latin-600-normal.woff2") format("woff2"); font-display: swap; }
 @font-face { font-family: "Schibsted Grotesk"; font-weight: 700; src: url("fontes/schibsted-grotesk-latin-700-normal.woff2") format("woff2"); font-display: swap; }
-:root { --parede: #EDEDEA; --papel: #FFFFFF; --tinta: #14231F; --apoio: #51605B; --linha: #CDD4D0; --mata: #12352D; --folha: #A9D9BF; }
+:root { --v-fundo: #12352D; --v-texto: #FFFFFF; --v-acao: #A9D9BF; --v-acao-texto: #12352D; --parede: #EDEDEA; --papel: #FFFFFF; --tinta: #14231F; --apoio: #51605B; --linha: #CDD4D0; --mata: #12352D; --folha: #A9D9BF; }
 * { box-sizing: border-box; margin: 0; }
-html { scroll-behavior: smooth; scroll-padding-top: 60px; }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }
 img { display: block; width: 100%; height: 100%; object-fit: cover; }
 figure { overflow: hidden; }
 a { color: inherit; }
@@ -53,14 +54,31 @@ footer { color: var(--apoio); }
   .topo nav { display: none; } .marcas { display: grid; } .par { padding-left: 0; border: 0; } .meta .largura, .dois, .fim .largura { grid-template-columns: 1fr; }
   .capa { min-height: 0; } .capa figure { position: relative; width: 100%; height: 74vw; order: 3; } .capa figure::after { background: linear-gradient(180deg, var(--parede), rgba(237, 237, 234, 0) 24%); } .capa-in { margin: 26px auto 8px; } .capa .lead { margin: 18px 0 24px; }
 }
+.capa h1 { text-wrap: wrap; }
+.topo .marcas { align-items: center; } .topo .marcas.marca { display: flex; gap: 6px 18px; } .v-barra .marcas.marca { display: grid; gap: 3px; flex: none; } .v-barra .marca { font-size: 17px; } .v-barra .par { padding: 0; border: 0; } .v-barra nav { white-space: nowrap; } .v-barra .botao { font-size: 16px; } .v-barra nav { gap: 22px; }
+.meta .largura { display: block; } .meta-t { display: grid; grid-template-columns: 1.2fr 1fr; gap: 24px clamp(32px, 7vw, 104px); align-items: end; } .meta h2 { font-size: clamp(44px, 7vw, 100px); } .meta-t label { margin: 0; } .meta-t output { font-size: 34px; }
+.lados { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(14px, 3vw, 40px); margin-top: clamp(40px, 5vw, 68px); } .valor { font-size: clamp(34px, 7.4vw, 104px); white-space: nowrap; } .lado-b .valor { color: #F3E3CC; } .meta .valor + p { margin: 10px 0 0; } .por span { color: #FFFFFF; font-weight: 600; }
+.escada { display: flex; align-items: flex-end; height: clamp(230px, 34vw, 440px); margin-bottom: 52px; cursor: pointer; } .escada i { position: relative; flex: var(--f) 1 0; min-width: 0; height: calc(var(--n) * 100%); background: #2C6A57; box-shadow: inset 0 calc(var(--f) * 5px) 0 var(--folha), inset 1px 0 0 rgba(18, 53, 45, .55); transition: flex-grow .55s cubic-bezier(.2, .8, .2, 1), height .55s cubic-bezier(.2, .8, .2, 1), background-color .2s; } .lado-b .escada i { background: #6F6A58; box-shadow: inset 0 calc(var(--f) * 5px) 0 #F3E3CC, inset 1px 0 0 rgba(18, 53, 45, .55); } .escada i.este { background: var(--folha); } .lado-b .escada i.este { background: #F3E3CC; }
+.escada b { position: absolute; top: calc(100% + 10px); left: 50%; transform: translateX(-50%); font-style: normal; font-weight: 600; font-size: 16px; line-height: 1; color: #DCE8E2; }
+.lado label { font-weight: 600; margin-bottom: 12px; } .lado-b input { accent-color: #F3E3CC; } .lado button { min-height: 48px; padding: 10px 20px; border: 1.5px solid #7FA797; border-radius: 4px; background: none; color: #FFFFFF; font: 600 16px/1.2 "Schibsted Grotesk", sans-serif; cursor: pointer; transition: background-color .15s, color .15s; } .lado button:hover { border-color: #FFFFFF; } .lado-a button[aria-pressed="true"] { background: var(--folha); border-color: var(--folha); color: var(--mata); } .lado-b button[aria-pressed="true"] { background: #F3E3CC; border-color: #F3E3CC; color: var(--mata); } .meta input:focus-visible { outline: 3px solid #FFFFFF; outline-offset: 2px; }
+.meta-p { display: grid; grid-template-columns: 1fr auto; gap: 6px 40px; align-items: center; margin-top: 44px; padding-top: 30px; border-top: 1px solid #2F5A4E; } .meta-p p { font-size: 20px; min-height: 1.6em; } .meta-p .sem { grid-row: 2; font-size: 17px; color: #C4D6CE; } .meta-p .botao { grid-column: 2; grid-row: 1 / 3; }
+.ordem { position: relative; display: flex; align-items: flex-end; min-height: min(104vh, 900px); padding: 0 0 clamp(40px, 6vw, 84px); background: #08130F; color: #FFFFFF; } .ordem figure { position: absolute; inset: 0; } .ordem figure::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(8, 24, 19, .95) 8%, rgba(8, 24, 19, .5) 55%, rgba(8, 24, 19, .1)); } .ordem h2 { position: relative; font-size: clamp(42px, 7.800vw, 112px); line-height: 1; } .ordem span { display: block; } .ordem span:nth-child(2) { margin-left: 1.1em; } .ordem span:nth-child(3) { margin-left: 2.2em; color: var(--folha); }
+.reuniao-g { display: grid; grid-template-columns: 1fr 1fr; padding: 0; background: var(--parede); } .reuniao-g figure { position: relative; height: auto; min-height: 620px; } .reuniao-g img { position: absolute; inset: 0; object-position: 70% 50%; } .reuniao-t { padding: clamp(56px, 8vw, 120px) max(20px, (100vw - 1120px) / 2) clamp(56px, 8vw, 120px) clamp(20px, 5vw, 72px); } .reuniao-t h2 { margin-bottom: 36px; } .reuniao li { display: block; border-color: #C5C9C4; } .reuniao li::before { content: none; }
+.fim { background: none; padding-bottom: 40px; } .fim h2 { font-size: clamp(38px, 4.4vw, 56px); } .fecho { margin-top: 20px; padding: clamp(190px, 27vw, 400px) 0 clamp(56px, 7vw, 92px); background: var(--folha); color: var(--mata); clip-path: polygon(0 80%, 0 64%, 16.600% 64%, 16.600% 51%, 33.300% 51%, 33.300% 38%, 50% 38%, 50% 25%, 66.600% 25%, 66.600% 12%, 83.300% 12%, 83.300% 0, 100% 0, 100% 100%, 0 100%); } .fecho .largura { text-align: right; } .fecho h2 { margin: 0 0 32px auto; max-width: 8ch; font-size: clamp(48px, 8.4vw, 124px); } footer { background: var(--folha); color: var(--mata); }
+@media (max-width: 860px) {
+  .meta-t, .meta-p, .reuniao-g { grid-template-columns: 1fr; } .meta-p .botao { grid-column: 1; grid-row: 3; margin-top: 20px; } .por { font-size: 16px; } .escada { height: 260px; } .escada b { font-size: 14px; } .lado button { width: 100%; padding-inline: 8px; }
+  .ordem { min-height: 720px; } .ordem figure img { object-position: 34% 50%; } .ordem h2 { font-size: 12vw; } .ordem span + span { margin-top: .35em; } .ordem span:nth-child(2) { margin-left: .5em; } .ordem span:nth-child(3) { margin-left: 1em; } .reuniao-g figure { min-height: 0; height: 84vw; } .fecho h2 { font-size: 15.500vw; } .fecho { padding-top: 300px; }
+}
+@media (min-width: 861px) and (max-width: 1000px) { .v-barra nav { display: none; } .v-barra .v-menu-b { display: block; margin-left: 0; } .v-barra .botao { margin-left: auto; } }
 </style>
+<noscript><style>[role="tabpanel"][hidden] { display: block !important; }</style></noscript>
 </head>
 <body>
-<div class="aviso">Simulação: site de exemplo. Nome, endereço e telefone não são reais.</div>
+<div class="aviso">Demonstração. Endereço e telefone são ilustrativos.</div>
 <main id="inicio">
 <div class="capa">
   <figure><img src="fotos/escada.jpg" alt="Escada clara de concreto entre paredes brancas, com um vaso no alto"></figure>
-  <header class="largura topo"><p class="marcas"><a class="marca" href="#inicio">Exemplo Assessor de Investimento</a><span class="marca par">Corretora Exemplo</span></p><nav aria-label="Seções"><a href="#meta">Sua meta</a><a href="#momento">Seu momento</a><a href="#reuniao">Primeira reunião</a><a href="#contato">Contato</a></nav></header>
+  <header class="largura topo"><p class="marcas marca"><a class="marca" href="#inicio"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 21v-5h5v-5h5V6h5V2h5v19Z"/></svg>Assessor de Investimento</a><span class="marca par">Nome da Corretora</span></p><nav aria-label="Seções"><a href="#meta">Sua meta</a><a href="#momento">Seu momento</a><a href="#reuniao">Primeira reunião</a><a href="#contato">Contato</a></nav></header>
   <div class="largura capa-in">
     <h1>Um plano, degrau por degrau.</h1>
     <p class="lead">A conversa começa pelo que você quer fazer com o dinheiro e em quanto tempo. O investimento vem depois.</p>
@@ -68,11 +86,17 @@ footer { color: var(--apoio); }
   </div>
 </div>
 <section id="meta" class="meta"><div class="largura">
-  <div><h2>Qual é o tamanho do degrau?</h2><p>Escolha um valor e um prazo. A conta é só divisão, sem contar rendimento.</p>
-    <label><span>Quero juntar <output id="ov">R$ 60.000</output></span><input id="v" type="range" min="5000" max="500000" step="5000" value="60000"></label>
-    <label><span>Em <output id="op">5 anos</output></span><input id="p" type="range" min="6" max="240" step="6" value="60"></label></div>
-  <div><p class="valor" id="mes" aria-live="polite">R$ 1.000</p><p>por mês, sem contar rendimento</p><a class="botao" id="envia" data-zap href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Quero%20juntar%20R%24%2060.000%20em%205%20anos%20e%20gostaria%20de%20marcar%20uma%20primeira%20reuni%C3%A3o."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.700-5.100A8.500 8.500 0 1 1 21 11.500Z"/></svg> Conversar sobre esta meta</a></div>
-  <div class="degraus" aria-hidden="true"><div><i style="--n:1"></i><i style="--n:2"></i><i style="--n:3"></i><i style="--n:4"></i><i style="--n:5"></i><i style="--n:6"></i><i style="--n:7"></i><i style="--n:8"></i><i style="--n:9"></i><i style="--n:10"></i></div><p id="passo"></p></div>
+  <div class="meta-t"><h2>Qual é o tamanho do degrau?</h2>
+    <label><span>Quero juntar <output id="ov">R$ 60.000</output></span><input id="v" type="range" min="5000" max="500000" step="5000" value="60000"></label></div>
+  <div class="lados"><div class="lado lado-a"><p class="valor" id="mesa">R$ 1.000</p><p class="por">por mês, em <span id="ta">5 anos</span></p>
+      <div class="escada" id="ea" aria-hidden="true"><i style="--n:0.2000;--f:1"><b>1</b></i><i style="--n:0.4000;--f:1"><b>2</b></i><i style="--n:0.6000;--f:1"><b>3</b></i><i style="--n:0.8000;--f:1"><b>4</b></i><i style="--n:1.0000;--f:1"><b>5</b></i><i style="--n:1.0000;--f:0"><b></b></i><i style="--n:1.0000;--f:0"><b></b></i><i style="--n:1.0000;--f:0"><b></b></i><i style="--n:1.0000;--f:0"><b></b></i><i style="--n:1.0000;--f:0"><b></b></i><i style="--n:1.0000;--f:0"><b></b></i><i style="--n:1.0000;--f:0"><b></b></i><i style="--n:1.0000;--f:0"><b></b></i><i style="--n:1.0000;--f:0"><b></b></i><i style="--n:1.0000;--f:0"><b></b></i><i style="--n:1.0000;--f:0"><b></b></i><i style="--n:1.0000;--f:0"><b></b></i><i style="--n:1.0000;--f:0"><b></b></i><i style="--n:1.0000;--f:0"><b></b></i><i style="--n:1.0000;--f:0"><b></b></i></div>
+      <label>Prazo<input id="pa" type="range" min="1" max="20" step="1" value="5" aria-valuetext="5 anos"></label>
+      <button type="button" id="qa" aria-pressed="false">Prefiro este</button></div>
+    <div class="lado lado-b"><p class="valor" id="mesb">R$ 500</p><p class="por">por mês, em <span id="tb">10 anos</span></p>
+      <div class="escada" id="eb" aria-hidden="true"><i style="--n:0.1000;--f:1"><b>1</b></i><i style="--n:0.2000;--f:1"><b>2</b></i><i style="--n:0.3000;--f:1"><b>3</b></i><i style="--n:0.4000;--f:1"><b>4</b></i><i style="--n:0.5000;--f:1"><b>5</b></i><i style="--n:0.6000;--f:1"><b>6</b></i><i style="--n:0.7000;--f:1"><b>7</b></i><i style="--n:0.8000;--f:1"><b>8</b></i><i style="--n:0.9000;--f:1"><b>9</b></i><i style="--n:1.0000;--f:1"><b>10</b></i><i style="--n:1.0000;--f:0"><b></b></i><i style="--n:1.0000;--f:0"><b></b></i><i style="--n:1.0000;--f:0"><b></b></i><i style="--n:1.0000;--f:0"><b></b></i><i style="--n:1.0000;--f:0"><b></b></i><i style="--n:1.0000;--f:0"><b></b></i><i style="--n:1.0000;--f:0"><b></b></i><i style="--n:1.0000;--f:0"><b></b></i><i style="--n:1.0000;--f:0"><b></b></i><i style="--n:1.0000;--f:0"><b></b></i></div>
+      <label>Prazo<input id="pb" type="range" min="1" max="20" step="1" value="10" aria-valuetext="10 anos"></label>
+      <button type="button" id="qb" aria-pressed="false">Prefiro este</button></div></div>
+  <div class="meta-p"><p id="passo">A mesma meta em dois prazos. Cada degrau é um ano guardando.</p><p class="sem">É só o valor dividido pelos meses, sem contar rendimento.</p><a class="botao" id="envia" data-zap href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Quero%20juntar%20R%24%2060.000%20e%20estou%20entre%20dois%20prazos%3A%205%20anos%20(R%24%201.000%20por%20m%C3%AAs)%20ou%2010%20anos%20(R%24%20500%20por%20m%C3%AAs)%2C%20sem%20contar%20rendimento.%20Gostaria%20de%20marcar%20uma%20primeira%20reuni%C3%A3o."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.700-5.100A8.500 8.500 0 1 1 21 11.500Z"/></svg> Conversar sobre esta meta</a></div>
 </div></section>
 <section id="momento" class="largura dois"><h2>Qual é o seu momento?</h2><div>
   <details open><summary>Vou começar agora</summary><p>Primeiro vem a reserva para imprevistos e a organização das contas. Investimento entra depois disso.</p></details>
@@ -80,44 +104,59 @@ footer { color: var(--apoio); }
   <details><summary>Penso na aposentadoria</summary><p>Quanto tempo falta, quanto dá para guardar e o que você espera gastar por mês lá na frente.</p></details>
   <details><summary>Cuido do caixa de uma empresa</summary><p>Separar o dinheiro do dia a dia do que pode esperar, respeitando as datas de pagamento.</p></details>
 </div></section>
-<figure class="sala"><img src="fotos/sala.jpg" alt="Sala de reunião vazia com mesa comprida e janelas grandes" loading="lazy"></figure>
-<section id="reuniao" class="largura dois reuniao"><h2>A primeira reunião</h2><ol>
-  <li><div><b>Você conta</b><span>Seus planos, sua renda, suas dívidas e o que já tentou.</span></div></li>
-  <li><div><b>O perfil</b><span>Um questionário mostra quanto risco combina com você.</span></div></li>
-  <li><div><b>As opções</b><span>Você vê caminhos, custos e riscos por escrito, e decide sem pressa.</span></div></li>
-</ol></section>
-<section id="contato" class="fim"><div class="largura"><h2>Marque uma conversa</h2>
-  <div><h3>Endereço</h3><address>Avenida de Exemplo, 1000, sala 91<br>Centro · Cidade Exemplo</address></div>
+<section class="ordem"><figure class="v-foto"><img src="fotos/predios.jpg" alt="Prédios altos vistos de baixo para cima, com o céu claro no meio" loading="lazy"></figure><h2 class="largura"><span>Primeiro o plano.</span> <span>Depois o risco.</span> <span>Só então o investimento.</span></h2></section>
+<section id="reuniao" class="reuniao-g reuniao"><figure class="v-foto"><img src="fotos/sala.jpg" alt="Sala de reunião vazia com mesa comprida e janelas grandes" loading="lazy"></figure><div class="reuniao-t"><h2>A primeira reunião</h2><ol class="v-vem">
+  <li><b>Você conta</b><span>Seus planos, sua renda, suas dívidas e o que já tentou.</span></li>
+  <li><b>O perfil</b><span>Um questionário mostra quanto risco combina com você.</span></li>
+  <li><b>As opções</b><span>Você vê caminhos, custos e riscos por escrito, e decide sem pressa.</span></li>
+</ol></div></section>
+<section id="contato" class="fim"><div class="largura"><h2>O escritório</h2>
+  <div><h3>Endereço</h3><address>Rua do seu negócio, 1000, sala 91<br>Centro · Sua cidade</address></div>
   <div><h3>Horário</h3><p>Segunda a sexta, das 9h às 18h.<br>No escritório ou por vídeo.</p></div>
 </div></section>
+<section class="fecho"><div class="largura"><h2>Suba o primeiro degrau.</h2><a class="botao" data-zap href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Vi%20o%20site%20e%20gostaria%20de%20marcar%20uma%20primeira%20reuni%C3%A3o.">Marcar uma conversa</a></div></section>
 </main>
 <footer><div class="largura">
-<p>Exemplo Assessor de Investimento (contratada) atua em nome da Corretora Exemplo (instituição contratante). Ouvidoria da Corretora Exemplo: telefone e e-mail da corretora entram aqui. A lista dos assessores do escritório também fica nesta página.</p><p>Todo investimento tem risco. Este site não promete rendimento nem indica produtos.</p>
-<p><strong>Simulação.</strong> Site de exemplo feito por Gabriel Beitum. O escritório, os registros, o endereço e o número de WhatsApp não existem.</p><p>Fotos: Alesia Kazantceva e Benjamin Child.</p></div></footer>
+<p>O escritório Assessor de Investimento (contratado) atua em nome de Nome da Corretora (instituição contratante). Ouvidoria da corretora: telefone e e-mail da corretora entram aqui. A lista dos assessores do escritório também fica nesta página.</p><p>Todo investimento tem risco. Este site não promete rendimento nem indica produtos.</p>
+<p><strong>Demonstração.</strong> Site criado por Gabriel Beitum. O escritório, a corretora, os registros, o endereço e o número de WhatsApp não existem.</p><p>Fotos: Alesia Kazantceva e Benjamin Child (Unsplash) e Burst.</p></div></footer>
 <a class="botao flutuante" data-zap href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Vi%20o%20site%20e%20gostaria%20de%20marcar%20uma%20primeira%20reuni%C3%A3o."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.700-5.100A8.500 8.500 0 1 1 21 11.500Z"/></svg> Conversar</a>
 <script>
-// Meta dividida pelo prazo, sem rendimento.
+// A mesma meta em dois prazos: valor dividido pelos meses, sem rendimento. Cada degrau é um ano; em prazo de até 3 anos, um trimestre.
 (function () {
-  var $ = function (i) { return document.getElementById(i); };
-  var degraus = [].slice.call(document.querySelectorAll('.degraus i')), qual = 9;
+  var $ = function (i) { return document.getElementById(i); }, escolha = '';
+  var reais = function (x) { return 'R$ ' + Math.ceil(x).toLocaleString('pt-BR'); }, anos = function (a) { return a + (a > 1 ? ' anos' : ' ano'); };
   function conta() {
-    var v = +$('v').value, m = +$('p').value, a = Math.floor(m / 12), r = m % 12, reais = function (x) { return 'R$ ' + Math.ceil(x).toLocaleString('pt-BR'); };
-    var tempo = function (m) { var a = Math.floor(m / 12), r = Math.round(m % 12); return [a ? a + (a > 1 ? ' anos' : ' ano') : '', r ? r + (r > 1 ? ' meses' : ' mês') : ''].filter(Boolean).join(' e '); };
-    degraus.forEach(function (d, i) { d.className = i === qual ? 'este' : i < qual ? 'ate' : ''; });
-    var parte = Math.max(1, Math.round(m * (qual + 1) / 10)); $('passo').textContent = (qual === 9 ? 'No fim, em ' : 'Depois de ') + tempo(parte) + ': ' + (qual === 9 ? reais(v) : reais(v / m * parte)) + ' guardados.';
-    var prazo = [a ? a + (a > 1 ? ' anos' : ' ano') : '', r ? r + ' meses' : ''].filter(Boolean).join(' e ');
-    $('ov').textContent = reais(v); $('op').textContent = prazo; $('mes').textContent = reais(v / m); $('p').setAttribute('aria-valuetext', prazo); $('v').setAttribute('aria-valuetext', reais(v));
-    $('envia').href = 'https://wa.me/5500000000000?text=' + encodeURIComponent('Olá! Quero juntar ' + reais(v) + ' em ' + prazo + ' e gostaria de marcar uma primeira reunião.');
+    var v = +$('v').value, r = {}; $('ov').textContent = reais(v); $('v').setAttribute('aria-valuetext', reais(v));
+    ['a', 'b'].forEach(function (k) {
+      var a = +$('p' + k).value, tri = a < 4, n = tri ? a * 4 : a, mes = reais(v / (a * 12));
+      $('mes' + k).textContent = mes; $('t' + k).textContent = anos(a); $('p' + k).setAttribute('aria-valuetext', anos(a) + ', ' + mes + ' por mês'); r[k] = anos(a) + ' (' + mes + ' por mês)';
+      [].forEach.call($('e' + k).children, function (d, i) {
+        var j = i + 1, ano = tri ? (j % 4 ? 0 : j / 4) : j, mostra = j <= n && ano && (a <= 6 || ano === a || ano === 1 || (ano % 5 === 0 && a - ano > 1));
+        d.style.setProperty('--f', j <= n ? 1 : 0); d.style.setProperty('--n', Math.min(j / n, 1)); d.firstChild.textContent = mostra ? ano : ''; d.dataset.m = tri ? j * 3 : j * 12;
+      });
+    });
+    $('passo').textContent = 'A mesma meta em dois prazos. Cada degrau é ' + (+$('pa').value < 4 || +$('pb').value < 4 ? 'um ano guardando; nos prazos de até 3 anos, um trimestre.' : 'um ano guardando.');
+    document.querySelectorAll('.escada .este').forEach(function (x) { x.classList.remove('este'); });
+    var m = 'Olá! Quero juntar ' + reais(v) + (escolha ? ' em ' + r[escolha] : r.a === r.b ? ' em ' + r.a : ' e estou entre dois prazos: ' + r.a + ' ou ' + r.b) + ', sem contar rendimento. Gostaria de marcar uma primeira reunião.';
+    $('envia').href = 'https://wa.me/5500000000000?text=' + encodeURIComponent(m);
   }
-  $('v').addEventListener('input', conta); $('p').addEventListener('input', conta); conta();
-  degraus.forEach(function (d, i) { d.addEventListener('pointerenter', function () { qual = i; conta(); }); d.addEventListener('click', function () { qual = i; conta(); }); });
+  ['a', 'b'].forEach(function (k) {
+    $('p' + k).addEventListener('input', conta);
+    $('q' + k).addEventListener('click', function () { escolha = escolha === k ? '' : k; ['a', 'b'].forEach(function (o) { $('q' + o).setAttribute('aria-pressed', o === escolha); }); conta(); });
+    // Passar o dedo ou o mouse num degrau diz quanto já estaria guardado ali.
+    var ve = function (e) { var d = e.target.closest('.escada i'); if (!d) return; document.querySelectorAll('.escada .este').forEach(function (x) { x.classList.remove('este'); }); d.classList.add('este'); var a = +$('p' + k).value, q = +d.dataset.m; $('passo').textContent = 'Plano de ' + anos(a) + ', depois de ' + (q % 12 ? q + ' meses' : anos(q / 12)) + ': ' + reais(+$('v').value * q / (a * 12)) + ' guardados.'; };
+    $('e' + k).addEventListener('pointerover', ve); $('e' + k).addEventListener('click', ve);
+  });
+  $('v').addEventListener('input', conta); conta();
 })();
-// O botão flutuante só aparece depois que o botão da capa sai da tela.
+// O botão flutuante só aparece quando nenhum outro botão nem a área de escolha está na tela.
 (function () {
-  var capa = document.querySelector('.capa .botao'), f = document.querySelector('.flutuante');
+  var f = document.querySelector('.flutuante'), capa = document.querySelector('.capa .botao'), vistos = new Set(), passou = false;
   if (!('IntersectionObserver' in window)) { f.classList.add('visivel'); return; }
-  new IntersectionObserver(function (e) { f.classList.toggle('visivel', !e[0].isIntersecting && e[0].boundingClientRect.top < 0); }).observe(capa);
+  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { vistos[e.isIntersecting ? 'add' : 'delete'](e.target); if (e.target === capa) passou = e.boundingClientRect.top < 0; }); f.classList.toggle('visivel', passou && !vistos.size); });
+  document.querySelectorAll('main .botao, .meta, .monta').forEach(function (b) { io.observe(b); });
 })();
 </script>
+<script src="../comum/vida.js" defer></script>
 </body>
 </html>

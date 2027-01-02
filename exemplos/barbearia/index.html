@@ -4,8 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Barbearia Exemplo · Simulação</title>
-<meta name="description" content="Site de exemplo (simulação) de uma barbearia: serviços, fotos, endereço, horário e agendamento pelo WhatsApp.">
+<title>Barbearia · Demonstração</title>
+<meta name="description" content="Demonstração de site de barbearia: pedido de horário em três toques, fotos, endereço e horário.">
+<link rel="stylesheet" href="../comum/vida.css">
 <style>
 @font-face { font-family: "Bebas Neue"; src: url("fontes/BebasNeue-400.ttf"); font-display: swap; }
 @font-face { font-family: "Barlow"; font-weight: 400; src: url("fontes/Barlow-400.ttf"); font-display: swap; }
@@ -47,52 +48,63 @@ h2 { font-size: clamp(40px, 7vw, 64px); }
 .capa h1 em { font-style: normal; color: var(--latao); }
 .capa p { max-width: 30em; color: #d9cfbf; margin-bottom: 28px; }
 
-section { padding: 72px 0; }
-.servicos { display: grid; gap: 0; margin-top: 30px; border-top: 1px solid var(--linha); }
-.servico { display: grid; grid-template-columns: 1fr auto; gap: 6px 24px; align-items: center; padding: 22px 0; border-bottom: 1px solid var(--linha); }
-.servico h3 { font: 400 30px/1 "Bebas Neue", Impact, sans-serif; letter-spacing: .04em; }
-.servico p { color: var(--apoio); grid-column: 1; }
-.servico a { grid-row: 1 / span 2; grid-column: 2; color: var(--latao); font-weight: 600; text-decoration: none; border: 1px solid var(--latao); padding: 10px 16px; border-radius: 4px; white-space: nowrap; }
-.servico a:hover { background: var(--latao); color: #14110f; }
+/* Pedido: a cor cheia da página */
+:root { --v-fundo: #14110f; --v-texto: #efe6d6; --v-acao: #c8963e; --v-acao-texto: #14110f; --tinta: #14110f; }
+html { scroll-padding-top: 62px; }
+.pedido { background: var(--latao); color: var(--tinta); padding: clamp(44px, 6vw, 84px) 0 clamp(52px, 7vw, 96px); }
+.pedido h2 { font-size: clamp(28px, 3vw, 38px); }
+.frase { font: 400 clamp(74px, 11.4vw, 168px)/.9 "Bebas Neue", Impact, sans-serif; letter-spacing: .005em; margin: 18px 0 clamp(30px, 4vw, 52px); min-height: 1.8em; }
+.frase span { display: inline-block; color: #5a3f10; box-shadow: inset 0 -.05em 0 #5a3f10; line-height: .88; } .frase span.tem { color: var(--tinta); box-shadow: none; }
+.passos { display: grid; grid-template-columns: 1.25fr 1fr .8fr; gap: clamp(28px, 4vw, 64px); }
+.passos fieldset { border: 0; border-top: 3px solid var(--tinta); padding: 0; min-width: 0; } .passos legend { float: left; width: 100%; padding: 12px 0 8px; font-weight: 600; font-size: 17px; } .passos legend + * { clear: both; }
+.passos label { position: relative; display: block; cursor: pointer; }
+.passos input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.passos b { display: flex; align-items: center; min-height: 48px; margin-inline: -12px; padding: 5px 12px 1px; font: 400 32px/1 "Bebas Neue", Impact, sans-serif; letter-spacing: .03em; }
+.passos label:hover b { background: #d9ab57; } .passos input:checked + b { background: var(--tinta); color: var(--latao-claro); } .passos input:focus-visible + b { outline: 3px solid var(--tinta); outline-offset: 3px; }
+.passos small { display: block; font-size: 16px; line-height: 1.4; padding: 3px 0 10px; }
+.manda { display: flex; align-items: center; gap: 14px 28px; flex-wrap: wrap; margin-top: clamp(30px, 4vw, 48px); } .manda p { max-width: 26em; }
+.pedido .botao, .manda .botao { background: var(--tinta); color: var(--texto); min-height: 58px; padding: 16px 30px; font-size: 18px; } .pedido .botao:hover { background: #33291d; } .pedido .botao:focus-visible { outline-color: var(--tinta); }
 
-.fotos { display: grid; grid-template-columns: 1.4fr 1fr; gap: 14px; margin-top: 30px; }
-.fotos figure { height: clamp(240px, 34vw, 400px); overflow: hidden; border-radius: 4px; background: var(--fundo-2); }
+/* Fotos cortadas na diagonal, com a emenda em latão */
+.fio { padding-top: clamp(64px, 9vw, 130px); }
+.fio-t { display: grid; grid-template-columns: 1.5fr 1fr; gap: 20px 56px; align-items: end; margin-bottom: clamp(30px, 4vw, 54px); } .fio h2 { font-size: clamp(60px, 9vw, 128px); line-height: .88; } .fio-t p { color: #cfc3b0; font-size: 18px; max-width: 25em; padding-bottom: .5em; }
+.laminas { --s: 11vw; display: grid; grid-template-columns: 1fr 1.25fr 1fr; gap: 9px; background: var(--latao); height: clamp(420px, 52vw, 780px); overflow: hidden; }
+.laminas > div { margin-inline: calc(var(--s) / -2); clip-path: polygon(var(--s) 0, 100% 0, calc(100% - var(--s)) 100%, 0 100%); }
+.laminas > div:first-child { margin-left: 0; clip-path: polygon(0 0, 100% 0, calc(100% - var(--s)) 100%, 0 100%); } .laminas > div:last-child { margin-right: 0; clip-path: polygon(var(--s) 0, 100% 0, 100% 100%, 0 100%); }
+.laminas figure { height: 100%; overflow: hidden; background: var(--fundo-2); }
 
-.onde { background: var(--fundo-2); border-block: 1px solid var(--linha); }
-.onde .grade { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 30px; }
-.onde h3 { color: var(--latao); font-size: 13px; letter-spacing: .22em; text-transform: uppercase; margin-bottom: 10px; }
-.onde address { font-style: normal; font-size: 20px; }
-.horas { width: 100%; border-collapse: collapse; font-size: 18px; }
-.horas td { padding: 7px 0; border-bottom: 1px dashed var(--linha); }
-.horas td:last-child { text-align: right; color: var(--apoio); }
+.onde { padding: clamp(72px, 10vw, 150px) 0; } .onde .largura { display: grid; grid-template-columns: 2fr 1fr; gap: 28px clamp(32px, 5vw, 72px); align-items: end; }
+.onde h2 { font-size: clamp(26px, 3vw, 36px); color: var(--latao-claro); } .quando { font: 400 clamp(62px, 8.6vw, 110px)/1.02 "Bebas Neue", Impact, sans-serif; letter-spacing: .01em; margin: 14px 0 18px; }
+.onde p:not(.quando), .onde address { font-size: 19px; } .onde address { font-style: normal; border-top: 1px solid var(--linha); padding-top: 18px; } .onde address b { display: block; font-weight: 600; }
 
-.chamada { text-align: center; }
-.chamada h2 { margin-bottom: 14px; }
-.chamada p { color: var(--apoio); margin-bottom: 26px; }
+.fecho { position: relative; min-height: clamp(520px, 56vw, 800px); display: grid; align-items: center; overflow: hidden; background: #1b1c1d; } .fecho figure { position: absolute; inset: 0 0 0 37%; overflow: hidden; } .fecho figure::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #1b1c1d, rgba(27, 28, 29, 0) 34%); } .fecho img { object-position: 74% 50%; }
+.fecho .largura { position: relative; } .fecho h2 { font-size: clamp(84px, 13vw, 190px); line-height: .84; margin-bottom: 30px; }
 
-footer { border-top: 1px solid var(--linha); padding: 28px 0 96px; color: var(--apoio); font-size: 14px; }
-footer p + p { margin-top: 8px; }
-
-.flutuante { position: fixed; right: 16px; bottom: 16px; z-index: 15; box-shadow: 0 10px 30px rgba(0,0,0,.5); display: none; opacity: 0; pointer-events: none; transition: opacity .2s; }
-.flutuante.visivel { opacity: 1; pointer-events: auto; }
-
-@media (max-width: 760px) {
-  .topo nav { display: none; }
-  .fotos, .onde .grade { grid-template-columns: 1fr; }
-  .servico { grid-template-columns: 1fr; }
-  .servico a { grid-row: auto; grid-column: 1; justify-self: start; margin-top: 8px; }
-  .flutuante { display: inline-flex; }
-  section { padding: 56px 0; }
+footer { padding: 30px 0 96px; color: var(--apoio); font-size: 14px; } footer p + p { margin-top: 8px; }
+.v-menu .botao { justify-content: center; }
+.flutuante { position: fixed; right: 16px; bottom: 16px; z-index: 15; box-shadow: 0 10px 30px rgba(0,0,0,.5); display: none; opacity: 0; visibility: hidden; transition: opacity .2s, visibility .2s; }
+.flutuante.visivel { opacity: 1; visibility: visible; }
+@media (max-width: 860px) {
+  .topo nav { display: none; } .flutuante { display: inline-flex; }
+  .pedido { padding-top: 34px; } .frase { position: sticky; top: 59px; z-index: 5; margin: 6px -20px 20px; padding: 14px 20px 12px; background: var(--latao); border-bottom: 3px solid var(--tinta); font-size: clamp(46px, 13.4vw, 78px); min-height: 0; }
+  .passos { grid-template-columns: 1fr 1fr; gap: 26px 32px; } .passos fieldset { border-top: 0; } .passos fieldset:first-child { grid-column: 1 / -1; }
+  .manda .botao { width: 100%; justify-content: center; }
+  .fio-t, .onde .largura { grid-template-columns: 1fr; }
+  .laminas { --s: 17vw; grid-template-columns: 1fr; grid-template-rows: repeat(3, 78vw); height: auto; }
+  .laminas > div, .laminas > div:first-child, .laminas > div:last-child { margin-inline: 0; margin-block: calc(var(--s) / -2); clip-path: polygon(0 var(--s), 100% 0, 100% calc(100% - var(--s)), 0 100%); }
+  .laminas > div:first-child { margin-top: 0; clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--s)), 0 100%); } .laminas > div:last-child { margin-bottom: 0; clip-path: polygon(0 var(--s), 100% 0, 100% 100%, 0 100%); }
+  .fecho { min-height: 660px; align-items: end; padding-bottom: 64px; } .fecho figure { inset: 0 0 30%; } .fecho img { object-position: 74% 50%; } .fecho figure::after { content: ""; position: absolute; inset: 60% 0 0; background: linear-gradient(0deg, #1b1c1d, rgba(27, 28, 29, 0)); }
 }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media (prefers-reduced-motion: no-preference) { .frase span.novo { animation: carimba .28s cubic-bezier(.2, .9, .2, 1); } @keyframes carimba { from { opacity: 0; transform: translateY(.16em) scale(1.05); } } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
 </style>
 </head>
 <body>
 
 <!-- etapa: aviso e topo -->
-<div class="aviso">Simulação: site de exemplo. Nome, endereço e telefone não são reais.</div>
+<div class="aviso">Demonstração. Endereço e telefone são ilustrativos.</div>
 <header class="largura topo">
-  <a class="marca" href="#inicio">Barbearia <span>Exemplo</span></a>
+  <a class="marca" href="#inicio"><svg viewBox="0 0 24 24" fill="none" stroke="#c8963e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 5h10M7 19h10M8.500 5v14M15.500 5v14M8.500 12l7-5M8.500 17l7-5M10 2h4M10 22h4"/></svg>Barbearia</a>
   <nav aria-label="Seções">
     <a href="#servicos">Serviços</a>
     <a href="#fotos">Fotos</a>
@@ -115,90 +127,88 @@ footer p + p { margin-top: 8px; }
   </div>
 </div>
 
-<!-- etapa: serviços -->
-<section id="servicos" class="largura">
-  <p class="rotulo">O que fazemos</p>
-  <h2>Serviços</h2>
-  <div class="servicos">
-    <div class="servico">
-      <h3>Corte</h3>
-      <p>Tesoura ou máquina, com acabamento na navalha.</p>
-      <a data-zap href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Quero%20agendar%20um%20corte.%20Qual%20%C3%A9%20o%20pr%C3%B3ximo%20hor%C3%A1rio%20livre%3F">Agendar corte</a>
-    </div>
-    <div class="servico">
-      <h3>Barba</h3>
-      <p>Desenho, toalha quente e hidratação.</p>
-      <a data-zap href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Quero%20agendar%20uma%20barba.%20Qual%20%C3%A9%20o%20pr%C3%B3ximo%20hor%C3%A1rio%20livre%3F">Agendar barba</a>
-    </div>
-    <div class="servico">
-      <h3>Corte + barba</h3>
-      <p>Os dois no mesmo horário.</p>
-      <a data-zap href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Quero%20agendar%20corte%20e%20barba.%20Qual%20%C3%A9%20o%20pr%C3%B3ximo%20hor%C3%A1rio%20livre%3F">Agendar os dois</a>
-    </div>
-    <div class="servico">
-      <h3>Pezinho e sobrancelha</h3>
-      <p>Para manter o corte entre uma visita e outra.</p>
-      <a data-zap href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Quero%20agendar%20pezinho%20e%20sobrancelha.%20Qual%20%C3%A9%20o%20pr%C3%B3ximo%20hor%C3%A1rio%20livre%3F">Agendar</a>
-    </div>
+<!-- etapa: pedido em três toques -->
+<section id="servicos" class="pedido" data-sem-flutuante><form class="largura" onsubmit="return false">
+  <h2>Monte seu horário em três toques</h2>
+  <p class="frase" id="frase" aria-live="polite">Quero <span data-p="s">o quê?</span> <span data-p="d">que dia?</span> <span data-p="h">que hora?</span></p>
+  <div class="passos">
+    <fieldset><legend>Serviço</legend>
+      <label><input type="radio" name="s" value="corte"><b>Corte</b><small>Tesoura ou máquina, com acabamento na navalha.</small></label>
+      <label><input type="radio" name="s" value="barba"><b>Barba</b><small>Desenho, toalha quente e hidratação.</small></label>
+      <label><input type="radio" name="s" value="corte e barba"><b>Corte + barba</b><small>Os dois no mesmo horário.</small></label>
+      <label><input type="radio" name="s" value="pezinho e sobrancelha"><b>Pezinho e sobrancelha</b><small>Para manter o corte entre uma visita e outra.</small></label>
+    </fieldset>
+    <fieldset><legend>Dia</legend>
+      <label><input type="radio" name="d" value="na terça"><b>Terça</b></label>
+      <label><input type="radio" name="d" value="na quarta"><b>Quarta</b></label>
+      <label><input type="radio" name="d" value="na quinta"><b>Quinta</b></label>
+      <label><input type="radio" name="d" value="na sexta"><b>Sexta</b></label>
+      <label><input type="radio" name="d" value="no sábado"><b>Sábado</b></label>
+    </fieldset>
+    <fieldset><legend>Período</legend>
+      <label><input type="radio" name="h" value="de manhã"><b>Manhã</b></label>
+      <label><input type="radio" name="h" value="à tarde"><b>Tarde</b></label>
+      <label><input type="radio" name="h" value="no fim do dia"><b>Fim do dia</b></label>
+    </fieldset>
   </div>
-</section>
+  <div class="manda"><a class="botao" data-zap data-pedido href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Vi%20o%20site%20e%20quero%20marcar%20um%20hor%C3%A1rio.%20Qual%20%C3%A9%20o%20pr%C3%B3ximo%20livre%3F">Mandar no WhatsApp</a><p>A frase acima já vai escrita. A barbearia responde com a hora certa.</p></div>
+</form></section>
 
 <!-- etapa: fotos -->
-<section id="fotos" class="largura">
-  <p class="rotulo">Por dentro</p>
-  <h2>Fotos</h2>
-  <div class="fotos">
-    <figure><img src="fotos/espaco.jpg" alt="Interior de uma barbearia com fileira de cadeiras e balcão de madeira" loading="lazy"></figure>
-    <figure><img src="fotos/ferramentas.jpg" alt="Pentes e máquinas de corte em um suporte" loading="lazy"></figure>
+<section id="fotos" class="fio">
+  <div class="largura fio-t"><h2>Na tesoura e na navalha</h2><p>O corte termina na linha da barba. É ali que a mão faz diferença.</p></div>
+  <div class="laminas">
+    <div><figure class="v-foto"><img src="fotos/maos.jpg" alt="Mãos de luva preta cortando cabelo com tesoura e pente" loading="lazy" style="object-position: 46% 50%"></figure></div>
+    <div><figure class="v-foto"><img src="fotos/navalha.jpg" alt="Navalha acertando a linha da barba de um homem" loading="lazy" style="object-position: 42% 50%"></figure></div>
+    <div><figure class="v-foto"><img src="fotos/espaco.jpg" alt="Interior de uma barbearia com fileira de cadeiras e balcão de madeira" loading="lazy" style="object-position: 40% 50%"></figure></div>
   </div>
 </section>
 
 <!-- etapa: endereço e horário -->
-<section id="onde" class="onde">
-  <div class="largura">
-    <p class="rotulo">Onde e quando</p>
-    <h2>Endereço e horário</h2>
-    <div class="grade">
-      <div>
-        <h3>Endereço</h3>
-        <address>Rua de Exemplo, 100<br>Centro · Cidade Exemplo</address>
-      </div>
-      <div>
-        <h3>Horário</h3>
-        <table class="horas">
-          <tr><td>Terça a sexta</td><td>9h às 19h</td></tr>
-          <tr><td>Sábado</td><td>9h às 19h</td></tr>
-          <tr><td>Domingo e segunda</td><td>Fechado</td></tr>
-        </table>
-      </div>
-    </div>
-  </div>
-</section>
+<section id="onde" class="onde"><div class="largura">
+  <div><h2>Endereço e horário</h2><p class="quando">Terça a sábado,<br>9h às 19h</p><p>Domingo e segunda, fechado.</p></div>
+  <address><b>Rua do seu negócio, 100</b>Centro · Sua cidade</address>
+</div></section>
 
-<!-- etapa: chamada final e rodapé -->
-<section class="largura chamada">
-  <h2>Bora marcar?</h2>
-  <p>Um toque e a pergunta já vai escrita.</p>
-  <a class="botao" data-zap href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Vi%20o%20site%20e%20quero%20marcar%20um%20hor%C3%A1rio.%20Qual%20%C3%A9%20o%20pr%C3%B3ximo%20livre%3F">Agendar pelo WhatsApp</a>
-</section>
+<!-- etapa: fecho -->
+<section class="fecho"><figure class="v-foto"><img src="fotos/tesouras.jpg" alt="Duas tesouras de barbeiro douradas sobre couro preto" loading="lazy"></figure>
+  <div class="largura" data-sem-flutuante><h2>Bora<br>marcar?</h2><a class="botao" data-zap data-pedido href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Vi%20o%20site%20e%20quero%20marcar%20um%20hor%C3%A1rio.%20Qual%20%C3%A9%20o%20pr%C3%B3ximo%20livre%3F">Agendar pelo WhatsApp</a></div></section>
 </main>
 
 <footer>
   <div class="largura">
-    <p><strong>Simulação.</strong> Site de exemplo feito por Gabriel Beitum. A barbearia, o endereço e o número de WhatsApp não existem.</p>
-    <p>Fotos: Barney Goodman, Waves Barbershop e Josh Marty, no Unsplash (licença Unsplash).</p>
+    <p><strong>Demonstração.</strong> Site criado por Gabriel Beitum. A barbearia, o endereço e o número de WhatsApp não existem.</p>
+    <p>Fotos: Barney Goodman e Waves Barbershop (Unsplash) e Burst.</p>
   </div>
 </footer>
 
-<a class="botao flutuante" data-zap href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Vi%20o%20site%20e%20quero%20marcar%20um%20hor%C3%A1rio.%20Qual%20%C3%A9%20o%20pr%C3%B3ximo%20livre%3F">Agendar</a>
+<a class="botao flutuante" data-zap data-pedido href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Vi%20o%20site%20e%20quero%20marcar%20um%20hor%C3%A1rio.%20Qual%20%C3%A9%20o%20pr%C3%B3ximo%20livre%3F">Agendar</a>
 
 <script>
-// O botão flutuante só aparece depois que o botão da capa sai da tela.
+// Três toques viram a frase grande e a mensagem do WhatsApp (em todos os botões do pedido).
 (function () {
-  var capa = document.querySelector('.capa .botao'), flutuante = document.querySelector('.flutuante');
-  if (!capa || !flutuante || !('IntersectionObserver' in window)) { if (flutuante) flutuante.classList.add('visivel'); return; }
-  new IntersectionObserver(function (e) { flutuante.classList.toggle('visivel', !e[0].isIntersecting); }).observe(capa);
+  var f = document.querySelector('.pedido form'), vago = { s: 'o quê?', d: 'que dia?', h: 'que hora?' };
+  f.addEventListener('change', function () {
+    var v = {};
+    ['s', 'd', 'h'].forEach(function (n) {
+      var i = f.querySelector('[name="' + n + '"]:checked'), e = f.querySelector('[data-p="' + n + '"]'), novo = i ? i.value + { s: ',', d: ',', h: '.' }[n] : vago[n];
+      v[n] = i && i.value; if (e.textContent === novo) return;
+      e.textContent = novo; e.className = i ? 'tem' : ''; void e.offsetWidth; if (i) e.className = 'tem novo';
+    });
+    var partes = [v.s || 'marcar um horário', v.d, v.h].filter(Boolean), texto = 'Olá! Quero ' + partes.join(', ') + '. Tem horário livre?';
+    document.querySelectorAll('[data-pedido]').forEach(function (a) { a.href = 'https://wa.me/5500000000000?text=' + encodeURIComponent(texto); });
+  });
+})();
+// O botão flutuante aparece depois da capa e sai da frente quando o pedido ou o botão do fecho estão na tela.
+(function () {
+  var f = document.querySelector('.flutuante'), vistos = new Set();
+  if (!('IntersectionObserver' in window)) return;
+  var capa = document.querySelector('.capa'), io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { vistos[e.isIntersecting ? 'add' : 'delete'](e.target); }); f.classList.toggle('visivel', !vistos.size);
+  });
+  [capa].concat([].slice.call(document.querySelectorAll('[data-sem-flutuante]'))).forEach(function (e) { io.observe(e); });
 })();
 </script>
+<script src="../comum/vida.js" defer></script>
 </body>
 </html>

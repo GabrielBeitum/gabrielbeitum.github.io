@@ -4,15 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Consultório Exemplo · Simulação</title>
-<meta name="description" content="Site de exemplo (simulação) de um consultório odontológico: motivos da visita, primeira consulta, dúvidas, endereço e agendamento.">
+<title>Dentista · Demonstração</title>
+<meta name="description" content="Demonstração de site de dentista: motivo da visita, como vai ser a consulta, dúvidas, endereço e agendamento.">
+<link rel="stylesheet" href="../comum/vida.css">
 <style>
 @font-face { font-family: "Lexend"; font-weight: 300; src: url("fontes/lexend-latin-300-normal.woff2") format("woff2"); font-display: swap; }
 @font-face { font-family: "Lexend"; font-weight: 400; src: url("fontes/lexend-latin-400-normal.woff2") format("woff2"); font-display: swap; }
 @font-face { font-family: "Lexend"; font-weight: 600; src: url("fontes/lexend-latin-600-normal.woff2") format("woff2"); font-display: swap; }
-:root { --mata: #0F3D2E; --folha: #7FAE8E; --nevoa: #EAF2EC; --bancada: #EFF1F0; --papel: #FFFFFF; --tinta: #10291F; --apoio: #4B6257; --linha: #CBDACF; }
+:root { --v-fundo: #0F3D2E; --v-texto: #FFFFFF; --v-acao: #A6CDB3; --v-acao-texto: #0F3D2E; --mata: #0F3D2E; --folha: #7FAE8E; --nevoa: #EAF2EC; --bancada: #EFF1F0; --papel: #FFFFFF; --tinta: #10291F; --apoio: #4B6257; --linha: #CBDACF; }
 * { box-sizing: border-box; margin: 0; }
-html { scroll-behavior: smooth; scroll-padding-top: 60px; }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }
 img { display: block; width: 100%; height: 100%; object-fit: cover; }
 figure { overflow: hidden; }
 a { color: inherit; }
@@ -57,14 +58,30 @@ footer { color: var(--apoio); }
   .topo nav { display: none; } .motivos, .duvidas, .onde .largura, .visita-g { grid-template-columns: 1fr; } .visita figure { order: 0; min-height: 0; height: 72vw; } .visita-txt { padding-inline: 20px; }
   .capa { min-height: 0; } .capa-in { margin: 18px auto 0; } .capa-txt { width: auto; } .capa figure { position: relative; height: 84vw; margin-top: -26px; } .capa figure img { object-position: 12% 60%; } .capa figure::after { background: linear-gradient(180deg, var(--bancada), rgba(239, 241, 240, 0) 26%); }
 }
+.capa h1 { text-wrap: wrap; }
+.topo .marca { display: grid; grid-template-columns: auto 1fr; column-gap: .42em; align-items: center; } .topo .marca small { grid-column: 1 / -1; } .v-barra .marca small { display: none; }
+.monta { display: grid; grid-template-columns: 1.05fr .95fr; gap: 40px clamp(32px, 6vw, 80px); align-items: start; } .monta h2 { margin-bottom: 40px; } fieldset { border: 0; padding: 0; min-width: 0; } fieldset + fieldset { margin-top: 34px; } legend { padding: 0; margin-bottom: 14px; font-weight: 600; font-size: 20px; letter-spacing: -.02em; }
+.pilulas { display: flex; flex-wrap: wrap; gap: 10px; } .dias { display: grid; grid-template-columns: repeat(6, 1fr); max-width: 460px; border: 1.5px solid var(--mata); border-radius: 18px; overflow: hidden; } .perguntas label { position: relative; cursor: pointer; } .perguntas input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.perguntas label span { display: flex; align-items: center; justify-content: center; min-height: 54px; color: var(--mata); font-weight: 400; transition: background-color .15s, color .15s; } .pilulas span { padding: 10px 24px; border: 1.5px solid var(--mata); border-radius: 999px; font-size: 18px; } .dias label + label { border-left: 1px solid #A9C4B4; } .perguntas label:hover span { background: var(--nevoa); } .perguntas input:checked + span { background: var(--mata); color: #FFFFFF; } .perguntas input:focus-visible + span { outline: 3px solid var(--mata); outline-offset: 3px; } .dias input:focus-visible + span { outline-color: #FFFFFF; outline-offset: -6px; box-shadow: inset 0 0 0 3px var(--mata); } .perguntas input:disabled { cursor: not-allowed; } .perguntas input:disabled + span { background: #F1F3F2; border-color: #C4CEC8; color: #66756D; text-decoration: line-through; }
+.roteiro { position: sticky; top: 92px; padding: clamp(28px, 3.4vw, 44px); background: var(--nevoa); border-radius: 36px; } .roteiro h3 { font-size: clamp(30px, 3.2vw, 40px); } .roteiro ol { list-style: none; padding: 0; margin: 26px 0 30px; } .roteiro li { position: relative; padding: 0 0 22px 36px; min-height: 74px; } .roteiro li::before { content: ""; position: absolute; left: 0; top: 7px; width: 14px; height: 14px; border-radius: 50%; background: var(--mata); } .roteiro li:not(:last-child)::after { content: ""; position: absolute; left: 6px; top: 27px; bottom: 0; width: 2px; background: var(--folha); } .roteiro li:last-child { padding-bottom: 0; }
+.balao { padding: 18px 22px; margin-bottom: 18px; background: #FFFFFF; border-radius: 22px 22px 22px 5px; font-weight: 400; min-height: 92px; } .roteiro .botao { width: 100%; } .monta .urgente { grid-column: 1 / -1; margin-top: 0; padding: 22px 0 0; background: none; border-radius: 0; border-top: 1px solid var(--linha); }
+.sala { padding: 0 0 20px; } .sala-t { display: grid; grid-template-columns: 1.3fr 1fr; gap: 20px 48px; align-items: end; margin-bottom: 36px; } .sala-t h2 { max-width: 11ch; } .sala-t p { min-height: 5em; font-size: 20px; font-weight: 400; display: flex; align-items: flex-end; } .sala-foto { position: relative; margin-inline: 20px; border-radius: 36px; overflow: hidden; } .sala-in { position: relative; aspect-ratio: 3 / 2; max-height: 860px; width: 100%; } @media (min-width: 1300px) { .sala-foto { max-width: 1290px; margin-inline: auto; } }
+.sala-in button { position: absolute; transform: translate(-22px, -50%); display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 20px 0 10px; border: 0; border-radius: 999px; background: #FFFFFF; color: var(--mata); font: 600 16px/1 "Lexend", sans-serif; cursor: pointer; transition: background-color .15s, color .15s; } .sala-in i { width: 24px; height: 24px; border-radius: 50%; border: 7px solid var(--folha); background: #FFFFFF; } .sala-in button:hover, .sala-in button[aria-pressed="true"] { background: var(--mata); color: #FFFFFF; }
+.visita { padding: clamp(72px, 10vw, 140px) 0; margin-top: clamp(64px, 8vw, 110px); } .visita h2 { max-width: 9ch; font-size: clamp(54px, 10.4vw, 158px); line-height: .94; letter-spacing: -.055em; } .visita-t { display: grid; grid-template-columns: 1fr 1.6fr; gap: 20px 48px; margin-top: clamp(44px, 6vw, 84px); } .visita-t h3 { font-size: 24px; letter-spacing: -.03em; line-height: 1.2; } .visita ol { display: grid; grid-template-columns: 1fr 1fr; gap: 0 36px; margin: 0; }
+.onde { background: none; padding-top: 0; } .onde .largura { padding-top: clamp(40px, 5vw, 64px); border-top: 1px solid var(--linha); }
+.fecho { padding: clamp(110px, 15vw, 210px) 0 clamp(72px, 9vw, 120px); background: #A6CDB3; color: var(--mata); text-align: center; clip-path: ellipse(90% 100% at 50% 100%); } .fecho h2 { font-size: clamp(56px, 11vw, 168px); letter-spacing: -.06em; margin-bottom: 36px; } footer { background: #A6CDB3; color: var(--mata); }
+@media (max-width: 860px) {
+  .monta > *, .sala-t > * { min-width: 0; } .monta, .sala-t, .visita-t { grid-template-columns: 1fr; } .roteiro { position: static; margin-inline: -8px; } .visita ol { grid-template-columns: 1fr; } .sala-t p { min-height: 4.800em; align-items: flex-start; font-size: 18px; } .sala-foto { margin-inline: 8px; height: 460px; } .sala-in { height: 100%; width: auto; max-height: none; position: absolute; left: 50%; transform: translateX(-54%); } .sala-in button { padding-right: 14px; } .fecho { clip-path: ellipse(150% 100% at 50% 100%); }
+}
 </style>
+<noscript><style>[role="tabpanel"][hidden] { display: block !important; }</style></noscript>
 </head>
 <body>
-<div class="aviso">Simulação: site de exemplo. Nome, endereço e telefone não são reais.</div>
+<div class="aviso">Demonstração. Endereço e telefone são ilustrativos.</div>
 <main id="inicio">
 <div class="capa">
   <header class="largura topo">
-    <a class="marca" href="#inicio">Consultório Exemplo<small>Nome da Dentista, cirurgiã-dentista<br>Clínica geral, CRO-UF 00000 (exemplo)</small></a>
+    <a class="marca" href="#inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.500C9 2.500 4 3.500 4 8.500c0 4 2 5 2.500 8 .400 2.500.800 4.500 2 4.500 2 0 1.300-6 3.500-6s1.500 6 3.500 6c1.200 0 1.600-2 2-4.500.500-3 2.500-4 2.500-8 0-5-5-6-8-3Z"/></svg>Dentista<small>Nome da Dentista, cirurgiã-dentista<br>Clínica geral, CRO-UF 00000</small></a>
     <nav aria-label="Seções"><a href="#motivo">Motivo da visita</a><a href="#primeira">Primeira consulta</a><a href="#duvidas">Dúvidas</a><a href="#onde">Endereço</a></nav>
   </header>
   <div class="largura capa-in"><div class="capa-txt">
@@ -75,38 +92,37 @@ footer { color: var(--apoio); }
   <figure><img src="fotos/escovas.jpg" alt="Escovas de dente de bambu em um pote de vidro, ao lado de um ramo de eucalipto"></figure>
 </div>
 
-<section id="motivo" class="largura">
-  <h2>O que traz você aqui?</h2>
-  <div class="motivos">
-    <div class="motivos-abas" role="tablist" aria-label="Motivo da visita">
-      <button type="button" role="tab" id="ma0" aria-controls="m0" aria-selected="true">Limpeza</button>
-      <button type="button" role="tab" id="ma1" aria-controls="m1" aria-selected="false">Dor de dente</button>
-      <button type="button" role="tab" id="ma2" aria-controls="m2" aria-selected="false">Dente quebrado</button>
-      <button type="button" role="tab" id="ma3" aria-controls="m3" aria-selected="false">Gengiva</button>
-      <button type="button" role="tab" id="ma4" aria-controls="m4" aria-selected="false">Criança</button>
-    </div>
-    <div>
-      <div class="resposta" id="m0" role="tabpanel" aria-labelledby="ma0"><h3>Limpeza e revisão</h3><p>Para quem está há um tempo sem ir ao dentista ou quer manter em dia. Na consulta, a dentista examina e diz se precisa de mais alguma coisa.</p><a class="botao" data-zap href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Quero%20marcar%20uma%20limpeza%20e%20revis%C3%A3o.%20Quais%20hor%C3%A1rios%20est%C3%A3o%20livres%3F">Marcar revisão</a></div>
-      <div class="resposta" id="m1" role="tabpanel" aria-labelledby="ma1" hidden><h3>Dor ou sensibilidade</h3><p>Conte há quanto tempo dói e se piora com frio, quente ou ao mastigar. A recepção procura o primeiro horário livre.</p><a class="botao" data-zap href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Estou%20com%20dor%20de%20dente.%20Qual%20%C3%A9%20o%20primeiro%20hor%C3%A1rio%20livre%3F">Contar o que sinto</a></div>
-      <div class="resposta" id="m2" role="tabpanel" aria-labelledby="ma2" hidden><h3>Quebrou ou caiu a restauração</h3><p>Guarde o pedaço, se tiver, e evite mastigar desse lado. Traga na consulta.</p><a class="botao" data-zap href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Quebrei%20um%20dente%20e%20preciso%20de%20uma%20avalia%C3%A7%C3%A3o.%20Qual%20%C3%A9%20o%20primeiro%20hor%C3%A1rio%20livre%3F">Marcar avaliação</a></div>
-      <div class="resposta" id="m3" role="tabpanel" aria-labelledby="ma3" hidden><h3>Gengiva que sangra</h3><p>Conte há quanto tempo e se acontece ao escovar. Na consulta, a dentista examina e explica a causa.</p><a class="botao" data-zap href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Minha%20gengiva%20est%C3%A1%20sangrando.%20Quais%20hor%C3%A1rios%20est%C3%A3o%20livres%20para%20uma%20avalia%C3%A7%C3%A3o%3F">Marcar avaliação</a></div>
-      <div class="resposta" id="m4" role="tabpanel" aria-labelledby="ma4" hidden><h3>Consulta de criança</h3><p>A primeira visita é para conhecer o consultório, contar os dentes e perder o medo.</p><a class="botao" data-zap href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Quero%20marcar%20uma%20consulta%20para%20crian%C3%A7a.%20Quais%20hor%C3%A1rios%20est%C3%A3o%20livres%3F">Marcar para criança</a></div>
-    </div>
+<section id="motivo" class="largura monta">
+  <form class="perguntas" onsubmit="return false">
+    <h2>Monte a sua consulta</h2>
+    <fieldset><legend>O que traz você aqui?</legend><div class="pilulas"><label><input type="radio" name="motivo" value="limpeza" checked><span>Limpeza</span></label><label><input type="radio" name="motivo" value="dor"><span>Dor de dente</span></label><label><input type="radio" name="motivo" value="quebrado"><span>Dente quebrado</span></label><label><input type="radio" name="motivo" value="gengiva"><span>Gengiva</span></label><label><input type="radio" name="motivo" value="crianca"><span>Criança</span></label></div></fieldset>
+    <fieldset><legend>Que dia fica melhor?</legend><div class="dias"><label><input type="radio" name="dia" value="segunda"><span>Seg</span></label><label><input type="radio" name="dia" value="terça"><span>Ter</span></label><label><input type="radio" name="dia" value="quarta"><span>Qua</span></label><label><input type="radio" name="dia" value="quinta"><span>Qui</span></label><label><input type="radio" name="dia" value="sexta"><span>Sex</span></label><label><input type="radio" name="dia" value="sábado"><span>Sáb</span></label></div></fieldset>
+    <fieldset><legend>Em que período?</legend><div class="pilulas"><label><input type="radio" name="periodo" value="de manhã"><span>Manhã</span></label><label><input type="radio" name="periodo" value="à tarde"><span>Tarde</span></label></div></fieldset>
+  </form>
+  <div class="roteiro">
+    <h3 id="rt">Limpeza e revisão</h3>
+    <ol id="passos"><li>A dentista pergunta quando foi a última visita e se algo incomoda.</li><li>Olha os dentes e a gengiva e explica o que está vendo.</li><li>Conta o que dá para fazer no dia e só começa se você quiser.</li></ol>
+    <p class="balao" id="balao" aria-live="polite">Olá! Quero marcar uma limpeza e revisão. Quais horários estão livres?</p>
+    <a class="botao" id="envia" data-zap href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Quero%20marcar%20uma%20limpeza%20e%20revis%C3%A3o.%20Quais%20hor%C3%A1rios%20est%C3%A3o%20livres%3F"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.700-5.100A8.500 8.500 0 1 1 21 11.500Z"/></svg> Enviar este pedido</a>
   </div>
   <p class="urgente"><b>Dor forte com inchaço ou febre?</b> Não espere resposta por mensagem. Procure um pronto atendimento.</p>
 </section>
 
-<section id="primeira" class="visita"><div class="visita-g">
-  <figure><img src="fotos/sala.jpg" alt="Sala de atendimento odontológico clara, com cadeira cinza e piso de madeira" loading="lazy"></figure>
-  <div class="visita-txt">
-    <h2>Como é a primeira consulta</h2>
-    <ol>
+<section class="sala" aria-labelledby="sala-t">
+  <div class="largura sala-t"><h2 id="sala-t">Conheça a sala antes de sentar</h2><p id="sala-p" aria-live="polite">Toque em um ponto da foto para saber o que é.</p></div>
+  <div class="sala-foto"><div class="sala-in"><img src="fotos/cadeira.jpg" alt="Sala de atendimento clara, com cadeira de dentista, luz articulada, mesinha de instrumentos e um banco" loading="lazy"><button type="button" style="left:63%;top:9%" data-t="A luz fica na sua boca, não nos seus olhos. Se incomodar, é só avisar." aria-pressed="false"><i></i><span>Luz</span></button><button type="button" style="left:46%;top:37%" data-t="Ela deita devagar. Você pode pedir para parar ou levantar um pouco." aria-pressed="false"><i></i><span>Cadeira</span></button><button type="button" style="left:66%;top:45%" data-t="Os instrumentos ficam aqui. A dentista mostra cada um antes de usar, se você quiser." aria-pressed="false"><i></i><span>Mesinha</span></button><button type="button" style="left:33%;top:53%" data-t="A dentista trabalha sentada ao seu lado e vai contando o que está fazendo." aria-pressed="false"><i></i><span>Banco</span></button></div></div>
+</section>
+
+
+<section id="primeira" class="visita"><div class="largura">
+  <h2>Nada começa sem o seu sim.</h2>
+  <div class="visita-t"><h3>Como é a primeira consulta</h3>
+    <ol class="v-vem">
       <li><b>Conversa</b><span>Histórico de saúde, remédios que você toma e o que incomoda.</span></li>
       <li><b>Exame</b><span>A dentista examina e explica o que está vendo.</span></li>
       <li><b>Plano</b><span>Você recebe por escrito o que precisa e em que ordem.</span></li>
-      <li><b>Decisão</b><span>Você decide com calma. Nada começa sem o seu sim.</span></li>
-    </ol>
-  </div>
+      <li><b>Decisão</b><span>Você decide com calma.</span></li>
+    </ol></div>
 </div></section>
 
 <section id="duvidas" class="largura duvidas">
@@ -122,33 +138,45 @@ footer { color: var(--apoio); }
 <section id="onde" class="onde">
   <div class="largura">
     <h2>Fácil de chegar</h2>
-    <div><h3>Endereço</h3><address>Rua de Exemplo, 600<br>Centro · Cidade Exemplo</address><p>Entrada sem degrau.</p></div>
+    <div><h3>Endereço</h3><address>Rua do seu negócio, 600<br>Centro · Sua cidade</address><p>Entrada sem degrau.</p></div>
     <div><h3>Horário</h3><p>Segunda a sexta, das 8h às 18h.<br>Sábado, das 8h às 12h.</p></div>
   </div>
 </section>
+<section class="fecho"><div class="largura"><h2>Que dia fica bom?</h2><a class="botao" data-zap href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Vi%20o%20site%20do%20consult%C3%B3rio%20e%20quero%20marcar%20uma%20consulta.%20Quais%20hor%C3%A1rios%20est%C3%A3o%20livres%3F">Marcar consulta</a></div></section>
 </main>
-<footer><div class="largura"><p>Responsável técnica: Nome da Dentista, cirurgiã-dentista, CRO-UF 00000 (exemplo).</p><p><strong>Simulação.</strong> Site de exemplo feito por Gabriel Beitum. O consultório, a dentista, o registro, o endereço e o número de WhatsApp não existem.</p><p>Fotos: TDG Philippines e Kari Bjorn Photography.</p></div></footer>
+<footer><div class="largura"><p>Responsável técnica: Nome da Dentista, cirurgiã-dentista, CRO-UF 00000.</p><p><strong>Demonstração.</strong> Site criado por Gabriel Beitum. O consultório, a dentista, o registro, o endereço e o número de WhatsApp não existem.</p><p>Fotos: TDG Philippines (Unsplash) e Burst.</p></div></footer>
 <a class="botao flutuante" data-zap href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Vi%20o%20site%20do%20consult%C3%B3rio%20e%20quero%20marcar%20uma%20consulta.%20Quais%20hor%C3%A1rios%20est%C3%A3o%20livres%3F"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.700-5.100A8.500 8.500 0 1 1 21 11.500Z"/></svg> Marcar</a>
 <script>
-// Abas: clique ou setas do teclado.
+// Motivo, dia e período viram o roteiro da consulta e a mensagem.
 (function () {
-  var abas = [].slice.call(document.querySelectorAll('.motivos-abas [role="tab"]'));
-  function abre(k, foco) {
-    abas.forEach(function (a, i) { a.setAttribute('aria-selected', i === k); a.tabIndex = i === k ? 0 : -1; document.getElementById(a.getAttribute('aria-controls')).hidden = i !== k; });
-    if (foco) abas[k].focus();
+  var R = {
+    limpeza: ['Limpeza e revisão', 'Quero marcar uma limpeza e revisão.', 'A dentista pergunta quando foi a última visita e se algo incomoda.', 'Olha os dentes e a gengiva e explica o que está vendo.', 'Conta o que dá para fazer no dia e só começa se você quiser.'],
+    dor: ['Dor de dente', 'Estou com dor de dente e quero marcar uma consulta.', 'Você conta onde dói, há quanto tempo e se piora com frio, quente ou ao mastigar.', 'A dentista examina a região e avisa antes de tocar.', 'Ela explica o que encontrou e as opções. Você decide o próximo passo.'],
+    quebrado: ['Dente quebrado', 'Quebrei um dente e quero marcar uma avaliação.', 'Traga o pedaço, se tiver. Até lá, evite mastigar desse lado.', 'A dentista vê o que quebrou e como está o resto do dente.', 'Ela mostra o que dá para fazer e você escolhe.'],
+    gengiva: ['Gengiva que sangra', 'Minha gengiva está sangrando e quero marcar uma avaliação.', 'Você conta há quanto tempo acontece e como costuma escovar.', 'A dentista examina a gengiva e explica o que está vendo.', 'Vocês combinam o cuidado no consultório e em casa.'],
+    crianca: ['Consulta de criança', 'Quero marcar uma consulta para criança.', 'A criança conhece a sala e senta na cadeira no tempo dela.', 'A dentista conta os dentes junto com ela.', 'Você recebe a orientação para a escovação em casa.']
+  }, f = document.querySelector('.perguntas'), $ = function (i) { return document.getElementById(i); };
+  function v(n) { var e = f.querySelector('[name="' + n + '"]:checked'); return e ? e.value : ''; }
+  function monta() {
+    var tarde = f.querySelector('[value="à tarde"]'), dia = v('dia'); tarde.disabled = dia === 'sábado'; if (tarde.disabled) tarde.checked = false;
+    var r = R[v('motivo')], per = v('periodo'), quando = [dia, per].filter(Boolean).join(', ');
+    if ($('rt').textContent !== r[0]) { $('rt').textContent = r[0]; [].forEach.call($('passos').children, function (li, i) { li.textContent = r[i + 2]; if (li.animate && !matchMedia('(prefers-reduced-motion: reduce)').matches) li.animate([{ opacity: 0, transform: 'translateX(14px)' }, { opacity: 1, transform: 'none' }], { duration: 380, delay: i * 80, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'backwards' }); }); }
+    var m = 'Olá! ' + r[1] + (quando ? ' Prefiro ' + quando + '. Tem horário livre?' : ' Quais horários estão livres?');
+    $('balao').textContent = m; $('envia').href = 'https://wa.me/5500000000000?text=' + encodeURIComponent(m);
   }
-  abas.forEach(function (a, i) {
-    a.addEventListener('click', function () { abre(i); });
-    a.addEventListener('keydown', function (e) { var d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (d) { e.preventDefault(); abre((i + d + abas.length) % abas.length, true); } });
-  });
-  abre(0);
+  f.addEventListener('change', monta); monta();
+  // Pontos da foto da sala.
+  var pontos = [].slice.call(document.querySelectorAll('.sala-in button'));
+  pontos.forEach(function (b) { b.addEventListener('click', function () { pontos.forEach(function (o) { o.setAttribute('aria-pressed', o === b); }); $('sala-p').textContent = b.dataset.t; }); });
 })();
-// O botão flutuante só aparece depois que o botão da capa sai da tela.
+// O botão flutuante só aparece quando nenhum outro botão nem a área de escolha está na tela.
 (function () {
-  var capa = document.querySelector('.capa .botao'), f = document.querySelector('.flutuante');
+  var f = document.querySelector('.flutuante'), capa = document.querySelector('.capa .botao'), vistos = new Set(), passou = false;
   if (!('IntersectionObserver' in window)) { f.classList.add('visivel'); return; }
-  new IntersectionObserver(function (e) { f.classList.toggle('visivel', !e[0].isIntersecting && e[0].boundingClientRect.top < 0); }).observe(capa);
+  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { vistos[e.isIntersecting ? 'add' : 'delete'](e.target); if (e.target === capa) passou = e.boundingClientRect.top < 0; }); f.classList.toggle('visivel', passou && !vistos.size); });
+  document.querySelectorAll('main .botao, .meta, .monta').forEach(function (b) { io.observe(b); });
 })();
 </script>
+<script src="../comum/vida.js" defer></script>
 </body>
 </html>

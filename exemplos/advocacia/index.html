@@ -4,16 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Advocacia Exemplo · Simulação</title>
-<meta name="description" content="Site de exemplo (simulação) de um escritório de advocacia: áreas de atuação, documentos para a primeira conversa, endereço e contato.">
+<title>Advocacia · Demonstração</title>
+<meta name="description" content="Demonstração de site de advocacia: áreas de atuação, lista de documentos para a primeira conversa, endereço e contato.">
+<link rel="stylesheet" href="../comum/vida.css">
 <style>
 @font-face { font-family: "Newsreader"; font-weight: 400; src: url("fontes/newsreader-latin-400-normal.woff2") format("woff2"); font-display: swap; }
 @font-face { font-family: "Newsreader"; font-weight: 500; src: url("fontes/newsreader-latin-500-normal.woff2") format("woff2"); font-display: swap; }
 @font-face { font-family: "Public Sans"; font-weight: 400; src: url("fontes/public-sans-latin-400-normal.woff2") format("woff2"); font-display: swap; }
 @font-face { font-family: "Public Sans"; font-weight: 600; src: url("fontes/public-sans-latin-600-normal.woff2") format("woff2"); font-display: swap; }
-:root { --noite: #0D0A06; --madeira: #1C130B; --luz: #F0B541; --papel: #FFFFFF; --tinta: #1D1711; --apoio: #5F564C; --linha: #DAD5CE; }
+:root { --v-fundo: #0D0A06; --v-texto: #FFFFFF; --v-acao: #F0B541; --v-acao-texto: #0D0A06; --noite: #0D0A06; --madeira: #1C130B; --luz: #F0B541; --papel: #FFFFFF; --tinta: #1D1711; --apoio: #5F564C; --linha: #DAD5CE; }
 * { box-sizing: border-box; margin: 0; }
-html { scroll-behavior: smooth; scroll-padding-top: 60px; }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }
 img { display: block; width: 100%; height: 100%; object-fit: cover; }
 figure { overflow: hidden; }
 a { color: inherit; }
@@ -59,14 +60,29 @@ footer { color: var(--apoio); }
   .topo nav { display: none; } .capa { min-height: 780px; } .capa figure { height: 470px; bottom: auto; } .capa figure img { object-position: 43% 50%; } .capa figure::after { background: linear-gradient(0deg, var(--noite), rgba(13, 10, 6, 0) 34%), linear-gradient(180deg, rgba(13, 10, 6, .7), rgba(13, 10, 6, 0) 26%); } .capa-in { margin-bottom: 40px; } .capa-txt { width: auto; }
   .dupla, .docs-g, .quem { grid-template-columns: 1fr; } .docs-g figure { min-height: 0; height: 64vw; } .passos li { grid-template-columns: 1fr; } .docs-txt ul { min-height: 0; }
 }
+.capa h1 { text-wrap: wrap; }
+.marca svg { color: var(--luz); } summary { font-size: clamp(32px, 4vw, 50px); padding: 24px 0; } summary:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 8px; } details p { font-size: 18px; } summary::after { flex: none; }
+.docs-g { grid-template-columns: 40fr 60fr; } .docs-g figure img { object-position: 16% 50%; } .docs-como { margin-top: 18px; color: #D9CCBA; font-size: 18px; } .docs-txt ul { min-height: 0; }
+.docs-txt li { padding: 0; } .docs-txt li::before { content: none; } .docs-txt label { display: flex; align-items: center; gap: 16px; min-height: 60px; padding: 12px 0; cursor: pointer; } .docs-txt label:hover span { text-decoration: underline; text-decoration-color: var(--luz); text-underline-offset: 5px; }
+.docs-txt input { appearance: none; flex: none; width: 26px; height: 26px; margin: 0; border: 1.5px solid var(--luz); border-radius: 2px; background: center / 0 no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231C130B' stroke-width='3'%3E%3Cpath d='M4 12.500l5.500 5.500L20 6.500'/%3E%3C/svg%3E"); cursor: pointer; transition: background-size .2s, background-color .15s; } .docs-txt input:checked { background-color: var(--luz); background-size: 20px; } .docs-txt input:focus-visible { outline: 3px solid #FFFFFF; outline-offset: 3px; }
+.carta { margin: 36px 0 24px; padding: 28px 30px; background: #F6EFE2; color: var(--tinta); } .carta p { min-height: 6.2em; white-space: pre-line; font: 400 21px/1.5 "Newsreader", Georgia, serif; } .reserva { max-width: 30em; margin-top: 18px; color: #C9BBA7; font-size: 16px; }
+.aten { padding-top: 0; background: #FBF6EC; } .aten figure { height: clamp(380px, 54vw, 760px); } .aten figure img { object-position: 50% 100%; } .aten h2 { position: relative; max-width: 8.6ch; margin-top: -1.62em; font-size: clamp(60px, 11.4vw, 176px); line-height: .9; letter-spacing: -.045em; }
+.aten .passos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0 28px; margin-top: clamp(44px, 6vw, 84px); } .aten .passos li { display: block; padding: 20px 0 0; border-top: 1px solid #8D7F6C; } .aten .passos b { display: block; margin-bottom: 8px; font-size: 30px; }
+.escr { background: #FFFFFF; } .fecho { position: relative; display: flex; align-items: center; min-height: min(82vh, 720px); background: var(--noite); color: #FFFFFF; } .fecho figure { position: absolute; inset: 0; } .fecho figure::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(13, 10, 6, .9) 12%, rgba(13, 10, 6, .35) 72%); } .fecho .largura { position: relative; } .fecho h2 { max-width: 7.5ch; margin-bottom: 36px; font-size: clamp(64px, 9.4vw, 144px); line-height: .92; }
+@media (max-width: 900px) {
+  .docs-g { grid-template-columns: 1fr; } .docs-txt { padding-inline: 20px; } .docs-abas { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 0 10px; } .docs-abas button { font-size: 16px; } .carta { padding: 24px 22px; }
+  .aten figure { height: 96vw; } .aten h2 { font-size: 18.4vw; margin-top: -.95em; } .aten .passos { grid-template-columns: 1fr; gap: 0; } .aten .passos li { padding: 20px 0; } .fecho { align-items: flex-end; min-height: 600px; } .fecho figure::after { background: linear-gradient(0deg, rgba(13, 10, 6, .92) 20%, rgba(13, 10, 6, .2) 80%); }
+}
+@media (max-width: 350px) { .docs-abas { grid-template-columns: 1fr 1fr; } }
 </style>
+<noscript><style>[role="tabpanel"][hidden] { display: block !important; }</style></noscript>
 </head>
 <body>
-<div class="aviso">Simulação: site de exemplo. Nome, endereço e telefone não são reais.</div>
+<div class="aviso">Demonstração. Endereço e telefone são ilustrativos.</div>
 <main id="inicio">
 <div class="capa">
   <figure><img src="fotos/estante.jpg" alt="Luz do sol entrando por uma fresta e iluminando uma estante de madeira escura com livros"></figure>
-  <header class="largura topo"><div><a class="marca" href="#inicio">Advocacia Exemplo</a><p class="oab">Nome da Advogada<br>OAB/UF 000.000 (exemplo)</p></div><nav aria-label="Seções"><a href="#areas">Áreas de atuação</a><a href="#documentos">O que levar</a><a href="#atendimento">O atendimento</a><a href="#escritorio">O escritório</a></nav></header>
+  <header class="largura topo"><div><a class="marca" href="#inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.700" aria-hidden="true"><path d="M5 21V9.500a7 7 0 0 1 14 0V21M9.500 21V10a2.500 2.500 0 0 1 5 0v11M2.500 21h19"/></svg>Advocacia</a><p class="oab">Nome da Advogada<br>OAB/UF 000.000</p></div><nav aria-label="Seções"><a href="#areas">Áreas de atuação</a><a href="#documentos">O que levar</a><a href="#atendimento">O atendimento</a><a href="#escritorio">O escritório</a></nav></header>
   <div class="largura capa-in"><div class="capa-txt">
     <h1>Primeiro, entender o que aconteceu.</h1>
     <p>Orientação e acompanhamento em direito do trabalho, família, contratos e previdência. O atendimento começa por uma conversa com a advogada.</p>
@@ -84,53 +100,69 @@ footer { color: var(--apoio); }
 </section>
 
 <section id="documentos" class="docs-sec"><div class="docs-g">
-  <figure><img src="fotos/mesa.jpg" alt="Mesa de madeira antiga com luminária de metal e telefone de disco, em luz baixa" loading="lazy"></figure>
+  <figure class="v-foto"><img src="fotos/mesa.jpg" alt="Mesa de madeira antiga com luminária de metal e telefone de disco, em luz baixa" loading="lazy"></figure>
   <div class="docs-txt">
     <h2>O que levar na primeira conversa</h2>
-      <div class="docs-abas" role="tablist" aria-label="Assunto">
-        <button type="button" role="tab" aria-selected="true" aria-controls="d0" id="a0">Trabalho</button><button type="button" role="tab" aria-selected="false" aria-controls="d1" id="a1">Família</button><button type="button" role="tab" aria-selected="false" aria-controls="d2" id="a2">Contratos</button><button type="button" role="tab" aria-selected="false" aria-controls="d3" id="a3">Previdência</button>
-      </div>
-        <ul id="d0" role="tabpanel" aria-labelledby="a0"><li>Documento com foto e CPF</li><li>Carteira de trabalho, física ou digital</li><li>Holerites e termo de rescisão, se houver</li><li>Mensagens ou e-mails sobre o assunto</li></ul>
-        <ul id="d1" role="tabpanel" aria-labelledby="a1" hidden><li>Documento com foto e CPF</li><li>Certidão de casamento ou de nascimento dos filhos</li><li>Lista dos bens e das dívidas</li><li>Comprovantes de renda e de gastos</li></ul>
-        <ul id="d2" role="tabpanel" aria-labelledby="a2" hidden><li>O contrato, assinado ou em rascunho</li><li>Comprovantes de pagamento</li><li>Mensagens trocadas entre as partes</li><li>Dados de quem assina</li></ul>
-        <ul id="d3" role="tabpanel" aria-labelledby="a3" hidden><li>Documento com foto e CPF</li><li>Extrato do INSS (CNIS)</li><li>Carteiras de trabalho e carnês</li><li>Laudos e exames, se for auxílio</li></ul>
+    <p class="docs-como">Escolha o assunto e marque o que você já tem em mãos.</p>
+    <div class="docs-abas" role="tablist" aria-label="Assunto"><button type="button" role="tab" aria-selected="true" aria-controls="d0" id="a0">Trabalho</button><button type="button" role="tab" aria-selected="false" aria-controls="d1" id="a1">Família</button><button type="button" role="tab" aria-selected="false" aria-controls="d2" id="a2">Contratos</button><button type="button" role="tab" aria-selected="false" aria-controls="d3" id="a3">Previdência</button></div>
+      <ul id="d0" role="tabpanel" aria-labelledby="a0" data-sobre="direito do trabalho"><li><label><input type="checkbox" value="documento com foto e CPF"><span>Documento com foto e CPF</span></label></li><li><label><input type="checkbox" value="carteira de trabalho"><span>Carteira de trabalho, física ou digital</span></label></li><li><label><input type="checkbox" value="holerites e termo de rescisão"><span>Holerites e termo de rescisão, se houver</span></label></li><li><label><input type="checkbox" value="mensagens ou e-mails"><span>Mensagens ou e-mails sobre o assunto</span></label></li></ul>
+      <ul id="d1" role="tabpanel" aria-labelledby="a1" data-sobre="direito de família" hidden><li><label><input type="checkbox" value="documento com foto e CPF"><span>Documento com foto e CPF</span></label></li><li><label><input type="checkbox" value="certidões"><span>Certidão de casamento ou de nascimento dos filhos</span></label></li><li><label><input type="checkbox" value="lista de bens e dívidas"><span>Lista dos bens e das dívidas</span></label></li><li><label><input type="checkbox" value="comprovantes de renda e gastos"><span>Comprovantes de renda e de gastos</span></label></li></ul>
+      <ul id="d2" role="tabpanel" aria-labelledby="a2" data-sobre="contratos" hidden><li><label><input type="checkbox" value="o contrato"><span>O contrato, assinado ou em rascunho</span></label></li><li><label><input type="checkbox" value="comprovantes de pagamento"><span>Comprovantes de pagamento</span></label></li><li><label><input type="checkbox" value="mensagens entre as partes"><span>Mensagens trocadas entre as partes</span></label></li><li><label><input type="checkbox" value="dados de quem assina"><span>Dados de quem assina</span></label></li></ul>
+      <ul id="d3" role="tabpanel" aria-labelledby="a3" data-sobre="previdência" hidden><li><label><input type="checkbox" value="documento com foto e CPF"><span>Documento com foto e CPF</span></label></li><li><label><input type="checkbox" value="extrato do INSS"><span>Extrato do INSS (CNIS)</span></label></li><li><label><input type="checkbox" value="carteiras de trabalho e carnês"><span>Carteiras de trabalho e carnês</span></label></li><li><label><input type="checkbox" value="laudos e exames"><span>Laudos e exames, se for auxílio</span></label></li></ul>
+    <div class="carta"><p id="carta" aria-live="polite">Olá! Gostaria de marcar uma primeira conversa sobre direito do trabalho.
+Ainda vou separar os documentos da lista.</p></div>
+    <a class="botao" id="envia" data-zap href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Gostaria%20de%20marcar%20uma%20primeira%20conversa%20sobre%20direito%20do%20trabalho.%0AAinda%20vou%20separar%20os%20documentos%20da%20lista.">Enviar esta lista</a>
+    <p class="reserva">Não precisa contar o caso por mensagem. Isso fica para a conversa com a advogada.</p>
   </div>
 </div></section>
 
-<section id="atendimento" class="largura dupla">
-    <h2>Como é o atendimento</h2>
-    <ol class="passos">
+<section id="atendimento" class="aten">
+  <figure class="v-foto"><img src="fotos/arcos.jpg" alt="Corredor de arquitetura clara, com vigas em sequência e luz entrando de lado" loading="lazy"></figure>
+  <div class="largura">
+    <h2>Ler tudo antes de responder.</h2>
+    <ol class="passos v-vem">
       <li><b>Conversa</b><span>Você conta o caso, no escritório ou por vídeo.</span></li>
       <li><b>Documentos</b><span>A advogada lê o que existe e aponta o que falta.</span></li>
       <li><b>Orientação</b><span>Você recebe os caminhos possíveis e os riscos de cada um.</span></li>
       <li><b>Acompanhamento</b><span>Se decidir seguir, é avisado a cada andamento.</span></li>
     </ol>
+  </div>
 </section>
 
 <section id="escritorio" class="escr"><div class="largura">
     <div class="quem">
       <h2>O escritório</h2>
-      <div><h3>Endereço</h3><address>Rua de Exemplo, 500, sala 12<br>Centro · Cidade Exemplo</address></div>
+      <div><h3>Endereço</h3><address>Rua do seu negócio, 500, sala 12<br>Centro · Sua cidade</address></div>
       <div><h3>Horário</h3><p>Segunda a sexta, das 9h às 18h.<br>Com hora marcada.</p></div>
     </div>
     <p class="nota">Esta página traz informações gerais. Cada caso depende da análise dos documentos e não há garantia de resultado.</p>
 </div></section>
+<section class="fecho"><figure class="v-foto"><img src="fotos/livros.jpg" alt="Corredor entre estantes altas cheias de livros" loading="lazy"></figure><div class="largura"><h2>Comece pela conversa.</h2><a class="botao" data-zap href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Vi%20o%20site%20do%20escrit%C3%B3rio%20e%20gostaria%20de%20falar%20sobre%20um%20atendimento.">Falar com o escritório</a></div></section>
 </main>
-<footer><div class="largura"><p><strong>Simulação.</strong> Site de exemplo feito por Gabriel Beitum. O escritório, a advogada, a inscrição na OAB, o endereço e o número de WhatsApp não existem.</p><p>Fotos: Karwin Luo e Fumiaki Hayashi.</p></div></footer>
+<footer><div class="largura"><p><strong>Demonstração.</strong> Site criado por Gabriel Beitum. O escritório, a advogada, a inscrição na OAB, o endereço e o número de WhatsApp não existem.</p><p>Fotos: Karwin Luo e Fumiaki Hayashi (Unsplash) e Burst.</p></div></footer>
 <script>
 // Abas: clique ou setas do teclado.
 (function () {
   var abas = [].slice.call(document.querySelectorAll('.docs-abas [role="tab"]'));
   function abre(k, foco) {
     abas.forEach(function (a, i) { a.setAttribute('aria-selected', i === k); a.tabIndex = i === k ? 0 : -1; document.getElementById(a.getAttribute('aria-controls')).hidden = i !== k; });
-    if (foco) abas[k].focus();
+    escreve(); if (foco) abas[k].focus();
   }
   abas.forEach(function (a, i) {
     a.addEventListener('click', function () { abre(i); });
     a.addEventListener('keydown', function (e) { var d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (d) { e.preventDefault(); abre((i + d + abas.length) % abas.length, true); } });
   });
+// A lista marcada vira a mensagem: o que a pessoa já tem e o que falta.
+  function junta(l) { return l.map(function (c) { return c.value; }).join(', '); }
+  function escreve() {
+    var ul = document.querySelector('.docs-txt ul:not([hidden])'), cx = [].slice.call(ul.querySelectorAll('input')), tem = cx.filter(function (c) { return c.checked; }), falta = cx.filter(function (c) { return !c.checked; });
+    var m = 'Olá! Gostaria de marcar uma primeira conversa sobre ' + ul.dataset.sobre + '.\n' + (tem.length ? 'Já tenho: ' + junta(tem) + '.\n' + (falta.length ? 'Ainda falta: ' + junta(falta) + '.' : 'A lista está completa.') : 'Ainda vou separar os documentos da lista.');
+    document.getElementById('carta').textContent = m; document.getElementById('envia').href = 'https://wa.me/5500000000000?text=' + encodeURIComponent(m);
+  }
+  document.querySelector('.docs-txt').addEventListener('change', escreve);
   abre(0);
 })();
 </script>
+<script src="../comum/vida.js" defer></script>
 </body>
 </html>
